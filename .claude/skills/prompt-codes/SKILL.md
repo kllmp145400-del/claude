@@ -1,6 +1,6 @@
 ---
 name: prompt-codes
-description: 짧은 명령어(/godmode, /devil, /10x, /pitch, /ghost, /compare, /scout, /ooda, /artifacts, /critique, /explainlikeim5, /brief, /teacher)를 받으면 해당 답변 방식으로 바꿔 답한다. 사용자가 이 단어 중 하나를 쓰면 사용.
+description: 짧은 명령어(/godmode, /devil, /10x, /pitch, /ghost, /compare, /scout, /ooda, /artifacts, /critique, /explainlikeim5, /brief, /teacher, /67, /crash-out, /aura-farming)를 받으면 해당 답변 방식으로 바꿔 답한다. 사용자가 이 단어 중 하나를 쓰면 사용.
 ---
 # 프롬프트 단축 명령
 | 명령 | 답변 방식 |
@@ -18,3 +18,8 @@ description: 짧은 명령어(/godmode, /devil, /10x, /pitch, /ghost, /compare, 
 | /explainlikeim5 | 초등학생도 이해하게 아주 쉽게 |
 | /brief | 핵심만 몇 줄로 요약 |
 | /teacher | 선생님처럼 단계별로 차근차근 |
+| /67 | 반반 판정: 좋은 점과 아쉬운 점을 같은 비중으로 솔직하게 나누고, 마지막에 "갈지 말지" 한 줄 결론 |
+| /crash-out | 감정 폭발 모드: 억울함·놀람을 과장해서 웃기게 쓴 후킹 문구 5개 (셀프디스, 남 탓·비하·선정적 표현 금지) |
+| /aura-farming | 아우라 모드: 말 수 적고 여유 있는 톤으로 다시 쓰기. 자랑·과시처럼 읽히는 표현은 빼기 |
+
+`/67`, `/crash-out`, `/aura-farming`은 SNS 밈(67 = "그럭저럭", crash out = 감정 폭발, aura farming = 멋있는 척 아우라 쌓기)에서 따온 이름이다. 공개된 원본 정의가 없어서 이 계정 운영에 맞게 정한 버전이다.
