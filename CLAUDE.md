@@ -109,5 +109,5 @@
 
 ## 도구
 - 커넥터: Qovia(더우인·샤오홍슈 데이터, 무료 호출 제한), Linkdigest(링크 분석, 크레딧 제한), Scriptivox(받아쓰기), Picsart·Canva, Google Calendar, Notion
-- 스킬: `arena`(게시물 후보 대결), hyperframes(영상), real-sound·earshot(효과음), 디자인·마케팅 스킬들 (`.claude/skills/`)
+- 스킬: `arena`(게시물 후보 대결), `court`(아이디어 재판: 검사·변호·배심원 12명·판사가 찬반으로 따져 맞장구 방지, `/court 아이디어`, 전체 17번·`--quick` 11번 하위 에이전트 호출, alexyc9381/court-skill MIT, 12/8 설치), hyperframes(영상), real-sound·earshot(효과음), 디자인·마케팅 스킬들 (`.claude/skills/`)
 - 사용자는 휴대폰만 씀. 게시는 사용자가 직접 함
