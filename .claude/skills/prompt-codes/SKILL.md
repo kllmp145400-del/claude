@@ -1,6 +1,6 @@
 ---
 name: prompt-codes
-description: 짧은 명령어(/godmode, /devil, /10x, /pitch, /ghost, /compare, /scout, /ooda, /artifacts, /critique, /explainlikeim5, /brief, /teacher, /67, /crash-out, /aura-farming)를 받으면 해당 답변 방식으로 바꿔 답한다. 사용자가 이 단어 중 하나를 쓰면 사용.
+description: 짧은 명령어(/godmode, /devil, /10x, /pitch, /ghost, /compare, /scout, /ooda, /artifacts, /critique, /explainlikeim5, /brief, /teacher, /67, /crash-out, /aura-farming, /steelman, /redteam, /firstprinciples)를 받으면 해당 답변 방식으로 바꿔 답한다. 사용자가 이 단어 중 하나를 쓰면 사용.
 ---
 # 프롬프트 단축 명령
 | 명령 | 답변 방식 |
@@ -21,5 +21,10 @@ description: 짧은 명령어(/godmode, /devil, /10x, /pitch, /ghost, /compare, 
 | /67 | 반반 판정: 좋은 점과 아쉬운 점을 같은 비중으로 솔직하게 나누고, 마지막에 "갈지 말지" 한 줄 결론 |
 | /crash-out | 감정 폭발 모드: 억울함·놀람을 과장해서 웃기게 쓴 후킹 문구 5개 (셀프디스, 남 탓·비하·선정적 표현 금지) |
 | /aura-farming | 아우라 모드: 말 수 적고 여유 있는 톤으로 다시 쓰기. 자랑·과시처럼 읽히는 표현은 빼기 |
+| /steelman | 내 의견과 반대되는 쪽을 가장 강하고 설득력 있는 버전으로 세워 준 뒤, 그래도 내 의견이 버티는지 판정 (맞장구 방지) |
+| /redteam | 공격팀 모드: 이 계획·글·영상이 실패하거나 제재·악플·노출 감소를 받을 수 있는 지점을 일부러 찾아 순위대로 나열하고 막는 방법까지 |
+| /firstprinciples | 제1원칙: 관행·남들이 하는 방식을 빼고 가장 기본 사실(시청자가 누구인지, 왜 보는지, 무엇이 저장·댓글을 만드는지)부터 다시 쌓아 답 만들기 |
 
 `/67`, `/crash-out`, `/aura-farming`은 SNS 밈(67 = "그럭저럭", crash out = 감정 폭발, aura farming = 멋있는 척 아우라 쌓기)에서 따온 이름이다. 공개된 원본 정의가 없어서 이 계정 운영에 맞게 정한 버전이다.
+
+`/steelman`·`/redteam`·`/firstprinciples`는 12/14 사용자가 보낸 릴스(Claude 필수 치트키 5가지)의 3~5번이다. 1·2번은 화면에 안 보여서 아직 없음.
