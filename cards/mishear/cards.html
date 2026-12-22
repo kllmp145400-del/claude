@@ -1,0 +1,50 @@
+<!doctype html><meta charset=utf8>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+KR:wght@700;900&family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=block" rel=stylesheet>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#999;font-family:'Noto Sans SC','Noto Sans KR','Noto Color Emoji',sans-serif;font-weight:700}
+.c{position:relative;width:1080px;height:1440px;overflow:hidden;background:#e8ecf4;margin-bottom:20px}
+.c.tall{height:1920px}
+.k{font-family:'Noto Sans KR','Noto Sans SC'}
+.bar{position:absolute;left:0;right:0;top:0;height:104px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#1a1d29;border-bottom:2px solid #d5dbe6}
+.bar i{position:absolute;left:40px;font-style:normal;background:#e8342c;color:#fff;border-radius:40px;padding:6px 26px 9px;font-size:34px}
+.bar u{position:absolute;right:40px;text-decoration:none;color:#8a93a6;font-size:32px}
+.chat{position:absolute;left:44px;right:44px;top:140px;display:flex;flex-direction:column;gap:30px}
+.r{display:flex;gap:22px;align-items:flex-start}.r.me{flex-direction:row-reverse}
+.av{width:100px;height:100px;border-radius:22px;background:#cfe6d3;font-size:66px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}.av img{width:100%}
+.b{position:relative;background:#fff;border-radius:26px;padding:20px 34px 24px;font-size:54px;line-height:1.3;color:#1a1d29;max-width:780px;box-shadow:0 3px 0 #0001}
+.me .b{background:#95ec69}.b b{font-weight:900;color:#e8342c}
+.ear{align-self:center;width:992px;position:relative;background:linear-gradient(120deg,#ff3b30,#c4121d);border-radius:34px;color:#fff;padding:22px 40px 30px;box-shadow:0 14px 34px #c4121d55}
+.ear small{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:700;color:#ffd9d4}
+.ear p{font-size:78px;font-weight:900;line-height:1.22;margin-top:6px;text-shadow:5px 0 0 #00e5ff66,-5px 0 0 #ffe60055}
+.ear.ok{background:linear-gradient(120deg,#ff6fa3,#e63b7a);box-shadow:0 14px 34px #e63b7a55}.ear.ok p{text-shadow:none}
+.wv{display:flex;gap:7px;align-items:center;height:40px}.wv s{width:7px;border-radius:4px;background:#ffd9d4}
+.st{position:absolute;font-weight:900;color:#e8342c;border:10px solid #e8342c;border-radius:18px;padding:0 26px 8px;background:#fffffff0;font-size:62px;transform:rotate(-6deg);z-index:5;line-height:1.3;right:26px;top:-40px;border-width:8px}.ok .st{color:#e63b7a;border-color:#e63b7a}.r.me+.ear .st{top:-6px}.ear u{text-decoration:none;color:#ffd84a}
+.ex{position:absolute;left:0;right:0;bottom:0;height:560px;background:#11183a;color:#fff;clip-path:polygon(0 34px,4% 0,8% 34px,12% 0,16% 34px,20% 0,24% 34px,28% 0,32% 34px,36% 0,40% 34px,44% 0,48% 34px,52% 0,56% 34px,60% 0,64% 34px,68% 0,72% 34px,76% 0,80% 34px,84% 0,88% 34px,92% 0,96% 34px,100% 0,100% 100%,0 100%)}
+.eq{position:absolute;left:44px;right:44px;top:62px;display:flex;align-items:center;justify-content:space-between}
+.eq div{width:440px;text-align:center;border-radius:28px;padding:8px 0 14px;background:#1e2856}
+.eq div.kk{background:#ffd84a;color:#11183a}
+.eq .big{font-size:84px;font-weight:900;line-height:1.14;display:block}.eq .sm{font-size:36px;opacity:.95;display:block}
+.eq em{font-style:normal;font-size:84px;font-weight:900;color:#ffd84a}
+.tip{position:absolute;left:44px;right:44px;bottom:36px;background:#fff;color:#11183a;border-radius:28px;padding:14px 36px 18px}
+.tip small{font-size:36px;color:#5a6380;display:block}.tip p{display:flex;align-items:baseline;gap:30px;margin-top:2px}
+.tip .k{font-size:74px;font-weight:900;color:#e8342c;line-height:1.25}.tip span{font-size:46px;font-weight:900}
+.h1{font-weight:900;color:#fff;text-align:center;line-height:1.2;position:absolute;left:0;right:0}
+.h1 b{color:#ffd84a}
+.pill{display:inline-block;background:#e8342c;color:#fff;border-radius:50px;padding:8px 36px 12px;font-size:38px;font-weight:900}
+</style><body><script>
+const wv=n=>'<span class=wv>'+[...Array(n)].map((_,i)=>`<s style="height:${10+Math.abs(Math.sin(i*1.7)*22+Math.cos(i*.9)*8)}px"></s>`).join('')+'</span>';
+const F=t=>`<div class=r><div class=av>🐼</div><div class=b>${t}</div></div>`,M=t=>`<div class="r me"><div class=av><img src=me.png></div><div class=b>${t}</div></div>`;
+const E=(t,st,c='',w='我')=>`<div class="ear ${c}"><div class=st>${st}</div><small>👂 ${w}耳朵听到的 ${wv(15)}</small><p>${t}</p></div>`;
+const card=(id,n,tag,chat,eq,tip)=>`<div class=c id=${id}><div class=bar><i>${n}/5</i>${tag}<u>听力事故</u></div><div class=chat>${chat}</div><div class=ex><div class=eq><div><span class=sm>中文</span><span class=big>${eq[0]}</span><span class=sm>${eq[1]}</span></div><em>≈</em><div class=kk><span class=sm>韩语</span><span class="big k">${eq[2]}</span><span class=sm>${eq[3]}</span></div></div><div class=tip><small>${tip[0]}</small><p><span class=k>${tip[1]}</span><span>${tip[2]}</span></p></div></div></div>`;
+const cover=(id,tall)=>{const T=tall;return `<div class="c ${T?'tall':''}" id=${id}><div class=bar style="${T?'height:150px;padding-top:40px':''}">中国朋友 🐼</div><div class=chat style="top:${T?210:134}px;gap:${T?34:24}px">${F('今天好冷，<b>是吧？</b>😊')}${E('今天好冷，西八！','脏话？！')}${M('……我哪里惹你了？😨')}</div>
+<div class=ex style="height:${T?1130:720}px"><div class=h1 style="top:${T?90:76}px"><span class=pill>成都韩国人 · 听力事故现场</span></div>
+<div class=h1 style="top:${T?196:166}px;font-size:${T?128:116}px">别对韩国人说<br><b>「是吧」</b><span style="margin-left:-.35em">😨</span></div>
+<div class=h1 style="top:${T?540:476}px;font-size:${T?52:48}px;font-weight:700">5句中文：4句听错，1句秒懂</div>
+<div class=h1 style="top:${T?640:566}px;font-size:46px;display:flex;justify-content:center;gap:18px">${['是吧','哪里哪里','那个','一','你'].map((x,i)=>`<span style="background:${i==4?'#e63b7a':'#1e2856'};border-radius:20px;padding:12px 28px 18px">${x}</span>`).join('')}</div></div></div>`};
+document.body.innerHTML+=cover('dy',1)+cover('xhs',0)+
+card('c1',1,'说习惯了，跟我妈也说',M('妈，成都好冷，<b>是吧？</b>')+E('成都好冷，西八！','完了！','','我妈')+F('你再说一遍？🙂').replace('🐼','👩🏻')+M('妈！我说的是中文！！😭'),['是吧','shì ba','씨X','西八 · 韩国脏话'],['韩语真正的「是吧？」','그렇지?','格咯七？'])+
+card('c2',2,'越夸越奇怪',M('你韩语说得真好！')+F('<b>哪里哪里</b>~😊')+E('大人！大人！🙇','升官了？')+M('……免礼，平身😎'),['哪里','nǎ lǐ','나리','古装剧里的「大人」'],['韩语真正的「哪里哪里」','아니에요','啊尼诶哟'])+
+card('c3',3,'点菜的时候',F('<b>那个…那个…那个…</b>')+E('我…我…我…','结巴了？')+M('你怎么了？？慢慢说😨')+F('我在想吃什么啊🙄'),['那个','nèi ge','내가','我'],['韩语真正的「那个…」（卡壳时）','그게…','格给…'])+
+card('c4',4,'帮忙买奶茶',F('帮我带<b>一</b>杯奶茶🧋')+E('帮我带<u>两</u>杯奶茶🧋🧋','血亏！')+M('买好了，两杯！')+F('你怎么知道我想喝两杯😍'),['一','yī','이','二（2）'],['韩语真正的「一个」','하나','哈那'])+
+card('c5',5,'唯一没听错的',F('那有没有你一听就懂的？')+M('有，就一个字')+E('你 ＝ 니（尼）','听对了！','ok')+M('这个字，不用翻译🫣'),['你','nǐ','니','你（口语）'],['顺便记一句：我喜欢你','니가 좋아','你嘎 揍啊']);
+</script>
