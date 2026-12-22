@@ -47,7 +47,7 @@ body{{background:linear-gradient(#0e1424,#1d2433 60%)}}h1{{position:absolute;lef
 .sy{{width:max-content;margin:0 auto 16px;background:#5f7588;color:#fff;font-size:30px;font-weight:700;border-radius:30px;padding:5px 26px 8px}}
 .nt{{position:absolute;background:#e0114a;color:#fff;font-family:"ZCOOL KuaiLe","Noto Color Emoji";font-size:44px;border-radius:18px;padding:8px 24px 10px;transform:rotate(-4deg);white-space:nowrap;box-shadow:0 8px 18px #0003}}
 .b{{position:absolute;left:70px;width:940px;top:1412px;display:flex;gap:18px}}.b div{{flex:1;background:#ffe14d;color:#1d2433;border-radius:26px;padding:12px 0 16px;text-align:center;font-size:34px;font-weight:900;line-height:1.25}}.b em{{display:block;font-style:normal;font-size:78px;line-height:1.12}}.b div+div{{background:#e0114a;color:#fff}}
-{band}.band{{background:none}}</style><h1>第8句「자니?」<br><span>＝韩国前任专用😱</span></h1><div class=hd>前男友<small>🌙 凌晨 2:13</small></div>
-<div class=ch>{b('睡了吗？','자니?','加你','2:13')}{b('过得好吗？','잘 지내?','加 机奈','2:14')}<div class=sy>对方正在输入…（持续了6分钟）</div>{b('就是…想到你了','그냥… 네 생각나서','格娘 你 森刚那搜','2:20')}{b('您哪位？','누구세요?','努古赛哟','2:21',1)}<div class=sy>对方撤回了3条消息</div></div>
+{band}.band{{background:none}}</style><h1>第8句「자니?」<br><span>＝韩国前任专用😱</span></h1><div class=hd>前男友<small>🌙 凌晨2点</small></div>
+<div class=ch>{b('睡了吗？','자니?','加你','2:13')}{b('过得好吗？','잘 지내?','加 机奈','2:14')}<div class=sy>对方正在输入…（持续了6分钟）</div>{b('就是…想到你了','그냥… 네 생각나서','格娘 你 森刚那搜','2:20')}{b('您哪位？','누구세요?','努古赛哟','2:21',1)}<div class=sy>对方想撤回，但已经超过2分钟了😂</div></div>
 <div class=nt style="left:560px;top:478px">韩国版「在吗」</div><div class=nt style="left:744px;top:938px">就这？🙄</div><div class=nt style="left:206px;top:1180px;background:#1d2433">标准答案👉</div>
 <div class=b><div>「자니?」的读音<em>加你</em></div><div>「자니?」的用法<em>删他🗑️</em></div></div><div class=band>中国前任半夜都发什么？评论区见👇{G}''')
