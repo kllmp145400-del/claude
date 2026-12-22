@@ -9,7 +9,7 @@ rows=[('今天干嘛了？','오늘 뭐 했어?','哦呢 摸 嗨嗖',10,'可能�
 ('睡了吗？','자니?','加你',-1,'快跑🏃')]
 r=''
 for i,(z,k,p,v,c) in enumerate(rows):
-    pc=f'<div class="pc">{v}%</div>' if v>=0 else '<div class="why">原因看<br>下一张👉</div>'
+    pc=f'<div class="pc">{v}%<small>心动值</small></div>' if v>=0 else '<div class="why">原因看<br>下一张👉</div>'
     fill=f'<div class="fill" style="width:{v}%"></div>' if v>=0 else ''
     r+=f'<div class="r {"bad" if v<0 else ""}">{fill}<div class="n">{i+1}</div><div class="l"><div class="zh">{z}</div><div class="os">{c}</div></div><div class="kr"><div class="ko">{k}</div><div class="py">{p}</div></div>{pc}</div>'
 base='*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:"Noto Sans SC","Noto Sans KR","Noto Color Emoji"}'
@@ -23,7 +23,7 @@ h1{{position:absolute;left:70px;top:226px;font-size:90px;line-height:1.13;font-w
 .r{{display:flex;align-items:center;height:122px;background:#fff;border-radius:26px;margin-bottom:8px;position:relative;overflow:hidden;padding:0 48px 0 26px}}
 .n{{flex:none;width:54px;height:54px;border-radius:50%;background:#ff3b6b;color:#fff;font-size:32px;font-weight:900;text-align:center;line-height:52px;margin-right:18px}}
 .r>*{{position:relative}}.r .fill{{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,#fff0f3,#ffc4d2 calc(100% - 70px),#ffc4d200)}}.r:nth-child(7) .fill{{background:linear-gradient(90deg,#fff0f3,#ffb9ca)}}.r:not(.bad){{box-shadow:0 0 0 3px #fff}}
-.l{{flex:0 0 318px}}.zh{{font-size:45px;font-weight:900;color:#1d2433;line-height:1.2;white-space:nowrap}}.os{{font-size:31px;font-weight:900;color:#c01f49;line-height:1.3;white-space:nowrap}}.pc{{font-size:38px;font-weight:900;color:#e02a55;text-align:right}}
+.l{{flex:0 0 318px}}.zh{{font-size:45px;font-weight:900;color:#1d2433;line-height:1.2;white-space:nowrap}}.os{{font-size:31px;font-weight:900;color:#c01f49;line-height:1.3;white-space:nowrap}}.pc{{font-size:38px;font-weight:900;color:#e02a55;text-align:center;line-height:1.1}}.pc small{{display:block;font-size:25px;color:#c01f49;margin-top:3px}}
 .kr{{flex:1;padding-left:14px}}.ko{{font-family:"Noto Sans KR";font-size:48px;font-weight:900;color:#1d2433;white-space:nowrap;line-height:1.2}}.py{{font-size:32px;font-weight:700;color:#5a4650;white-space:nowrap}}
 .bad{{background:#1d2433}}.bad .zh,.bad .ko{{color:#fff}}.bad .n{{background:#ffe14d;color:#1d2433}}.bad .py{{color:#ffe14d}}.bad .os{{color:#ffe14d;font-size:34px}}.why{{background:#ffe14d;color:#1d2433;border-radius:14px;padding:6px 16px 8px;font-size:28px;line-height:1.25;font-weight:900;text-align:center}}
 .band{{position:absolute;left:0;top:1572px;width:1080px;height:348px;background:#1d2433;clip-path:polygon(0 26px,5% 0,10% 26px,15% 0,20% 26px,25% 0,30% 26px,35% 0,40% 26px,45% 0,50% 26px,55% 0,60% 26px,65% 0,70% 26px,75% 0,80% 26px,85% 0,90% 26px,95% 0,100% 26px,100% 100%,0 100%);text-align:center;font-size:40px;font-weight:900;color:#ffe14d;padding-top:44px;white-space:nowrap}}.band p{{font-family:"Noto Sans KR";font-size:104px;line-height:1.12;color:#fff;opacity:.09;margin:14px -80px 0;letter-spacing:6px}}
@@ -42,5 +42,5 @@ body{{background:#b5c9da}}h1{{position:absolute;left:0;width:1080px;text-align:c
 .band{{position:absolute;left:0;top:1572px;width:1080px;height:348px;background:#1d2433;clip-path:polygon(0 26px,5% 0,10% 26px,15% 0,20% 26px,25% 0,30% 26px,35% 0,40% 26px,45% 0,50% 26px,55% 0,60% 26px,65% 0,70% 26px,75% 0,80% 26px,85% 0,90% 26px,95% 0,100% 26px,100% 100%,0 100%);text-align:center;font-size:40px;font-weight:900;color:#ffe14d;padding-top:44px;white-space:nowrap}}.band p{{font-family:"Noto Sans KR";font-size:104px;line-height:1.12;color:#fff;opacity:.09;margin:14px -80px 0;letter-spacing:6px}}
 </style><h1>第8句「자니?」<br><span>＝韩国前任专用😱</span></h1><div class=hd>前男友<small>凌晨 2:13</small></div>
 <div class=ch>{b('睡了吗？','자니?','加你','2:13')}{b('过得好吗？','잘 지내?','加 机奈','2:14')}{b('就是…想到你了','그냥… 네 생각나서','格娘 你 森刚那搜','2:20')}{b('您哪位？','누구세요?','努古赛哟','2:21',1)}</div>
-<div class=nt style="left:610px;top:492px">韩国版「在吗？」</div><div class=nt style="left:530px;top:822px">憋了6分钟，还是第3句🙄</div><div class=nt style="left:226px;top:1176px;background:#1d2433">标准答案👉</div>
+<div class=nt style="left:610px;top:492px">韩国版「在吗？」</div><div class=nt style="left:530px;top:822px">憋了6分钟，就憋出这句🙄</div><div class=nt style="left:226px;top:1176px;background:#1d2433">标准答案👉</div>
 <div class=b><div>「자니?」的读音<em>加你</em></div><div>「자니?」的用法<em>删他🗑️</em></div></div><div class=band>中国前任半夜都发什么？评论区见👇<p>자니? 자니? 자니? 자니?<br>자니? 자니? 자니? 자니?</p></div>''')
