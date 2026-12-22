@@ -15,18 +15,18 @@ for i,(z,k,p,v,c) in enumerate(rows):
 base='*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:"Noto Sans SC","Noto Sans KR","Noto Color Emoji"}'
 open('1.html','w').write(f'''<!doctype html><meta charset=utf-8>{F}<style>{base}
 body{{background:linear-gradient(#ff5c86,#ff8fa9 34%,#ffd3dc)}}
-.me{{position:absolute;right:40px;top:92px;width:290px;height:352px;border-radius:34px;border:8px solid #fff;background-clip:padding-box;background:#2a2320 url(me.jpg) 50% 0/cover no-repeat;transform:rotate(4deg);box-shadow:0 12px 30px #0003}}
-.tag{{position:absolute;left:44px;top:104px;background:#1d2433;color:#fff;font-size:36px;font-weight:900;padding:8px 26px 10px;border-radius:40px}}
-h1{{position:absolute;left:44px;top:172px;font-size:84px;line-height:1.16;font-weight:900;color:#fff;text-shadow:0 5px 0 #b3204b}}
-.sub{{position:absolute;left:44px;top:374px;font-size:42px;font-weight:900;color:#1d2433;background:#ffe14d;padding:4px 22px 8px;border-radius:14px;transform:rotate(-2deg)}}
-.w{{position:absolute;left:36px;width:912px;top:466px}}
-.r{{display:flex;align-items:center;height:114px;background:#fff;border-radius:24px;margin-bottom:7px;position:relative;overflow:hidden;padding:0 18px}}
+.me{{position:absolute;right:44px;top:212px;width:252px;height:296px;border-radius:34px;border:8px solid #fff;background-clip:padding-box;background:#2a2320 url(me.jpg) 50% 0/cover no-repeat;transform:rotate(4deg);box-shadow:0 12px 30px #0003}}
+.tag{{position:absolute;left:44px;top:160px;background:#1d2433;color:#fff;font-size:36px;font-weight:900;padding:8px 26px 10px;border-radius:40px}}
+h1{{position:absolute;left:44px;top:240px;font-size:86px;line-height:1.13;font-weight:900;color:#fff;text-shadow:0 5px 0 #b3204b}}
+.sub{{position:absolute;left:44px;top:440px;font-size:42px;font-weight:900;color:#1d2433;background:#ffe14d;padding:4px 22px 8px;border-radius:14px;transform:rotate(-2deg)}}
+.w{{position:absolute;left:36px;width:912px;top:526px}}
+.r{{display:flex;align-items:center;height:110px;background:#fff;border-radius:24px;margin-bottom:7px;position:relative;overflow:hidden;padding:0 18px}}
 .n{{flex:none;width:54px;height:54px;border-radius:50%;background:#ff3b6b;color:#fff;font-size:32px;font-weight:900;text-align:center;line-height:52px;margin-right:18px}}
 .r>*{{position:relative}}.r .fill{{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,#fff0f3,#ffc4d2 calc(100% - 70px),#ffc4d200)}}.r:nth-child(7) .fill{{background:linear-gradient(90deg,#fff0f3,#ffb9ca)}}.r:not(.bad){{box-shadow:0 0 0 3px #fff}}
 .l{{flex:0 0 322px}}.zh{{font-size:42px;font-weight:900;color:#1d2433;line-height:1.2;white-space:nowrap}}.os{{font-size:29px;font-weight:900;color:#c01f49;line-height:1.3;white-space:nowrap}}.pc{{font-size:38px;font-weight:900;color:#e02a55;text-align:right}}
 .kr{{flex:1;padding-left:14px}}.ko{{font-family:"Noto Sans KR";font-size:46px;font-weight:900;color:#1d2433;white-space:nowrap;line-height:1.2}}.py{{font-size:30px;font-weight:700;color:#5a4650;white-space:nowrap}}
 .bad{{background:#1d2433}}.bad .zh,.bad .ko{{color:#fff}}.bad .n{{background:#ffe14d;color:#1d2433}}.bad .py{{color:#ffe14d}}.bad .os{{color:#ffe14d;font-size:34px}}.why{{background:#ffe14d;color:#1d2433;border-radius:14px;padding:6px 16px 8px;font-size:28px;line-height:1.25;font-weight:900;text-align:center}}
-.foot{{position:absolute;left:36px;width:912px;top:1440px;text-align:center;font-size:34px;font-weight:900;color:#8c2442}}
+.foot{{position:absolute;left:36px;width:912px;top:1464px;text-align:center;font-size:34px;font-weight:900;color:#8c2442}}
 </style><div class=me></div><div class=tag>首尔来的韩语老师</div><h1>韩国男生喜欢你<br>会说这几句💘</h1><div class=sub>听到第8句，快跑！</div><div class=w>{r}</div><div class=foot>粉色越长＝越心动 ｜ 先收藏⭐ 左滑看第8句👉</div>''')
 def b(z,k,p,t,me=0):
     return f'<div class="c {"me" if me else ""}"><div class="bb"><div class="k">{k}</div><div class="z">{z}</div><div class="p">{p}</div></div><div class="t">{t}</div></div>'
