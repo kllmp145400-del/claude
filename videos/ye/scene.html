@@ -1,0 +1,90 @@
+<!doctype html><meta charset=utf-8>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Long+Cang&family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@900&family=Black+Han+Sans&display=block" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:"Noto Sans SC","Noto Sans KR","Noto Color Emoji";font-weight:900;color:#3a2415}
+#bg,#w,#o{position:absolute;inset:0}.t{position:absolute;white-space:nowrap}
+.hook{left:0;width:1080px;text-align:center;font-family:"ZCOOL KuaiLe","Noto Color Emoji";font-weight:400;color:#fff;-webkit-text-stroke:22px #3a2415;paint-order:stroke fill;line-height:1.17}
+.hook b{font-weight:400;color:#ffe14d}
+.hw{font-family:"Long Cang";font-weight:400;color:#1d2440;-webkit-text-stroke:3.5px #1d2440;line-height:1}
+.tile{position:absolute;border:9px solid #3a2415;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
+.kr{font-family:"Black Han Sans";font-weight:400;color:#e5261f;line-height:1.05}
+.bub{background:#fff;border:9px solid #3a2415;border-radius:60px;padding:12px 40px 20px;font-family:"ZCOOL KuaiLe","Noto Color Emoji";font-weight:400;font-size:84px}
+.stamp{border:13px solid #e5261f;border-radius:26px;color:#e5261f;background:#fff;padding:6px 34px 16px;font-size:104px;line-height:1.15}
+</style><img src=page.jpg style="position:absolute;opacity:0;width:1px"><div id=bg></div><div id=w></div><div id=o></div><script>
+let P;const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-(1-x)**3,mix=(a,b,x)=>a+(b-a)*x;
+const pop=(t,a,d=.22)=>{const x=seg(t,a,a+d);return x<=0?0:x>=1?1:1+2.7*(x-1)**3+1.7*(x-1)**2};
+const slam=(t,a)=>{const x=seg(t,a,a+.13);return x<=0?0:mix(2.1,1,eo(x))};
+const O='#3a2415';
+function limb(d,w,c){return `<path d="${d}" fill="none" stroke="${O}" stroke-width="${w+18}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}
+function guy(m,t){ // cartoon him: 1 calm 2 annoyed 3 shouting 4 empty
+ const S='#ffdcc0',H='#23202b',G='#9aa0ab';
+ const ey=m==3?`<path d="M388 742L452 770L388 798M692 742L628 770L692 798" fill="none" stroke="${O}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`
+  :m==4?`<ellipse cx="425" cy="772" rx="38" ry="38" fill="#fff" stroke="${O}" stroke-width="8"/><ellipse cx="655" cy="772" rx="38" ry="38" fill="#fff" stroke="${O}" stroke-width="8"/><circle cx="425" cy="774" r="9" fill="${O}"/><circle cx="655" cy="774" r="9" fill="${O}"/>`
+  :`<ellipse cx="425" cy="772" rx="21" ry="26" fill="${O}"/><ellipse cx="655" cy="772" rx="21" ry="26" fill="${O}"/><circle cx="433" cy="762" r="7" fill="#fff"/><circle cx="663" cy="762" r="7" fill="#fff"/>`;
+ const gl=m==5?`<path d="M352 738H728V760Q722 838 652 838Q584 838 572 770H508Q496 838 428 838Q358 838 352 760Z" fill="#1c1a22" stroke="${O}" stroke-width="10" stroke-linejoin="round"/><path d="M385 760L420 812M420 756L448 796M612 760L647 812" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>`:'';
+ const sw=m==1||m==4?`<path d="M716 660Q690 706 716 722Q744 706 716 660Z" fill="#8ed1f5" stroke="${O}" stroke-width="7"/>`:'';
+ const br=m==3||m==2?`<path d="M370 712L462 742M710 712L618 742" stroke="${H}" stroke-width="17" stroke-linecap="round"/>`:`<path d="M385 716H462M618 716H695" stroke="${H}" stroke-width="14" stroke-linecap="round"/>`;
+ const mo=m==3?`<path d="M462 858Q540 820 618 858Q640 950 540 956Q440 950 462 858Z" fill="#9b2f3a" stroke="${O}" stroke-width="10"/><path d="M490 926Q540 900 590 926Q570 950 540 950Q510 950 490 926Z" fill="#ff8f8f"/>`:m==2?`<path d="M490 890Q540 860 590 890" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"/>`:m==5?`<path d="M488 884Q560 926 602 868" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/>`:m==4?`<path d="M500 888H580" stroke="${O}" stroke-width="11" stroke-linecap="round"/>`:`<path d="M500 880Q540 898 580 880" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"/>`;
+ return `<path d="M250 1960Q210 1230 420 1130H660Q870 1230 830 1960Z" fill="${G}" stroke="${O}" stroke-width="10"/><path d="M455 990V1130Q540 1215 625 1130V990Z" fill="${S}" stroke="${O}" stroke-width="10"/><path d="M372 1150Q400 1070 462 1108Q540 1210 618 1108Q680 1070 708 1150Q640 1290 540 1290Q440 1290 372 1150Z" fill="#b4bac4" stroke="${O}" stroke-width="10"/><path d="M470 1270V1440M610 1270V1440" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+ <ellipse cx="318" cy="800" rx="34" ry="50" fill="${S}" stroke="${O}" stroke-width="10"/><ellipse cx="762" cy="800" rx="34" ry="50" fill="${S}" stroke="${O}" stroke-width="10"/>
+ <path d="M330 640Q322 1030 540 1040Q758 1030 750 640Z" fill="${S}" stroke="${O}" stroke-width="10"/>
+ <path d="M300 790Q270 480 540 470Q810 480 780 790Q748 760 742 690Q700 712 662 648Q632 716 580 650Q548 722 500 652Q462 716 418 650Q384 716 338 690Q332 760 300 790Z" fill="${H}" stroke="${O}" stroke-width="10" stroke-linejoin="round"/>
+ <g fill="#ff9d86" opacity=".6"><ellipse cx="390" cy="858" rx="32" ry="18"/><ellipse cx="690" cy="858" rx="32" ry="18"/></g>${br}${ey}<path d="M536 806Q552 832 532 838" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round"/>${mo}${gl}${sw}`}
+
+const T=(c,x,y,s,h,st='')=>s<=0?'':`<div class="t ${c}" style="left:${x}px;top:${y}px;transform:scale(${s});${st}">${h}</div>`;
+const pen=(d,L,p,w=17)=>p<=0?'':`<path d="${d}" fill="none" stroke="#e5261f" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p)}"/>`;
+function paper(){let l='';for(let i=0;i<=9;i++)l+=`<path d="M${i*120} 0V1920" />`;for(let j=0;j<=12;j++)l+=`<path d="M0 ${j*165+20}H1080"/><path d="M0 ${j*165-10}H1080"/>`;return `<rect width="1080" height="1920" fill="#fffaf0"/><g stroke="#f0a8a0" stroke-width="4">${l}</g>`}
+function burst(t,a,b){let r='';const n=Math.floor(t*8);for(let i=0;i<30;i++){const q=i/30*6.283+(n%2)*.1;r+=`<path d="M540 900L${540+Math.cos(q-.05)*1900} ${900+Math.sin(q-.05)*1900}L${540+Math.cos(q+.05)*1900} ${900+Math.sin(q+.05)*1900}Z" fill="${b}"/>`}return `<rect width="1080" height="1920" fill="${a}"/>${r}`}
+function man(t,m,x,y,s,jit=0){const n=Math.floor(t*8);return `<g filter="url(#b)"><g transform="translate(${x+Math.sin(t*70)*jit} ${y+Math.sin(t*3.4)*6}) scale(${s}) translate(-540 -760)">${guy(m,t)}</g></g>`}
+window.render=async t=>{
+ const n=Math.floor(t*8);let B=paper(),M='',H='';
+ const F=`<defs><filter id="b" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".012" numOctaves="1" seed="${n%3+1}"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs>`;
+ let sh=0;for(const k of ['x1','x2','x3','zero','same','e'])if(t>=P[k]&&t<P[k]+.2)sh=(k=='same'||k=='e'?18:10)*(1-(t-P[k])/.2);
+ const px=x=>(x-130)*1.54286,py=y=>(y-30)*1.54286;
+ if(t<P.b){
+  const z=mix(1,1.10,eo(seg(t,0,P.b))),fx=1080,fy=py(620);
+  B=`<g transform="translate(${fx} ${fy}) scale(${z}) translate(${-fx} ${-fy})"><image href="page.jpg" width="1080" height="1920"/>${pen(`M${px(478)} ${py(590)}Q${px(465)} ${py(538)} ${px(640)} ${py(538)}Q${px(822)} ${py(540)} ${px(812)} ${py(590)}Q${px(800)} ${py(634)} ${px(630)} ${py(632)}Q${px(470)} ${py(630)} ${px(484)} ${py(570)}`,1500,mix(.3,1,seg(t,0,.55)),15)}</g>`;
+  M+=man(t,1,540,1370,.72);
+  H+=T('hook',0,150,t<.18?mix(1.1,1,t/.18):1,'韩国人写中文<br><b>又被画红圈</b>😭','font-size:140px');
+  H+=T('bub',735,1230,pop(t,.45),'👈本人','font-size:66px;padding:6px 28px 14px');
+ }else if(t<P.c){
+  const z=mix(1.10,1,eo(seg(t,P.b,P.b+.25)));B=`<g transform="translate(1080 ${py(620)}) scale(${z}) translate(-1080 ${-py(620)})"><image href="page.jpg" width="1080" height="1920"/>`;
+  [[490,545,800,625],[150,632,388,706],[480,632,720,706]].forEach(([a,b,c,d],i)=>{const u=[P.x1,P.x2,P.x3][i];
+   B+=pen(`M${px(a)} ${py(b)}L${px(c)} ${py(d)}`,700,seg(t,u,u+.08),20)+pen(`M${px(c)} ${py(b)}L${px(a)} ${py(d)}`,700,seg(t,u+.07,u+.15),20)});
+  B+='</g>';
+  M+=man(t,t>=P.zero?4:2,540,1370,.72);
+  H+=T('hook',0,150,1,'韩国人写中文<br><b>又被画红圈</b>😭','font-size:140px');
+  H+=T('stamp',690,1090,1,'0分','font-size:150px;transform:scale('+slam(t,P.zero)+') rotate(-9deg)');
+ }else if(t<P.d){
+  B=burst(t,'#ff7a4d','#ffd23f');const z=mix(.9,1.15,eo(seg(t,P.c,P.c+.2)));
+  M+=man(t,3,540,1090,z,t<P.c+.6?9:0);
+  H+=T('hook',0,250,pop(t,P.c+.02),'等等！！<br><b>你们看韩语！</b>','font-size:150px');
+ }else if(t<P.e){
+  const Q=[['kafei','커피','扣皮',50,390],['ye','도','都dōu',470,230],['he','마셔','嘛肖',730,300]];
+  H+=T('t',50,170,1,'我亲手写的中文👇','font-size:60px');
+  Q.forEach(([c,k,p,x,w],i)=>{const a=[P.k1,P.k2,P.k3][i],s=pop(t,a,.2),c2=['#ffe9a8','#ffc9c2','#cfe8ff'][i];
+   H+=`<div class="tile hw" style="left:${x}px;top:260px;width:${w}px;height:230px;background:${c2};font-size:170px;transform:scale(${t<P.d+.15?mix(.8,1,eo(seg(t,P.d,P.d+.15))):1})"><img src="${c}.png" style="max-width:86%;height:${c=='he'?165:140}px;object-fit:contain"></div>`;
+   if(s>0){M+=`<path d="M${x+w/2} 500V${mix(500,610,eo(seg(t,a,a+.15)))}" stroke="${O}" stroke-width="14" stroke-linecap="round"/>`;
+    H+=`<div class="tile" style="left:${x}px;top:620px;width:${w}px;height:285px;background:${c2};transform:translateY(${mix(-90,0,s)}px) scale(${s})"><div class=kr style="font-size:150px">${k}</div><div style="font-size:62px;line-height:1.2">${p}</div></div>`}});
+  if(t>=P.k1)H+=T('t',50,920,1,'韩语👆','font-size:60px');
+  M+=man(t,t>=P.same?1:2,540,1450,.72);
+  H+=T('stamp',170,1000,1,'一模一样！！',`font-size:125px;transform:scale(${slam(t,P.same)}) rotate(-6deg)`);
+ }else if(t<P.f){
+  B=burst(t,'#59c47c','#a5e6b2');
+  M+=man(t,5,540,1140,mix(1.3,1.08,eo(seg(t,P.e,P.e+.2))));
+  H+=T('hook',0,200,pop(t,P.e),'我没写错中文','font-size:136px');
+  H+=T('hook',0,370,pop(t,P.e+.45),'<b>我写的是韩语</b>','font-size:150px');
+ }else{
+  M+=man(t,5,540,1590,.72);
+  H+=`<div class="tile" style="left:60px;top:190px;width:880px;height:245px;background:#ffe14d;transform:scale(${pop(t,P.f)})"><div style="font-size:120px;line-height:1.1;display:flex;align-items:center;gap:26px">也＝<span class=kr style="font-size:165px">도</span><span style="font-size:66px">读「都 dōu」</span></div></div>`;
+  [['我也','나도','那都'],['你也','너도','闹都'],['咖啡也','커피도','扣皮都']].forEach(([c,k,p],i)=>{const s=pop(t,P.f+.3+i*.22);if(s>0)H+=`<div class="tile" style="left:60px;top:${465+i*190}px;width:880px;height:170px;background:#fff;transform:scale(${s});display:grid;grid-template-columns:290px 310px 230px;text-align:center"><span style="font-size:84px">${c}</span><span class=kr style="font-size:112px">${k}</span><span style="font-size:66px;color:#7a5a44">${p}</span></div>`});
+  H+=T('hook',-40,1045,pop(t,P.cta),'你帮我改中文，我教你韩语🤝','font-size:70px;-webkit-text-stroke:17px #3a2415');
+  H+=T('bub',95,1150,pop(t,P.cta+.45),'看懂的打：<span class=kr>나도</span>＝我也👇','font-size:76px;');
+ }
+ const dx=Math.sin(t*91)*sh,dy=Math.cos(t*77)*sh;document.body.style.background='#fffaf0';
+ bg.innerHTML=`<svg width=1080 height=1920 viewBox="0 0 1080 1920">${B}</svg>`;
+ w.innerHTML=`<svg width=1080 height=1920 viewBox="0 0 1080 1920">${F}${M}</svg>`;o.innerHTML=H;
+ o.style.transform=w.style.transform=`translate(${dx}px,${dy}px)`;
+ // red pen above the handwriting
+ w.style.zIndex=0;o.style.zIndex=1;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))};
+window.init=async p=>{P=p;for(let t=0;t<P.T;t+=.4){await render(t);await document.fonts.ready;for(const f of [...document.fonts])if(f.status=='loading')await f.loaded}};
+</script>
