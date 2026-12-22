@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([1,2].map(async n=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/'+n+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
+console.log(n,await p.evaluate(()=>[...document.querySelectorAll('.kr,.l,.ch')].filter(e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+2).map(e=>e.innerText)));
+await p.screenshot({path:`final/${n}_抖音_9x16.jpg`,quality:95,type:'jpeg'})}));await b.close()})()
