@@ -33,7 +33,7 @@ P(f'''<h2>받침이 <em>있어요? 없어요?</em></h2><div class="sub">{z("看�
 
 P(f'''<h2><em>이/가</em>는 언제 써요?</h2><div class="sub">{z("先记住这3种情况就够了。")}</div><div class="g">
 {h3("1. 누가 해요?","谁做这个动作？")}
-{two(ex(f"동생{R('이')} 자요.","弟弟（妹妹）在睡觉。"),ex(f"친구{R('가')} 와요.","朋友来。"))}
+{two(ex(f"동생{R('이')} 자요.","弟弟（妹妹）在睡觉。"),ex(f"친구{R('가')} 와요.","朋友要来。"))}
 {h3("2. 뭐가 어때요?","什么东西怎么样？（形容词）")}
 {two(ex(f"날씨{R('가')} 좋아요.","天气很好。"),ex(f"가방{R('이')} 비싸요.","包很贵。"))}
 {h3("3. 뭐가 있어요? 뭐가 없어요?","有什么？没有什么？")}
@@ -41,14 +41,14 @@ P(f'''<h2><em>이/가</em>는 언제 써요?</h2><div class="sub">{z("先记住�
 <div class="card tint"><h3>💡 중국 학생이 자주 틀려요 {z("最容易错")}</h3>{sm("中文「有钱」的「钱」像宾语，但是韩语的 있어요、없어요 前面要用 이/가。")}<p style="font-size:31px"><span class="x">✕</span> 돈을 있어요　→　<span class="o">○</span> 돈{R("이")} 있어요</p></div></div>''',3,'③ 이/가',z('主语'),0)
 
 V=[("먹다",f"밥{B('을')} 먹어요.","吃饭"),("마시다",f"물{B('을')} 마셔요.","喝水"),("보다",f"영화{B('를')} 봐요.","看电影"),("사다",f"옷{B('을')} 사요.","买衣服"),("배우다",f"한국어{B('를')} 배워요.","学韩语"),("좋아하다",f"고양이{B('를')} 좋아해요.","喜欢猫"),("만나다",f"친구{B('를')} 만나요.","见朋友"),("타다",f"버스{B('를')} 타요.","坐公交车")]
-P(f'''<h2><em>을/를</em>은 언제 써요?</h2><div class="sub">{z("用动词问一句「什么？谁？」，答案后面贴 을/를。")}</div><div class="g">
+P(f'''<h2><em>을/를</em>은 언제 써요?</h2><div class="sub">{z("在中文动词的后面问「什么？谁？」（吃什么？见谁？），答案就贴 을/를。")}</div><div class="g">
 <div class="card ink"><p style="font-size:33px;font-weight:700;line-height:1.6;margin:0">먹어요. → <span class="hl">뭐를</span> 먹어요? → 밥{BY("을")} 먹어요.</p><p style="color:#c9d3e6">{z("吃。→ 吃什么？→ 吃饭。")}</p></div>
 <table><tr><th>동사 {z("动词")}</th><th>예문 {z("例句")}</th><th>{z("中文")}</th></tr>'''+''.join(f'<tr><td class="nw" style="font-size:29px">{a}</td><td class="nw" style="font-size:31px;font-weight:700">{b}</td><td>{z(c)}</td></tr>' for a,b,c in V)+f'''</table>
 <div class="card tint"><h3>💡 을/를이 필요 없는 동사 {z("这些动词没有宾语")}</h3><p style="font-size:30px">자다 {z("睡觉")}　오다 {z("来")}　울다 {z("哭")}　웃다 {z("笑")}</p><p style="font-size:30px"><b>동생{R("이")} 자요.　친구{R("가")} 와요.</b></p>{sm("「睡什么？」「来什么？」很奇怪，所以不用 을/를。")}</div></div>''',4,'④ 을/를',z('宾语'),2)
 
-M=[(f"커피{R('가')} 좋아요.",f"커피{B('를')} 좋아해요.","좋다 是形容词 → 이/가。좋아하다（喜欢）是动词 → 을/를。"),(f"한국어{R('가')} 어려워요.",f"한국어{B('를')} 배워요.","어렵다（难）是形容词。배우다（学）是动词。"),(f"영화{R('가')} 재미있어요.",f"영화{B('를')} 봐요.","재미있다（有意思）是形容词。보다（看）是动词。")]
-P(f'''<h2>헷갈려요? <em>비교해 보세요</em></h2><div class="sub">{z("名词一样，但是后面是形容词还是动词，标签就不一样。")}</div><div class="g">
-'''+''.join(f'<div class="card" style="padding:14px 28px 17px"><div style="display:flex;font-size:34px;font-weight:700"><div style="flex:1">{a}</div><div style="flex:1">{b}</div></div>{sm(c)}</div>' for a,b,c in M)+f'''
+M=[(f"커피{R('가')} 좋아요.",f"커피{B('를')} 좋아해요.","我觉得咖啡很好。<br>좋다＝形容词|我喜欢咖啡。<br>좋아하다＝动词"),(f"한국어{R('가')} 어려워요.",f"한국어{B('를')} 배워요.","韩语很难。<br>어렵다＝形容词|学韩语。<br>배우다＝动词"),(f"영화{R('가')} 재미있어요.",f"영화{B('를')} 봐요.","电影很有意思。<br>재미있다＝形容词|看电影。<br>보다＝动词")]
+P(f'''<h2>헷갈려요? <em>비교해 보세요</em></h2><div class="sub">{z("形容词 → 이/가。能问「…什么？」的动词，它的对象 → 을/를。")}</div><div class="g">
+'''+''.join(f'<div class="card" style="padding:14px 28px 17px"><div style="display:flex;font-size:34px;font-weight:700"><div style="flex:1">{a}{sm(c.split("|")[0])}</div><div style="flex:1">{b}{sm(c.split("|")[1])}</div></div></div>' for a,b,c in M)+f'''
 <table><tr><th>틀려요 ✕</th><th>맞아요 ○</th><th>{z("为什么")}</th></tr>
 <tr><td>저가 했어요.</td><td><b>{R("제가")} 했어요.</b></td><td>{z("저＋가 → 제가")}</td></tr>
 <tr><td>책을 있어요.</td><td><b>책{R("이")} 있어요.</b></td><td>{z("있어요 前面用 이/가")}</td></tr>
@@ -66,7 +66,7 @@ P(f'''<h2>연습해요 ① <em>고르기</em></h2><div class="sub">{z("先看收
 
 P(f'''<h2>연습해요 ② <em>쓰기</em></h2><div class="sub">{z("4단계：一句话里两个标签都要用！").replace("4단계：","")}</div><div class="g">
 <div class="card"><h3>4단계. 두 칸을 다 채우세요. <span class="sm">{z("两个空都要填")}</span></h3>'''+''.join(f'<p style="font-size:30px;line-height:1.75;margin:0">{i}. {a}{BL} {b}{BL} {c} <span class="sm" style="font-size:24px">{z(t)}</span></p>' for i,(a,b,c,t) in enumerate([("엄마","김밥","만들어요.","妈妈做紫菜包饭"),("친구","음악","들어요.","朋友听音乐"),("선생님","한국어","가르쳐요.","老师教韩语"),("고양이","우유","마셔요.","猫喝牛奶"),("누","제 빵","먹었어요? 😡","谁吃了我的面包？")],1))+f'''</div>
-<div class="card tint"><h3>5단계. 틀린 곳을 고치세요. <span class="sm">{z("每句有一个错")}</span></h3>'''+''.join(f'<p style="font-size:30px;line-height:1.75;margin:0">{i}. {a} → <span class="bl" style="min-width:360px"></span></p>' for i,a in enumerate(["저가 할게요.","돈을 없어요.","저는 지하철이 타요.","가방가 커요."],1))+f'''</div>
+<div class="card tint"><h3>5단계. 틀린 곳을 고치세요. <span class="sm">{z("每句有一个错")}</span></h3>'''+''.join(f'<p style="font-size:30px;line-height:1.75;margin:0">{i}. {a} <span class="sm" style="font-size:24px">{z(t)}</span> → <span class="bl" style="min-width:330px"></span></p>' for i,(a,t) in enumerate([("저가 할게요.","我来做"),("돈을 없어요.","没有钱"),("저는 지하철이 타요.","我坐地铁"),("가방가 커요.","包很大")],1))+f'''</div>
 <div class="card"><h3>6단계. 한국어로 쓰세요. <span class="sm">{z("翻译成韩语")}</span></h3>'''+''.join(f'<div style="display:flex;align-items:flex-end;gap:16px;height:56px;font-size:28px"><span class="nw">{i}. {z(a)}</span><span style="flex:1;border-bottom:3px solid #cfc8b8"></span></div>' for i,a in enumerate(["天气很好。","有时间。","朋友喝咖啡。","弟弟看电影。"],1))+'''</div></div>''',7,'⑦ 연습',z('练习'),2)
 d.save(OUT+'/s.html')
 
