@@ -34,7 +34,7 @@ P(f'''<div style="margin-top:150px;font-size:38px;font-weight:700;color:#ffb48f"
 <div style="margin-top:auto;margin-bottom:60px;border-top:3px solid #5a5249;padding-top:34px;font-size:36px;line-height:1.85">1　Claude 是什么？<br>2　什么叫「技能」？<br>3　我平时怎么用它<br>4　怎么开始，要注意什么<br>5　全部技能清单（{N}个）</div>''','background:#26231f;color:#fff')
 P('''<h2>Claude 是什么？</h2><div class="ko">클로드가 뭐예요?</div>
 <div class="lead">美国公司 Anthropic 做的 AI 助手。<br>和豆包、DeepSeek、ChatGPT 是<b>同一类</b>东西。</div>
-<div class="box dark"><h3>它能做什么？</h3><p>聊天、翻译、写文章、看图片、查资料，<br>还能直接做出 PPT、Word、表格、网页和视频。</p></div>
+<div class="box dark"><h3>它能做什么？</h3><p>聊天、翻译、写文章、看图片、查资料，<br>还能直接做出 PPT、Word、表格和小网页。</p></div>
 <div class="lead" style="font-weight:900;margin-top:36px">把它想成一个<b>新来的实习生</b>：</div>
 <table><tr><td>Claude</td><td>很聪明的实习生，但是不了解你</td></tr>
 <tr><td>提示词</td><td>你给他布置的任务<small>说得越清楚，做得越好 · 프롬프트</small></td></tr>
@@ -53,18 +53,18 @@ P('''<h2>我平时怎么用它？</h2><div class="ko">저는 이렇게 써요</d
 <div class="box"><h3>🖼️ 做图片和资料</h3><p>我出想法和内容，它排版、检查错误。<br>你现在看的这份资料，也是它做的。</p></div>
 <div class="box dark"><p style="margin:0">但是，<b>最后做决定的是我</b>。<br>它写错过，我也改过它很多次。</p></div>''')
 P('''<h2>怎么开始？</h2><div class="ko">어떻게 시작해요?</div>
-<div class="box"><h3>① 打开技能</h3><p>设置里打开「代码执行和文件创建」，再到「自定义 → 技能」里打开想用的。菜单名字可能会变。</p></div>
+<div class="box"><h3>① 打开技能</h3><p>菜单是英文的：Settings → Capabilities，打开「Code execution and file creation」（文件创建），再去 Skills 里打开想用的。新版的 Skills 在 Plugins 里。</p></div>
 <div class="box"><h3>② 直接说你想做什么</h3><p>不用背技能的名字，它会自己判断用哪个。</p></div>
 <div class="box"><h3>③ 不满意，就继续改</h3><p>「太长了」「再有趣一点」「像朋友说话那样」。</p></div>
 <div class="lead" style="font-weight:900;margin-top:32px">好的提示词 ＝ <b>背景 ＋ 任务 ＋ 要求</b></div>
 <table><tr><td>😐 一般</td><td>帮我写自我介绍。</td></tr>
-<tr><td>😎 更好</td><td>我是大学生，学了三个月韩语。<small>背景 · 배경</small>帮我写一段韩语自我介绍。<small>任务 · 할 일</small>5句话，用简单的词，每句加中文意思。<small>要求 · 조건</small></td></tr></table>''')
+<tr><td>😎 更好</td><td>我是大一新生，明天社团第一次见面。<small>背景 · 배경</small>帮我写一段自我介绍。<small>任务 · 할 일</small>30秒能说完，好笑一点，不要太正式。<small>要求 · 조건</small></td></tr></table>''')
 P('''<h2>要注意什么？</h2><div class="ko">주의할 점</div>
 <div class="box"><h3>🤥 它也会说错</h3><p>而且说错的时候也很自信。数字、日期、新闻、考试答案，一定要自己再查一遍。</p></div>
-<div class="box"><h3>🔒 不要发隐私</h3><p>身份证、密码、银行卡、别人的照片和聊天记录，都不要随便发给 AI。</p></div>
+<div class="box"><h3>🔒 不要发隐私</h3><p>身份证、密码、银行卡、别人的聊天记录，都不要发。</p></div>
 <div class="box"><h3>📦 别人做的技能，先看再装</h3><p>不认识的人做的技能，先看里面写了什么。</p></div>
 <div class="box"><h3>📚 不要让它替你学习</h3><p>别说「帮我写作业」，<br>说「<b>告诉我哪里错了，为什么错</b>」。</p></div>
-<div class="box dark"><h3>🌏 在中国能用吗？</h3><p>Claude 的官方支持地区里<b>没有中国大陆</b>。<br>不过今天学的提问方法，用在豆包、Kimi、DeepSeek 上也一样有用。</p></div>''')
+<div class="box dark"><h3>🌏 在中国能用吗？</h3><p>官方支持地区里<b>没有中国大陆</b>，注册要<b>年满18岁</b>。<br>今天学的提问方法，用在豆包、DeepSeek 上也有用。</p></div>''')
 first=True
 parts=[]
 for e,z,k,rows in G:

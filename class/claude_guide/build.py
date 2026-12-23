@@ -53,7 +53,7 @@ P(f'''<h2>先认识这个<em>输入框</em></h2><div class="sub">网页 claude.a
 <div class="card" style="border:4px solid #22252e;padding:26px 30px"><div style="font-size:33px;color:#a39d8e">How can I help you today?　<span style="font-size:26px">（想聊什么，写在这里）</span></div>
 <div style="display:flex;align-items:center;gap:14px;margin-top:60px"><div style="font-size:50px;font-weight:500;line-height:1">＋</div>{dot(1)}<div style="margin-left:auto;font-size:29px;font-weight:700;background:#f1ebdf;border-radius:12px;padding:6px 18px">模型名字 ▾</div>{dot(2)}<div style="font-size:42px">🎙️</div>{dot(3)}<div style="font-size:30px;background:#22252e;color:#fff;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center">▮▮▮</div>{dot(4)}</div></div>
 <table><tr><td class="nw">① ＋</td><td>加照片、文件，打开上网搜索</td></tr><tr><td class="nw">② 模型名字</td><td>换模型，调「用多少力气」</td></tr><tr><td class="nw">③ 麦克风</td><td>你说话，它帮你打字</td></tr><tr><td class="nw">④ 声波</td><td>像打电话一样聊天，可以说中文</td></tr></table>
-<div class="card tint"><h3>没有中文菜单，怎么办？</h3><p>菜单目前没有中文，但是<b class="hl">聊天可以全程用中文</b>。记住这4个词就够了：</p><p style="line-height:1.75">{en("New chat")} 新对话　{en("Settings")} 设置<br>{en("Projects")} 项目　　{en("Skills")} 技能</p></div>
+<div class="card tint"><h3>没有中文菜单，怎么办？</h3><p>菜单目前没有中文，但是<b class="hl">聊天可以全程用中文</b>。先记这4个词：</p><p style="line-height:1.75">{en("New chat")} 新对话　{en("Settings")} 设置<br>{en("Projects")} 项目　　{en("Skills")} 技能（新版在 {en("Plugins")} 里）</p></div>
 <div class="card ink"><h3>开始之前要知道</h3><p>· 官方要求<b class="hl">年满18岁</b>才能注册。<br>· 官方支持地区里<b class="hl">没有中国大陆</b>。上课时看老师演示就行；<br>　第1、2关和 BOSS 的方法，用豆包、DeepSeek 也能练。</p></div></div>''',tag='准备',ko='시작 전 준비')
 
 # 4 L1
@@ -67,8 +67,8 @@ P(f'''<h2>把话<em>说清楚</em></h2><div class="sub">它很聪明，但是<b>
 k=lambda c,s:f'<span class="k" style="background:{c}">{s}</span>'
 c5=['#d23c5c','#2f6fd0','#e0662b','#3f8f4f','#6a55c9']
 P(f'''<h2>万能公式：<em>5块积木</em></h2><div class="sub">不用每次都放5块。先放前三块，答案就会好很多。</div><div class="g">
-<table>'''+''.join(f'<tr><td class="nw">{k(c5[i],a)}</td><td>{b}<div class="sm">{d}</div></td></tr>' for i,(a,b,d) in enumerate([("我是谁","「我是大二学生，第一次做演讲」","배경 · 它才知道该说多深、多浅"),("做什么","「写一份3分钟的演讲稿」","할 일 · 用动词：写、改、翻译、比较、解释"),("要什么样","「400字左右，开头要有一个问题」","조건 · 长度、语气、格式"),("不要什么","「不要像念课文，不要用成语」","빼고 싶은 것 · 很多人忘了这块"),("给个例子","「开头像这样：你今天看了几次手机？」","예시 · 说不清楚的时候，例子最快")]))+f'''</table>
-<div><div class="lab" style="margin-bottom:10px">放在一起，就是这样：</div><div class="card" style="font-size:30px;line-height:1.7;border:4px solid #22252e">{k(c5[0],"我是谁")} 我是大二学生，下周第一次在全班面前演讲。{k(c5[1],"做什么")} 帮我写一份3分钟的演讲稿，题目是「少看手机」。{k(c5[2],"要什么样")} 400字左右，开头要有一个问题。{k(c5[3],"不要什么")} 不要像念课文，不要用成语。{k(c5[4],"给个例子")} 开头像这样：「你今天看了几次手机？」</div></div>
+<table>'''+''.join(f'<tr><td class="nw">{k(c5[i],a)}</td><td>{b}<div class="sm">{d}</div></td></tr>' for i,(a,b,d) in enumerate([("我是谁","「我是大二学生，第一次做演讲」","배경 · 它才知道该说多深、多浅"),("做什么","「写一份3分钟的演讲稿」","할 일 · 用动词：写、改、翻译、比较、解释"),("要什么样","「600字左右，开头要有一个问题」","조건 · 长度、语气、格式"),("不要什么","「不要像念课文，不要用成语」","빼고 싶은 것 · 很多人忘了这块"),("给个例子","「开头像这样：你今天看了几次手机？」","예시 · 说不清楚的时候，例子最快")]))+f'''</table>
+<div><div class="lab" style="margin-bottom:10px">放在一起，就是这样：</div><div class="card" style="font-size:30px;line-height:1.7;border:4px solid #22252e">{k(c5[0],"我是谁")} 我是大二学生，下周第一次在全班面前演讲。{k(c5[1],"做什么")} 帮我写一份3分钟的演讲稿，题目是「少看手机」。{k(c5[2],"要什么样")} 600字左右，开头要有一个问题。{k(c5[3],"不要什么")} 不要像念课文，不要用成语。{k(c5[4],"给个例子")} 开头像这样：「你今天看了几次手机？」</div></div>
 <div class="card tint"><h3>🪄 懒人绝招</h3><p>不知道该说什么？最后加一句：<br><b class="hl">「开始之前，先问我3个问题。」</b>它会自己来问你缺什么。</p></div></div>''',1,ko='질문 공식')
 
 # 6 L2
@@ -122,13 +122,13 @@ P(f'''<h2>选模型，<em>省额度</em></h2><div class="sub">像选交通工具
 P(f'''<h2>自己做一个<em>技能</em></h2><div class="sub">同样的要求你已经说了三次？那就把它<b>存成技能</b>。</div><div class="g">
 <div class="card" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;padding:24px 22px">'''+''.join(f'<div><div style="font-size:52px">{e}</div><div style="font-size:29px;font-weight:900">{a}</div><div class="sm" style="font-size:24px;line-height:1.4">{b}</div></div>' for e,a,b in [("🗣️","① 说","告诉它你想做什么技能"),("👀","② 看","读一遍它写的说明书"),("🧪","③ 试","用一个真的例子试试"),("💾","④ 存","保存，然后打开")])+f'''</div>
 <div class="chat">{me("用 skill-creator 帮我做一个技能，名字叫「作文挑错老师」。<br>我发一篇作文，你只告诉我哪里错、为什么错，不要替我写。<br>开始之前，先问我3个问题。")}</div>
-<div class="card" style="border:4px solid #22252e;font-size:26.5px;line-height:1.5"><div class="lab" style="margin-bottom:6px">📄 SKILL.md　说明书大概长这样</div><span style="color:#8d8778">---</span><br><b class="hl">name:</b> essay-checker<br><b class="hl">description:</b> 用户发来作文，想知道哪里有问题时使用<br><span style="color:#8d8778">---</span><br>1. 先说一个写得好的地方<br>2. 只挑最重要的3个错误，每个都说明原因<br>3. 不要重写整篇，让用户自己改<br>4. 不确定的时候，要说「我不确定」</div>
-<div class="card tint"><h3>好技能的秘密</h3><p>· <b class="hl">description 最重要。</b>它靠这句话决定什么时候用。<br>· 一个技能只做一件事，再放一个你满意的例子。<br>· 找不到 skill-creator？去 {en("Skills")} 列表里把它打开。</p></div>
+<div class="card" style="border:4px solid #22252e;font-size:26.5px;line-height:1.5"><div class="lab" style="margin-bottom:6px">📄 SKILL.md　说明书大概长这样</div><span style="color:#8d8778">---</span><br><b class="hl">name:</b> 作文挑错老师<br><b class="hl">description:</b> 用户发来作文，想知道哪里有问题时使用<br><span style="color:#8d8778">---</span><br>1. 先说一个写得好的地方<br>2. 只挑最重要的3个错误，每个都说明原因<br>3. 不要重写整篇，让用户自己改<br>4. 不确定的时候，要说「我不确定」</div>
+<div class="card tint"><h3>好技能的秘密</h3><p>· <b class="hl">description 最重要。</b>它靠这句话决定什么时候用。<br>· 一个技能只做一件事，再放一个你满意的例子。<br>· 找不到 skill-creator？先看第5关的设置，再去 {en("Skills")} 里打开它。</p></div>
 <div class="go"><b>⚠️ 小心</b>　网上下载的技能，先读完再装。看不懂的，就别装。</div></div>''',8,ko='나만의 스킬')
 
 # 13 进阶
 P(f'''<h2>隐藏关：<em>让它自己动手</em></h2><div class="sub">会聊天以后，可以慢慢试这些。不急，知道有就行。</div><div class="g">
-<div class="card"><h3>🔌 连接器　{en("Connectors")}</h3><p>让它连上日历、邮箱、网盘。<br>「看看我下周哪天有空，帮我安排3次复习。」</p></div>
+<div class="card"><h3>🔌 连接器　{en("Connectors")}</h3><p>让它连上日历、邮箱、网盘。免费版能连的比较少。<br>「看看我下周哪天有空，帮我安排3次复习。」</p></div>
 <div class="card"><h3>⏰ 定时任务　{PAY}</h3><p>到时间，自己做。<br>「每天早上8点，给我5个英语单词和例句。」</p></div>
 <div class="card"><h3>🖱️ 帮你操作网页和电脑　{PAY}</h3><p>它可以自己打开网页、点按钮、填表。<br>「打开这3个网页，比较价格，做成表格。」</p></div>
 <div class="card"><h3>💻 Claude Code　{PAY}</h3><p>给写程序的人用的，不过<b class="hl">不会写程序也能用</b>。<br>你说目标，它自己写、自己测试、自己改。</p></div>
@@ -138,7 +138,7 @@ P(f'''<h2>隐藏关：<em>让它自己动手</em></h2><div class="sub">会聊天
 # 14 BOSS
 P(f'''<h2>BOSS：<span style="color:#ffd75e">抓出它的错</span></h2><div class="sub" style="color:#cfcabd">AI 会编出不存在的东西，而且语气特别自信。<br>这叫「<b style="color:#ffd75e">幻觉</b>」。</div><div class="g">
 <div><div class="lab" style="color:#cfcabd;margin-bottom:10px">🕵️ 练习题：下面的回答有2个错，你能找到吗？</div><div class="ai" style="color:#22252e;max-width:none;font-size:32px">Claude 是 <b>OpenAI</b> 公司做的。<br>它可以像画图 AI 一样，<b>直接生成照片</b>。</div></div>
-<div style="background:#343846;border-radius:26px;padding:20px 30px;font-size:29px;line-height:1.55"><b style="color:#ffd75e">答案</b>　① 是 Anthropic 做的。② 它不能那样生成照片（第5关讲过）。<br><b>第2个更危险</b>：听起来太正常了，很容易就信了。</div>
+<div style="background:#343846;border-radius:26px;padding:20px 30px;font-size:29px;line-height:1.55"><b style="color:#ffd75e">答案</b>　① 是 Anthropic 做的。② 它不能那样生成照片（见第5关）。<br><b>第2个更危险</b>：听起来太正常了，很容易就信了。</div>
 <div class="card" style="color:#22252e"><h3>最容易错的5种东西</h3><p>📅 日期和营业时间　　💰 价格　　🔗 链接和书名<br>🧮 很长的计算　　　　⚖️ 法律、签证、健康</p></div>
 <table style="color:#22252e"><tr><th>抓错5句话</th></tr><tr><td>这个信息的来源是什么？请给我链接。</td></tr><tr><td>你有多大把握？哪里最不确定？</td></tr><tr><td>假装你是挑剔的老师，找出你自己的错。</td></tr><tr><td>请上网再查一遍。</td></tr><tr><td>如果这个答案是错的，最可能错在哪里？</td></tr></table>
 <div style="font-size:33px;font-weight:900;line-height:1.45;text-align:center">它负责快，<span style="color:#ffd75e">你负责对</span>。<br><span style="font-size:27px;font-weight:500;color:#cfcabd">签证、看病、花大钱的事，一定要问真正的专家。</span></div></div>''',dk=True,tag='BOSS',ko='오류 잡아내기')
