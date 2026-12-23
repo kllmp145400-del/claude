@@ -23,7 +23,7 @@ d.P(f'''<h2>과거형 <em>10문제</em> ✍️</h2><div class="sub">{z("过去�
 <div class="card tint"><h3>대답하세요. {g("用过去式回答")}</h3>{p}10. 어제 저녁에 뭐 먹었어요? {g("昨天晚上吃什么了？")}<br>　→ 저는 어제 저녁에 {LONG(430)}.</p></div></div>''',0,'시험','小测试',1)
 d.save(OUT+'/s.html')
 t=Doc('과거형 10문제 · 정답',0)
-rows=[(x,y) for *_,x,y in A]+[(x,y) for *_,x,y in B]+[(x,y) for *_,x,y in C]+[('저는 어제 저녁에 <b>라면을 먹었어요</b>. (예시)','我昨天晚上吃泡面了。只要用了 먹었어요 就对')]
+rows=[(x,y) for *_,x,y in A]+[(x,y) for *_,x,y in B]+[(x,y) for *_,x,y in C]+[('저는 어제 저녁에 <b>라면을 먹었어요</b>. (예시)','我昨天晚上吃泡面了。吃什么都行，用 을/를 먹었어요 就对')]
 t.P(f'''<h2>정답 <em>{z("答案")}</em></h2><div class="g"><table><tr><th></th><th>정답</th><th>{z("为什么")}</th></tr>'''+''.join(f'<tr><td class="nw"><b>{i}</b></td><td style="font-size:31px;font-weight:{400 if "<b>" in x else 700}">{x}</td><td>{z(y)}</td></tr>' for i,(x,y) in enumerate(rows,1))+f'''</table>
-<div class="card tint"><h3>점수 {z("得分")}</h3><p style="font-size:30px;line-height:1.7;margin:0">9~10 → 다음 문법으로! {g("可以学下一个语法了 🎉")}<br>6~8 → 틀린 것만 다시! {g("错的题再做一遍 💪")}<br>0~5 → 1, 2쪽을 다시 봐요. {g("再看一遍第1、2页 📖")}</p></div></div>''',0,'정답','먼저 풀고 보세요',5)
+<div class="card tint"><h3>점수 {z("得分")}</h3><p style="font-size:30px;line-height:1.7;margin:0">9~10 → 다음 문법으로! {g("可以学下一个语法了 🎉")}<br>6~8 → 틀린 것만 다시! {g("错的题再做一遍 💪")}<br>0~5 → 과거형 자료 1, 2, 4쪽! {g("再看一遍过去式资料第1、2、4页 📖")}</p></div></div>''',0,'정답','먼저 풀고 보세요',5)
 t.save(OUT+'/t.html')
