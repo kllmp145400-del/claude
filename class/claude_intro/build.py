@@ -50,7 +50,7 @@ P('''<h2>我平时怎么用它？</h2><div class="ko">저는 이렇게 써요</d
 <div class="box"><h3>🏟️ 点子竞技场 <span style="font-size:26px;color:#9b8f81">arena</span></h3><p>5个「写手」各写一版标题，按100分打分，<br>最后只留下冠军。</p></div>
 <div class="box"><h3>⚖️ AI 法庭 <span style="font-size:26px;color:#9b8f81">court</span></h3><p>一个说「这个点子不行」，一个说「行」，<br>陪审员投票，法官写判决。<br>好处：它不会只说<b>好听的话</b>。</p></div>
 <div class="box"><h3>🎬 剪视频 <span style="font-size:26px;color:#9b8f81">gh-video</span></h3><p>视频用手机拍，它帮我剪、加字幕、加音效。<br>最近一条10秒的视频，约13小时有<b>1.8万播放</b>。</p></div>
-<div class="box"><h3>🇰🇷 做韩语卡片</h3><p>我出韩语句子和想法，它排版、配谐音、检查错误。</p></div>
+<div class="box"><h3>🖼️ 做图片和资料</h3><p>我出想法和内容，它排版、检查错误。<br>你现在看的这份资料，也是它做的。</p></div>
 <div class="box dark"><p style="margin:0">但是，<b>最后做决定的是我</b>。<br>它写错过，我也改过它很多次。</p></div>''')
 P('''<h2>怎么开始？</h2><div class="ko">어떻게 시작해요?</div>
 <div class="box"><h3>① 打开技能</h3><p>设置里打开「代码执行和文件创建」，再到「自定义 → 技能」里打开想用的。菜单名字可能会变。</p></div>
@@ -83,12 +83,6 @@ for e,z,k,rows in parts:
 pages.append(cur)
 for q in pages:
     P(''.join(f'<div{" style=margin-top:34px" if i else ""}><div class="hd"><i>{e}</i><h2>{t}</h2><div class="ko">{k}</div></div><div class="ls">'+''.join(f'<div class="r"><div class="a"><strong>{n}</strong><code>{d}</code><em>{o}</em></div><div class="d">{s}</div></div>' for d,n,s,o in c)+'</div></div>' for i,(e,t,k,c) in enumerate(q)))
-W=[("인공지능","人工智能","因公机能","in-gong-ji-neung"),("대화","对话","呆花","dae-hwa"),("준비","准备","准比","jun-bi"),("명령","命令","命宁","myeong-nyeong"),("정리","整理","炯尼","jeong-ni")]
-P('''<h2>顺便学5个韩语词</h2><div class="ko">오늘의 한국어: AI 단어 5개</div>
-<div class="lead">韩语里很多词来自汉字，<br>所以听起来有点像中文。<b>先读一读，再猜意思！</b></div>
-<table>'''+''.join(f'<tr><td style="line-height:1.2;padding:12px 26px;font-size:54px;color:#26231f;font-family:Noto Sans KR">{a}<small style="font-weight:500;line-height:1.1">{r}</small></td><td style="font-size:36px">读音：{c}</td><td style="font-size:44px;font-weight:900">{b}</td></tr>' for a,b,c,r in W)+'''</table>
-<div class="box dark" style="padding:18px 34px;margin-top:18px"><h3 style="font-family:'Noto Sans KR'">클로드, 이거 정리해 줘!</h3><p>Claude，帮我整理一下这个！</p></div>
-<div class="lead" style="margin-top:18px;line-height:1.4;font-weight:900">💬 讨论：如果你有一个 AI 助手，<br>你最想让它帮你做什么？</div>''')
 T=len(pg)
 open('i.html','w').write(S+''.join(f'<div class="p" style="{s}">{h}'+('' if i==0 else f'<div class="ft"><span>认识一下 Claude</span><span>{i+1} / {T}</span></div>')+'</div>' for i,(h,s) in enumerate(pg)))
 open('r.js','w').write('''const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1440}});await p.goto('file://'+__dirname+'/i.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(600);
