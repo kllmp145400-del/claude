@@ -9,25 +9,27 @@ C=[(0,2.4,"认真测评一下<br>老师送我的熊猫笔","hook"),(2.4,4.25,"�
 SFX=[("1014",4.32,.4),("1014",4.78,.34),("1014",8.62,.45),("1018",11.0,.35)]
 if os.path.basename(src).startswith("01cfe35e"):                          # 책갈피+펜 19.3초(펜 부분은 3.285초 뒤로 밀림)
     o=3.285;DUR=19.34;tag="gift2";sh=lambda L:[(round(c[0]+o,3),min(99,round(c[1]+o,3)),*c[2:]) for c in L]
-    C=[(0,2.65,"<b>书签</b>：一只在睡觉<br>一只准备去游泳",""),(2.65,3.95,"只有我，还在上课","fun"),
-       (3.95,5.85,"<b>熊猫笔</b>：看起来很老实",""),(5.85,7.5,"其实站都站不稳","fun"),(7.5,8.89,"性格：特别听话<br>一直在点头",""),
-       (8.89,10.29,"比我上课还认真","fun"),(10.29,11.89,"等等，它过来了……",""),(11.89,13.24,"<i>안녕!</i><br>安宁＝你好！","ko"),
-       (13.24,14.29,"朋友，靠太近了","fun"),(14.29,15.2,"它生气走了","fun"),(15.2,16.4,"差点忘了，它是笔",""),
-       (16.4,17.5,"测评结果：<b>舍不得用</b>","hook"),(17.5,99,"书签和笔<br>哪个更可爱？","hook")]
-    SFX=[("1014",7.6,.4),("1014",8.06,.34),("1014",11.9,.5),("1490",13.6,.3),("1018",17.55,.3)]
+    C=[(0,2.65,"这是书签<br>一只在睡觉，一只要去游泳",""),(2.65,3.95,"就我还在上课",""),(3.95,5.85,"这支笔看着挺老实的",""),
+       (5.85,7.5,"结果站都站不稳",""),(7.5,8.89,"老师说什么它都点头",""),(8.89,10.29,"跟我一样，没听懂",""),
+       (10.29,11.89,"等下，它过来了",""),(11.89,13.24,"안녕（安宁）<br>它在说你好",""),(13.24,14.29,"朋友，太近了",""),
+       (14.29,15.2,"生气了",""),(15.2,16.4,"差点忘了，它是笔",""),(16.4,17.5,"算了，舍不得用",""),(17.5,99,"你们觉得哪个更可爱",""),]
+    SFX=[("1014",7.6,.26),("1014",8.06,.22),("1014",11.9,.32)]
 elif os.path.basename(src).startswith("20675879"):                        # 간식 3봉지 0~19.1초(그 뒤는 책갈피·펜 영상)
     DUR=19.1;tag="snack2";T="认真测评老师的零食🌶️"
-    C=[(0,1.9,"<i>저 매운 거 못 먹어요</i><br>我不能吃辣","ko"),(1.9,3.35,"老师送了我三包……",""),(3.35,5.35,"<b>辣条</b>：辣字写这么大<br>我看见了",""),
-       (5.35,7.05,"老师，我们有仇吗？","fun"),(7.05,9.3,"没事，还有两包","fun"),(9.3,10.75,"第二包：<b>火鸡面味</b>","hook"),
-       (10.75,12.75,"老师可能怕我想家",""),(12.75,14.1,"想家，但不想吃辣","fun"),(14.1,15.2,"先冷静一下",""),
-       (15.2,16.05,"第三包：<b>麻辣麻辣</b>","hook"),(16.05,17.45,"怕我听不懂<br>说了两遍","fun"),(17.45,99,"测评结果：<b>不敢吃</b><br>哪包最不辣？","hook")]
-    SFX=[("1018",17.5,.3)]
+    C=[(0,1.9,"저 매운 거 못 먹어요<br>我真的不能吃辣",""),(1.9,3.35,"然后老师送了我三包零食",""),(3.35,5.35,"辣条，字写这么大<br>怕我看不见",""),
+       (5.35,7.05,"老师真贴心",""),(7.05,9.3,"没事，还有两包",""),(9.3,10.75,"火鸡面味的",""),
+       (10.75,12.75,"怕我想家",""),(12.75,14.1,"想家，但也不想吃辣",""),(14.1,15.2,"先冷静一下",""),
+       (15.2,16.05,"麻辣麻辣",""),(16.05,17.45,"怕我听不懂，说了两遍",""),(17.45,99,"老师，我们有仇吗<br>哪包最不辣啊","")]
+    SFX=[]   # 진짜 봉지 소리만
 else: tag="full"
 b=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"build.py")).read()
 CSS=b[b.index("CSS='''")+7:b.index("</style>'''")].replace("width:1080px;height:1920px","width:1440px;height:1920px").replace("width:1080px;top:1430px","width:1440px;top:1480px").replace("&display=block","&family=ZCOOL+KuaiLe&display=block").replace("66px/1.38","94px/1.4").replace("size:80px","size:104px").replace("86px","112px")+".t{top:285px;font:400 134px \"ZCOOL KuaiLe\",\"Noto Color Emoji\";letter-spacing:2px}b{color:#9BEB4F;font-weight:900}.fun{font:400 118px/1.35 \"ZCOOL KuaiLe\"}</style>"
 JS=b[b.index("const {chromium}"):b.index("await b.close()})()")+len("await b.close()})()")].replace("width:1080","width:1440")
+CSS=CSS.replace("<style>",'<link rel=stylesheet href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css"><style>',1)+"""<style>
+div{font:400 88px/1.36 "LXGW WenKai Screen","Noto Color Emoji";letter-spacing:0;text-shadow:none;top:1340px;transform:none}.t{font:400 96px/1.36 "LXGW WenKai Screen","Noto Color Emoji";letter-spacing:0;top:auto;bottom:1478px}</style>"""
 json.dump([CSS+f'<div class="t">{T}</div><div class="{c[3]}">{c[2]}</div>' for c in C],open(f"{d}/{tag}.json","w"));open(f"{d}/shot.js","w").write(JS)
 sp.run(["node",f"{d}/shot.js",d,tag],check=True)
+if not os.path.exists(f"{d}/hit.wav"): sp.run(["ffmpeg","-y","-v","error","-ss","2.99","-t","0.7","-i",f"{d}/566.wav","-af","lowpass=f=2500,afade=t=in:d=0.004,afade=t=out:st=0.25:d=0.45",f"{d}/hit.wav"],check=True)
 y=np.zeros(int(48000*(DUR+4)))
 for f,t,g in SFX:
     a=np.frombuffer(sp.run(["ffmpeg","-v","error","-i",f"{d}/{f}.wav","-ac","1","-ar","48000","-f","f32le","-"],capture_output=True,check=True).stdout,np.float32);q=int(t*48000);y[q:q+len(a)]+=a/abs(a).max()*g
@@ -37,5 +39,5 @@ if not os.path.exists(base): sp.run(["ffmpeg","-y","-v","error","-i",src,"-t",st
    "pad=1440:1920:0:480:black,setsar=1"),"-c:v","libx264","-crf","11","-preset","veryfast","-c:a","pcm_s16le","-f","mov",base],check=True)
 v="[0:v]null[v0];"
 for i,c in enumerate(C): v+=f"[v{i}][{i+2}:v]overlay=0:0:enable='gte(t,{c[0]})*lt(t,{c[1]})'[v{i+1}];"
-v+="[0:a]highpass=f=130,lowpass=f=9000,afftdn=nr=18:nf=-36:tn=1,volume=3dB[r];[r][1:a]amix=inputs=2:normalize=0:duration=first,volume=7dB,alimiter=limit=0.8:level=disabled,aresample=48000[a]"
-sp.run(["ffmpeg","-y","-v","error","-i",base,"-i",f"{d}/{tag}_sfx.wav",*sum([["-i",f"{d}/{tag}_{i}.png"] for i in range(len(C))],[]),"-filter_complex",v,"-map",f"[v{len(C)}]","-map","[a]","-c:v","libx264","-crf","17","-preset","fast","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-movflags","+faststart","-c:a","aac","-b:a","192k",out],check=True)
+v+="[0:a]highpass=f=130,lowpass=f=9000,afftdn=nr=14:nf=-36:tn=1,volume=3dB[r];[r][1:a]amix=inputs=2:normalize=0:duration=first,volume=7dB,alimiter=limit=0.8:level=disabled,aresample=48000[a]"
+sp.run(["ffmpeg","-y","-v","error","-i",base,"-i",f"{d}/{tag}_sfx.wav",*sum([["-i",f"{d}/{tag}_{i}.png"] for i in range(len(C))],[]),"-filter_complex",v,"-map",f"[v{len(C)}]","-map","[a]","-c:v","libx264","-crf","16","-preset","veryfast","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-movflags","+faststart","-c:a","aac","-b:a","192k",out],check=True)
