@@ -15,11 +15,9 @@ if os.path.basename(src).startswith(("01cfe35e","345452cf")):                   
     SFX=[]   # 12/25 사용자: 효과음 넣지 않기, 현장 소리만
 elif os.path.basename(src).startswith("20675879"):                        # 간식 3봉지 0~19.1초(그 뒤는 책갈피·펜 영상)
     DUR=19.1;tag="snack2";T="认真测评老师的零食🌶️"
-    T="锐评老师的零食，屁股慌了🌶️"   # 선생님은 아주 착한 분 → 원망·비꼬기 금지, 놀림은 본인만
-    C=[(0,1.9,"저 매운 거 못 먹어요<br>我吃辣的水平，拉完了",""),(1.9,3.35,"老师人太好了，送我三包",""),(3.35,5.35,"第一包，辣条<br>第一个字就在警告我",""),
-       (5.35,7.05,"但是老师送的，必须夯",""),(7.05,9.3,"没事，第二包肯定不辣",""),(9.3,10.75,"……火鸡面味",""),
-       (10.75,12.75,"没想到，老家也来攻击我<br>给家乡个面子，夯",""),(12.75,14.1,"我的屁股，开始紧张了",""),(14.1,15.2,"第三包，不敢看正面",""),
-       (15.2,16.05,"麻辣麻辣",""),(16.05,17.1,"双倍的爱，夯爆了",""),(17.1,99,"求求了，哪包最不辣？","")]
+    T="不能吃辣的我，收到三包辣的🌶️"   # 12/25 사용자: 개그 빼고 담백하게
+    C=[(0,3.35,"最后一节课<br>老师还送了零食",""),(3.35,7.05,"第一包，辣条",""),(7.05,9.3,"나 맵찔이야（那 咩补吉里呀）<br>＝我吃辣不行",""),
+       (9.3,13.0,"第二包，火鸡面味<br>我们韩国的味道",""),(13.0,17.2,"第三包，麻辣麻辣<br>可是写着小麻小辣",""),(17.2,99,"先吃哪包好？","")]
     SFX=[]   # 진짜 봉지 소리만
 else: tag="full"
 b=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"build.py")).read()
@@ -34,7 +32,7 @@ y=np.zeros(int(48000*(DUR+4)))
 for f,t,g in SFX:
     a=np.frombuffer(sp.run(["ffmpeg","-v","error","-i",f"{d}/{f}.wav","-ac","1","-ar","48000","-f","f32le","-"],capture_output=True,check=True).stdout,np.float32);q=int(t*48000);y[q:q+len(a)]+=a/abs(a).max()*g
 w=wave.open(f"{d}/{tag}_sfx.wav","w");w.setnchannels(1);w.setsampwidth(2);w.setframerate(48000);w.writeframes((np.clip(y,-1,1)*32000).astype(np.int16).tobytes());w.close()
-flip="" if tag=="gift2" else "hflip,"   # 12/25 사용자: 펜 영상은 원본 방향 그대로
+flip="hflip," if len(sys.argv)>4 and sys.argv[4]=="flip" else ""   # 기본은 원본 방향(12/25 사용자), 봉지 글자를 바로 보이게 할 때만 flip
 base=f"{d}/{tag}_wide{'' if flip else '_noflip'}.mp4"
 if not os.path.exists(base): sp.run(["ffmpeg","-y","-v","error","-i",src,"-t",str(DUR),"-vf",("fps=30,scale=1440:-2:flags=lanczos,"+("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv," if src.endswith(".mov") else "")+"format=yuv420p,"+flip+
    "pad=1440:1920:0:480:black,setsar=1"),"-c:v","libx264","-crf","11","-preset","veryfast","-c:a","pcm_s16le","-f","mov",base],check=True)
