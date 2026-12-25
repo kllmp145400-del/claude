@@ -7,7 +7,7 @@ C=[(0,2.4,"认真测评一下<br>老师送我的熊猫笔","hook"),(2.4,4.25,"�
 (8.6,9.95,"<i>안녕!</i><br>安宁＝你好！","ko"),(9.95,11.0,"近看，脸更圆了",""),(11.0,11.9,"啊，它害羞了",""),
 (11.9,13.75,"差点忘了<br>它其实是一支笔",""),(13.75,14.95,"可爱：10分<br>舍不得用：100分","hook"),(14.95,99,"帮它起个名字吧","hook")]
 SFX=[("1014",4.32,.4),("1014",4.78,.34),("1014",8.62,.45),("1018",11.0,.35)]
-if os.path.basename(src).startswith("01cfe35e"):                          # 책갈피+펜 19.3초(펜 부분은 3.285초 뒤로 밀림)
+if os.path.basename(src).startswith(("01cfe35e","345452cf")):                          # 책갈피+펜 19.3초(펜 부분은 3.285초 뒤로 밀림)
     o=3.285;DUR=19.34;tag="gift2";sh=lambda L:[(round(c[0]+o,3),min(99,round(c[1]+o,3)),*c[2:]) for c in L]
     T="老师送的笔，叫我别学了🐼"   # 12/25 사용자: 키스 농담 재미없음 → 「오늘부터 방학, 같이 놀자」
     C=[(0,2.0,"老师送的书签<br>颜值，夯",""),(2.0,3.95,"可惜今天开始放假<br>看书是不可能看的",""),(3.95,5.85,"还有一支熊猫笔<br>看着挺爱学习的",""),
@@ -36,8 +36,9 @@ y=np.zeros(int(48000*(DUR+4)))
 for f,t,g in SFX:
     a=np.frombuffer(sp.run(["ffmpeg","-v","error","-i",f"{d}/{f}.wav","-ac","1","-ar","48000","-f","f32le","-"],capture_output=True,check=True).stdout,np.float32);q=int(t*48000);y[q:q+len(a)]+=a/abs(a).max()*g
 w=wave.open(f"{d}/{tag}_sfx.wav","w");w.setnchannels(1);w.setsampwidth(2);w.setframerate(48000);w.writeframes((np.clip(y,-1,1)*32000).astype(np.int16).tobytes());w.close()
-base=f"{d}/{tag}_wide.mp4"
-if not os.path.exists(base): sp.run(["ffmpeg","-y","-v","error","-i",src,"-t",str(DUR),"-vf",("fps=30,scale=1440:-2:flags=lanczos,"+("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv," if src.endswith(".mov") else "")+"format=yuv420p,hflip,"
+flip="" if tag=="gift2" else "hflip,"   # 12/25 사용자: 펜 영상은 원본 방향 그대로
+base=f"{d}/{tag}_wide{'' if flip else '_noflip'}.mp4"
+if not os.path.exists(base): sp.run(["ffmpeg","-y","-v","error","-i",src,"-t",str(DUR),"-vf",("fps=30,scale=1440:-2:flags=lanczos,"+("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv," if src.endswith(".mov") else "")+"format=yuv420p,"+flip+
    "pad=1440:1920:0:480:black,setsar=1"),"-c:v","libx264","-crf","11","-preset","veryfast","-c:a","pcm_s16le","-f","mov",base],check=True)
 v="[0:v]null[v0];"
 for i,c in enumerate(C): v+=f"[v{i}][{i+2}:v]overlay=0:0:enable='gte(t,{c[0]})*lt(t,{c[1]})'[v{i+1}];"
