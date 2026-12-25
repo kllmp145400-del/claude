@@ -4,7 +4,7 @@ W=sys.argv[1]
 R=[("相亲","💘",["我：你好，我叫金叫焕","她：我都没碰你，<i>你叫啥子？</i>"]),
 ("看病","💉",["护士：金叫焕！　我：到！","护士：叫啥子，<i>还没打针</i>"]),
 ("喝奶茶","🥤",["店员：金叫焕！金叫焕！","客人：<i>哪个把他惹到了？</i>"]),
-("吵架","💔",["女朋友：你再叫一声试试！","我：<i>……金叫焕</i>"]),
+("吵架","💥",["室友：你再叫一声试试！","我：<i>……金叫焕</i>"]),
 ("遇到保安","🔦",["保安：你叫啥子？　我：金叫焕","保安：<i>还敢叫？！</i>"])]
 css='''@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css");
 @import url("https://cdn.jsdelivr.net/npm/@fontsource/nanum-pen-script/korean.css");
