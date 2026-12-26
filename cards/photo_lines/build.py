@@ -15,8 +15,9 @@ for s in spec:
     ch = 0 if n == 0 else TOP + int(54 * 1.4 * n) + 34
     box = (W, H) if n == 0 else (W - 40, H - ch - BOT)
     k = min(box[0] / w, box[1] / h); pw, ph = round(w * k), round(h * k)
+    off = int(max(0, H - ch - ph - BOT) * .42) if n else 0      # 가로 사진은 글+사진을 가운데 가까이로 내림(아래만 비지 않게)
     u = 'data:image/jpeg;base64,' + base64.b64encode(cv2.imencode('.jpg', cv2.resize(im, (pw * 2, ph * 2), interpolation=cv2.INTER_AREA if k < .5 else cv2.INTER_CUBIC), [cv2.IMWRITE_JPEG_QUALITY, 94])[1]).decode()
-    jobs.append({'out': f"{OUT}/{s['out']}.jpg", 'html': f"<style>{CSS.replace('VH', str(ch))}</style><div class=c>{'<br>'.join(s['lines'])}</div><img src='{u}' width={pw} height={ph}>"})
+    jobs.append({'out': f"{OUT}/{s['out']}.jpg", 'html': f"<style>{CSS.replace('VH', str(ch + off)).replace(f'padding-top:{TOP}px', f'padding-top:{TOP + off}px')}</style><div class=c>{'<br>'.join(s['lines'])}</div><img src='{u}' width={pw} height={ph}>"})
 json.dump(jobs, open(f'{OUT}/jobs.json', 'w'))
 subprocess.run(['node', '-e', """
 const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1440}});
