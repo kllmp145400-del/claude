@@ -14,12 +14,12 @@ WARM = ',format=gbrp,colorchannelmixer=rr=1.0:gg=0.955:bb=0.86,eq=gamma=0.94'   
 CLIP = {'면': (8623, WARM, -2), '물': (8624, '', -8), '집게': (8625, WARM, None), '완성': (8626, ',transpose=1', -8)}  # 원본, 색/방향, 제일 큰 소리(dB)
 def cap(w, y): return f'<p class=w>{w}</p><p class=y>{y}</p>'
 SEG = [  # (장면, 시작, 끝, 자막, 모양, 천천히 다가가기)
- ('완성', 0.00, 1.80, '<p class=t><e>🍜</e> 来中国第一次这样吃</p><p class=w>韩国军人偷吃的</p><p class=y>第1名</p><p class=b><k>뽀글이</k> ＝袋子泡面</p>', 'h', 0),
+ ('완성', 0.00, 1.80, '<p class=t><e>🍜</e> 来中国后第一次这样吃</p><p class=w>韩国军人偷吃的</p><p class=y>第1名</p><p class=b><k>뽀글이</k> ＝用袋子泡的面</p>', 'h', 0),
  ('면', 7.90, 9.20, cap('不用锅', '也不用洗碗'), 'c', 0),
  ('면', 3.60, 4.70, cap('面和调料', '全放袋子里'), 'c', 0),
  ('물', 0.00, 1.25, cap('开水', '直接倒进去'), 'c', 0),
- ('집게', 0.00, 2.10, cap('韩国是夹在木筷子中间', '这边没有，用夹子'), 'c', 1),        # 12/27 사용자가 말해 준 그대로
- ('완성', 4.35, 5.60, cap('等3分钟', '还是当兵时的味道'), 'c', 0),
+ ('집게', 0.00, 2.10, cap('在韩国用没掰开的筷子夹', '这边没有，用夹子'), 'c', 1),        # 12/27 사용자가 말해 준 그대로
+ ('완성', 4.35, 5.60, cap('等几分钟', '还是当兵时的味道'), 'c', 0),
  ('완성', 5.60, 7.60, cap('你们军训的时候', '偷吃过什么？'), 'c', 0),                     # 6.37초에서 되감아 이어 씀(움직임 거의 없음)
 ]
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
@@ -28,7 +28,7 @@ CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght
 .h{position:absolute;inset:0;padding-top:297px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.5) 30%,rgba(0,0,0,.3) 43%,rgba(0,0,0,0) 52%)}
 .t{display:inline-block;background:#e6364e;font-size:46px;font-weight:700;padding:10px 34px 13px;border-radius:50px;transform:rotate(-2deg)}
 .h .w{font-size:116px;margin-top:14px}.h .y{font-size:262px;line-height:1.06;-webkit-text-stroke-width:26px}.b{font-size:58px;-webkit-text-stroke-width:12px;margin-top:4px}
-.c{position:absolute;left:0;right:0;bottom:452px}.c .w{font-size:80px}.c .y{font-size:112px}k{font:800 64px 'Noto Sans KR';color:#93dbff}e{font-family:'Noto Color Emoji';font-weight:400}"""
+.c{position:absolute;left:0;right:0;bottom:452px}.c .w{font-size:75px}.c .y{font-size:102px}k{font:800 64px 'Noto Sans KR';color:#93dbff}e{font-family:'Noto Color Emoji';font-weight:400}"""
 
 def run(a): sp.run(['ffmpeg', '-y', '-v', 'error'] + a, check=True)
 def base(n):
