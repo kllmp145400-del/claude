@@ -28,19 +28,20 @@ CSS = """@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1440px;background:#1b1a19;color:#fff;font:400 36px/1.3 'LXGW WenKai Screen';padding:72px 60px 0}
 h1{font:400 74px/1.2 'LXGW WenKai Screen';text-align:center;margin-bottom:34px}
-.r{display:flex;align-items:center;height:121px;border-top:1.5px solid #46423e}.r:last-child{border-bottom:1.5px solid #46423e}
+.r{display:flex;align-items:center;height:116px;border-top:1.5px solid #46423e}.r:nth-last-child(2),.t .r:last-child{border-bottom:1.5px solid #46423e}
 i{font-style:normal;width:52px;color:#a59d93;font-size:38px}.l{width:392px}.k{flex:1}
 b{display:block;font-weight:400;font-size:41px;white-space:nowrap}.k b{font-family:'Gowun Dodum';font-size:44px}
 s{display:block;text-decoration:none;color:#b9b0a5;font-size:29px;white-space:nowrap;margin-top:3px}
-.t p{text-align:center;font-size:42px;color:#b9b0a5;margin-bottom:14px}.t h1{margin-bottom:30px}.t .r{height:83px}.t i{width:90px;padding-left:20px;font-size:42px}.t b{font-size:50px}"""
-def eight(title, R):
-    return f"<h1>{title}</h1>" + ''.join(f"<div class=r><i>{n}</i><div class=l><b>{cn}</b><s>{who}</s></div><div class=k><b>{ko}</b><s>{py}</s></div></div>" for n, (who, cn, ko, py) in enumerate(R, 1))
-pages = {'跨年8句': eight('跨年夜，发这8句韩语', NY), '四川话8句': eight('这些四川话，韩语怎么说', SC),
- '10件事_预备': '<div class=t><p>圣诞老人没有给我回信，所以我自己写</p><h1>我想在成都做的10件事</h1>' + ''.join(f"<div class=r><i>{n}</i><b>{t}</b></div>" for n, t in enumerate(TEN, 1)) + '</div>'}
+.sub{text-align:center;font-size:40px;color:#b9b0a5;margin:-22px 0 28px}.sg{position:absolute;left:0;right:0;top:1290px;text-align:center;font-size:44px;color:#b9b0a5}.t p{text-align:center;font-size:42px;color:#b9b0a5;margin-bottom:14px}.t h1{margin-bottom:30px}.t .r{height:83px}.t i{width:90px;padding-left:20px;font-size:42px}.t b{font-size:50px}"""
+SIGN = '<div class=sg>—金叫焕—</div>'     # 손글씨 글과 같은 서명(더우인에서 가려져도 되는 자리)
+def eight(title, sub, R):
+    return f"<h1>{title}</h1><div class=sub>{sub}</div>" + ''.join(f"<div class=r><i>{n}</i><div class=l><b>{cn}</b><s>{who}</s></div><div class=k><b>{ko}</b><s>{py}</s></div></div>" for n, (who, cn, ko, py) in enumerate(R, 1)) + SIGN
+pages = {'跨年8句': eight('新年快乐，韩语怎么说', '跨年夜可以发这8句', NY), '四川话8句': eight('这些四川话，韩语怎么说', '来成都4个月，学到的8句', SC),
+ '10件事_预备': '<div class=t><p>圣诞老人没有给我回信，所以我自己写</p><h1>我想在成都做的10件事</h1>' + ''.join(f"<div class=r><i>{n}</i><b>{t}</b></div>" for n, t in enumerate(TEN, 1)) + '</div>' + SIGN}
 json.dump([{'out': f'{OUT}/{k}.jpg', 'html': f'<style>{CSS}</style>{v}'} for k, v in pages.items()], open(f'{OUT}/jobs.json', 'w'))
 subprocess.run(['node', '-e', """
 const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1440}});
 for(const j of JSON.parse(fs.readFileSync(process.argv[1]))){await p.setContent(j.html,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
 if(!await p.evaluate(()=>document.fonts.check("40px 'LXGW WenKai Screen'",'跨年')))throw 'font';
-console.log(j.out.split('/').pop(), await p.evaluate(()=>Math.round(document.querySelector('.r:last-child').getBoundingClientRect().bottom)));
+console.log(j.out.split('/').pop(), await p.evaluate(()=>Math.round([...document.querySelectorAll('.r')].pop().getBoundingClientRect().bottom)));
 await p.screenshot({path:j.out,type:'jpeg',quality:95});}await b.close()})()""", f'{OUT}/jobs.json'], check=True)

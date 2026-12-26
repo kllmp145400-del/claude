@@ -9,12 +9,12 @@ W, H = 1080, 1440
 p1 = cv2.imread(f'{SRC}/p1.jpg'); p2 = cv2.imread(f'{SRC}/p2.jpg')
 p3 = cv2.imread(f'{SRC}/p3.jpg'); p4 = cv2.imread(f'{SRC}/p4.jpg'); dog = cv2.imread(f'{SRC}/dog.png')
 p4 = p4[60:60+1880, 0:1410]                       # 오른쪽 QR 잘라냄
-shots = [
-  ('1_点了一杯',   p1,  ['圣诞节，一个人去酒吧，点了一杯', '调酒师又送了我两杯']),
-  ('2_第二杯', p2,  ['这是第二杯', '对了，调酒师是美女']),
-  ('3_第三杯',   p3,  ['这是第三杯。我可以期待一下吗？']),
-  ('4_小鹿角',     p4,  ['在另一个地方，收到了小鹿角']),
-  ('5_小狗',       dog, ['还有一只小狗', '这个圣诞节，过得很幸福']),
+shots = [                                            # 첫 장 = 제일 눈에 띄는 체리 칵테일(12/26 저녁 바꿈)
+  ('1_送我两杯',   p2,  ['圣诞节，一个人去酒吧，点了一杯', '调酒师又送了我两杯']),
+  ('2_调酒师',     p1,  ['对了，调酒师是美女']),
+  ('3_期待',       p3,  ['我可以期待一下吗？']),
+  ('4_鹿角发夹',   p4,  ['在另一个地方，收到了鹿角发夹']),
+  ('5_小狗玩偶',   dog, ['还有一只小狗玩偶', '这个圣诞节，过得很幸福']),
 ]
 CSS = """@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css');
 *{margin:0}body{width:1080px;height:1440px;position:relative;overflow:hidden;background:#000}
