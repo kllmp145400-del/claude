@@ -10,11 +10,11 @@ p1 = cv2.imread(f'{SRC}/p1.jpg'); p2 = cv2.imread(f'{SRC}/p2.jpg')
 p3 = cv2.imread(f'{SRC}/p3.jpg'); p4 = cv2.imread(f'{SRC}/p4.jpg'); dog = cv2.imread(f'{SRC}/dog.png')
 p4 = p4[60:60+1880, 0:1410]                       # 오른쪽 QR 잘라냄
 shots = [
-  ('1_点了一杯',   p1,  ['圣诞节，一个人去酒吧，只点了一杯', '结果，有人又送了我两杯']),
+  ('1_点了一杯',   p1,  ['圣诞节，一个人去酒吧，点了一杯', '调酒师又送了我两杯']),
   ('2_第二杯', p2,  ['这是第二杯']),
   ('3_第三杯',   p3,  ['这是第三杯。我可以期待一下吗？']),
-  ('4_小鹿角',     p4,  ['在另一个地方，还收到了小鹿角']),
-  ('5_小狗',       dog, ['平安夜，我许愿要一个女朋友', '圣诞节，收到了一只小狗']),
+  ('4_小鹿角',     p4,  ['在另一个地方，收到了小鹿角']),
+  ('5_小狗',       dog, ['还有一只小狗', '这个圣诞节，过得很幸福']),
 ]
 CSS = """@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css');
 *{margin:0}body{width:1080px;height:1440px;position:relative;overflow:hidden;background:#000}
