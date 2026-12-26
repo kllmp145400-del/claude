@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""크리스마스 술집 글: 사진 5장 + 담백한 한두 줄 자막(1080x1440).
+python3 build.py <사진폴더: p1~p4.jpg, dog.png> <출력폴더>"""
+import sys, os, base64, cv2
+SRC, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+W, H = 1080, 1440
+
+p1 = cv2.imread(f'{SRC}/p1.jpg'); p2 = cv2.imread(f'{SRC}/p2.jpg')
+p3 = cv2.imread(f'{SRC}/p3.jpg'); p4 = cv2.imread(f'{SRC}/p4.jpg'); dog = cv2.imread(f'{SRC}/dog.png')
+p4 = p4[60:60+1880, 0:1410]                       # 오른쪽 QR 잘라냄
+shots = [
+  ('1_点了一杯',   p1,  ['圣诞节，一个人去酒吧，只点了一杯', '结果，有人又送了我两杯']),
+  ('2_第二杯', p2,  ['这是第二杯']),
+  ('3_第三杯',   p3,  ['这是第三杯。我可以期待一下吗？']),
+  ('4_小鹿角',     p4,  ['在另一个地方，还收到了小鹿角']),
+  ('5_小狗',       dog, ['平安夜，我许愿要一个女朋友', '圣诞节，收到了一只小狗']),
+]
+CSS = """@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css');
+*{margin:0}body{width:1080px;height:1440px;position:relative;overflow:hidden;background:#000}
+img{width:1080px;height:1440px;object-fit:cover;display:block}
+.c{position:absolute;left:0;right:0;bottom:252px;text-align:center;color:#fff;font:400 54px/1.45 'LXGW WenKai Screen';
+text-shadow:0 0 3px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.85),0 0 34px rgba(0,0,0,.75)}"""
+import json, subprocess
+jobs = []
+for name, im, lines in shots:
+    cv2.imwrite(f'{OUT}/raw_{name}.jpg', cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 96])
+    u = 'data:image/jpeg;base64,' + base64.b64encode(cv2.imencode('.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 97])[1]).decode()
+    jobs.append({'out': f'{OUT}/{name}.jpg', 'html': f"<style>{CSS}</style><img src='{u}'><div class=c>{'<br>'.join(lines)}</div>"})
+json.dump(jobs, open(f'{OUT}/jobs.json', 'w'))
+subprocess.run(['node', '-e', """
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const jobs=JSON.parse(fs.readFileSync(process.argv[1]));const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:1080,height:1440}});
+for(const j of jobs){await p.setContent(j.html,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+if(!await p.evaluate(()=>document.fonts.check("50px 'LXGW WenKai Screen'",'圣诞')))throw 'font';
+await p.screenshot({path:j.out,type:'jpeg',quality:95});}await b.close();})();
+""", f'{OUT}/jobs.json'], check=True)
+os.remove(f'{OUT}/jobs.json')
