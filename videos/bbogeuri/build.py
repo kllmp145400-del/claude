@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""뽀글이(봉지 라면) 영상 (12/26 밤 촬영) — 군대에서 이렇게 먹었다 → 만드는 법 → 한국에선 안 쪼갠 나무젓가락 사이에 끼우는데 여기선 못 찾아서 집게로 → 조사 1위 → 군사훈련 질문
+"""뽀글이(봉지 라면) 영상 — 12/27 사용자: 19.7만 나온 빅시 영상처럼. 10.8초, 첫 화면이 곧 표지(빨간 태그·굵은 흰 글씨·아주 큰 노란 단어·파란 한국어), 뒤는 흰+노랑 두 줄 자막
 python3 build.py <영상 폴더> <작업폴더> <out.mp4>
-- 12/27: 「분대장이 와서 한 입만」 콩트는 유치하다고 해서 버림(배심원도 6:0 유죄). 형이 실제로 한 말만 담백하게.
-- 소리는 현장 소리만(효과음 없음), 자막은 흰색만, 자막 한 줄마다 화면에 보이는 것과 맞춤.
-- IMG_8622는 봉지 뒷면 QR이 보여서 안 씀. 8626은 폰을 눕혀 저장된 것이라 바로 세움. 색은 클립마다 맞춤."""
+- 콩트·「젓가락 어디 팔아요?」 같은 도와줘 질문은 유치하다고 해서 버림. 형이 실제로 한 말만.
+- 소리는 현장 소리만(효과음 없음). 자막 한 줄마다 화면에 보이는 것과 맞춤.
+- IMG_8622는 봉지 뒷면 QR이 보여서 안 씀. 8626은 폰을 눕혀 저장된 것이라 바로 세움. 색은 클립마다 맞춤.
+- 담백판(흰 글씨만, 16초)은 이 파일의 바로 앞 커밋에 있음."""
 import sys, os, json, glob, wave, subprocess as sp, cv2, numpy as np
 SRC, D, OUT = sys.argv[1:4]
 os.makedirs(D, exist_ok=True); W, H, FPS, SR = 1080, 1920, 30, 48000
@@ -11,23 +12,23 @@ SDR = ('zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=
        'zscale=t=bt709:m=bt709:r=tv,format=yuv420p')
 WARM = ',format=gbrp,colorchannelmixer=rr=1.0:gg=0.955:bb=0.86,eq=gamma=0.94'      # 차가운 두 클립을 따뜻한 두 클립에 맞춤
 CLIP = {'면': (8623, WARM, -2), '물': (8624, '', -8), '집게': (8625, WARM, None), '완성': (8626, ',transpose=1', -8)}  # 원본, 색/방향, 제일 큰 소리(dB)
+def cap(w, y): return f'<p class=w>{w}</p><p class=y>{y}</p>'
 SEG = [  # (장면, 시작, 끝, 자막, 모양, 천천히 다가가기)
- ('완성', 0.00, 1.90, '在韩国当兵的时候<br>我们都这样吃泡面', 'h', 0),
- ('면', 7.85, 9.60, '不用锅，也不用洗碗<small>韩语叫 <k>뽀글이</k>（波咕里）</small>', 'c', 0),
- ('면', 3.25, 4.70, '面掰两半，调料放进去', 'c', 0),
- ('물', 0.00, 1.65, '开水直接倒进去', 'c', 0),
- ('집게', 0.00, 2.40, '在韩国是夹在木筷子中间<small>没掰开的一次性筷子</small>', 'c', 0),      # 12/27 사용자가 말해 준 그대로, 질문·부탁으로 바꾸지 않기
- ('집게', 2.40, 4.60, '这边没找到，就用了夹子<small>等3分钟</small>', 'c', 1),
- ('완성', 2.00, 3.27, '韩国军队电台调查过<br>偷偷吃最香的，它是第1名', 'c', 0),          # 3.27~4.33초는 카메라가 휙 흔들려서 뺌
- ('완성', 4.33, 5.55, '韩国军队电台调查过<br>偷偷吃最香的，它是第1名', '=', 0),          # '=' 앞 자막 그대로 이어감
- ('완성', 5.55, 7.95, '你们军训的时候<br>偷吃过什么？', 'c', 0),
+ ('완성', 0.00, 1.80, '<p class=t><e>🍜</e> 来中国第一次这样吃</p><p class=w>韩国军人偷吃的</p><p class=y>第1名</p><p class=b><k>뽀글이</k> ＝袋子泡面</p>', 'h', 0),
+ ('면', 7.90, 9.20, cap('不用锅', '也不用洗碗'), 'c', 0),
+ ('면', 3.60, 4.70, cap('面和调料', '全放袋子里'), 'c', 0),
+ ('물', 0.00, 1.25, cap('开水', '直接倒进去'), 'c', 0),
+ ('집게', 0.00, 2.10, cap('韩国是夹在木筷子中间', '这边没有，用夹子'), 'c', 1),        # 12/27 사용자가 말해 준 그대로
+ ('완성', 4.35, 5.60, cap('等3分钟', '还是当兵时的味道'), 'c', 0),
+ ('완성', 5.60, 7.60, cap('你们军训的时候', '偷吃过什么？'), 'c', 0),                     # 6.37초에서 되감아 이어 씀(움직임 거의 없음)
 ]
-CSS = """@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css');
-@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
-*{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:400 68px/1.34 'LXGW WenKai Screen';
--webkit-text-stroke:1.6px #fff;text-shadow:0 0 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8),0 2px 30px rgba(0,0,0,.65),0 0 70px rgba(0,0,0,.55)}
-.h{position:absolute;left:0;right:0;top:280px;font-size:104px;line-height:1.24;-webkit-text-stroke-width:2.6px}.c{position:absolute;left:0;right:0;bottom:470px}
-small{display:block;font-size:50px;margin-top:10px;-webkit-text-stroke-width:1.2px}k{font-family:'Gowun Dodum'}"""
+CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
+*{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
+.w,.y,.b{-webkit-text-stroke:16px #15110e;paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.y{color:#ffe14b}
+.h{position:absolute;inset:0;padding-top:297px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.5) 30%,rgba(0,0,0,.3) 43%,rgba(0,0,0,0) 52%)}
+.t{display:inline-block;background:#e6364e;font-size:46px;font-weight:700;padding:10px 34px 13px;border-radius:50px;transform:rotate(-2deg)}
+.h .w{font-size:116px;margin-top:14px}.h .y{font-size:262px;line-height:1.06;-webkit-text-stroke-width:26px}.b{font-size:58px;-webkit-text-stroke-width:12px;margin-top:4px}
+.c{position:absolute;left:0;right:0;bottom:452px}.c .w{font-size:80px}.c .y{font-size:112px}k{font:800 64px 'Noto Sans KR';color:#93dbff}e{font-family:'Noto Color Emoji';font-weight:400}"""
 
 def run(a): sp.run(['ffmpeg', '-y', '-v', 'error'] + a, check=True)
 def base(n):
@@ -37,12 +38,12 @@ def base(n):
         run(['-i', f, '-vn', '-af', f'aresample={SR},highpass=f=90,afftdn=nr=14:nf=-48', '-ac', '1', '-c:a', 'pcm_s16le', a])
     return v, a
 def shots():
-    jobs = [{'out': f'{D}/cap_{i}.png', 'html': f'<style>{CSS}</style><div class={'c' if s[4] == '=' else s[4]}>{s[3]}</div>'} for i, s in enumerate(SEG)]
+    jobs = [{'out': f'{D}/cap_{i}.png', 'html': f'<style>{CSS}</style><div class={s[4]}>{s[3]}</div>'} for i, s in enumerate(SEG)]
     json.dump(jobs, open(f'{D}/jobs.json', 'w'))
     sp.run(['node', '-e', """
 const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
-for(const j of JSON.parse(fs.readFileSync(process.argv[1]))){await p.setContent(j.html,{waitUntil:'networkidle'});const ok=await p.evaluate(async()=>{const z="50px 'LXGW WenKai Screen'",t=document.querySelector('div').innerText.replace(/[^\u4e00-\u9fff]/g,''),k=document.querySelector('k');
-await document.fonts.load(z,t);if(k)await document.fonts.load("50px 'Gowun Dodum'",k.innerText);return document.fonts.check(z,t)&&(!k||document.fonts.check("50px 'Gowun Dodum'",k.innerText))});
+for(const j of JSON.parse(fs.readFileSync(process.argv[1]))){await p.setContent(j.html,{waitUntil:'networkidle'});const ok=await p.evaluate(async()=>{const z="900 50px 'Noto Sans SC'",t=document.querySelector('div').innerText.replace(/[^\u4e00-\u9fff]/g,''),k=document.querySelector('k'),q="800 50px 'Noto Sans KR'";
+await document.fonts.load(z,t);await document.fonts.load("700 50px 'Noto Sans SC'",t);if(k){await document.fonts.load(q,k.innerText);await document.fonts.load("50px 'Noto Color Emoji'",'🍜')}return document.fonts.check(z,t)&&(!k||document.fonts.check(q,k.innerText))});
 if(!ok)throw 'font';await p.waitForTimeout(300);await p.screenshot({path:j.out,omitBackground:true});}await b.close()})()""", f'{D}/jobs.json'], check=True)
 
 for n in CLIP: base(n)
@@ -70,7 +71,7 @@ for i, (n, a, b, cap, cls, push) in enumerate(SEG):
         if push:                                       # 조용해지는 순간만 아주 천천히 다가감(1.00 → 1.07)
             u = k / max(1, pushN - 1); u = u * u * (3 - 2 * u); z = 1 + .07 * u; k += 1
             im = cv2.warpAffine(im, np.float32([[z, 0, W/2*(1-z)], [0, z, H*.47*(1-z)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        g = 1.0 if i == 0 or cls == '=' else min(1, (f + 1) / 4)     # 자막은 0.13초에 걸쳐 나타남(첫 화면은 바로)
+        g = 1.0 if i == 0 else min(1, (f + 1) / 3)     # 자막은 0.1초에 걸쳐 나타남(첫 화면은 바로)
         r = im[y0:y1, x0:x1].astype(np.float32); im[y0:y1, x0:x1] = (r * (1 - al * g) + col * al * g).round().clip(0, 255).astype(np.uint8)
         enc.stdin.write(im.tobytes())
     T += N
@@ -92,5 +93,5 @@ for t, n, a, b in cuts:
 tone = snd['집게'][int(.3*SR):int(4.6*SR)]; mix += np.resize(np.concatenate([tone, tone[::-1]]), len(mix)) * 3    # 완전한 무음이 없게 같은 방의 조용한 공기 소리를 깔아 둠
 mix = np.tanh(mix[:int(T / FPS * SR)] * 1.0) if np.abs(mix).max() > .95 else mix[:int(T / FPS * SR)]
 w = wave.open(f'{D}/mix.wav', 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).clip(-32768, 32767).astype(np.int16).tobytes()); w.close()
-run(['-i', f'{D}/video.mp4', '-i', f'{D}/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-shortest', '-movflags', '+faststart', OUT])
+run(['-i', f'{D}/video.mp4', '-i', f'{D}/mix.wav', '-map', '0:v', '-map', '1:a', '-af', 'volume=18dB,alimiter=limit=0.6:attack=2:release=80:level=false', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-shortest', '-movflags', '+faststart', OUT])
 for (t, n, a, b), s in zip(cuts, SEG): print(f'{t:5.2f}~{t+b-a:5.2f} {n} {s[3]}')
