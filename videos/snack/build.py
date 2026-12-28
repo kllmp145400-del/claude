@@ -8,17 +8,18 @@ python3 build.py <원본 IMG_8525(간식 부분이 앞 19초)> <작업폴더> <o
 - 소리는 현장 소리만(교실 웅웅거리는 낮은 소리만 줄임). 효과음 없음. 1080p 원본을 받으면 같은 명령으로 다시 만들면 더 선명함."""
 import sys, os, json, subprocess as sp, cv2, numpy as np
 W, H, FPS, SR = 1080, 1920, 30, 48000
-XL, XW = 380, 500                                       # 확대기에 넣는 가로 범위(1280 기준)
+XW = 500                                                # 확대기에 넣는 가로 폭(1280 기준)
+def left(s): return 380 if s[2] >= 380 else 300         # 그 폭의 왼쪽 끝(얼굴만 나오는 장면은 더 왼쪽)
 def cap(w, y): return f'<p class=w>{w}</p><p class=y>{y}</p>'
 HOOK = '<p class=t><e>🌶️</e> 3包辣条，只敢吃1包</p><p class=w>住在成都的韩国人</p><p class=y>不能吃辣</p><p class=b><k>나 맵찔이야</k> ＝我吃辣很菜<e>😭</e></p>'
-SHOT = [  # 원본 시작, 끝, 가로 위치(처음→끝), 자막[(이 장면에서 나오는 때, 사라지는 때, 내용, 모양)], 천천히 다가가기
+SHOT = [  # 원본 시작, 끝, 가로 위치(처음→끝), 자막[(이 장면에서 나오는 때, 사라지는 때, 내용, 모양)], 천천히 다가가기 [, 느리게 늘린 길이, 소리 시작]
  (5.40, 7.07, 430, 430, [(0, 9, HOOK, 'h')], 0),                                          # 첫 화면에서 「1봉지만」 → 답은 네 번째 장면에
  (3.05, 5.80, 430, 430, [(0, 1.45, cap('最后一节中文课', '老师送了我3包'), 'c'), (1.70, 9, cap('辣条，2个辣椒', '再看看'), 'c')], 0),
  (9.55, 11.70, 430, 447, [(.70, 9, cap('火鸡面味，4个辣椒', '不愧是韩国'), 'c')], 0),
  (15.10, 17.70, 432, 432, [(.30, 1.80, cap('名字叫麻辣麻辣', '却写着小麻小辣'), 'c mid'), (1.80, 9, '<p class=y>就它了</p>', 'c one')], .02),   # 봉지 이름(위)·小麻小辣 띠(아래) 사이에 자막을 넣어 둘 다 보이게
- (17.70, 19.57, 390, 390, [(.12, 9, cap('那你们呢？', '能吃几个辣椒的？'), 'c')], .05),    # 19.18초에서 되감아 이어 씀(그 뒤는 다른 물건)
+ (13.13, 13.90, 324, 324, [(.12, 9, cap('那你们呢？', '能吃几个辣椒的？'), 'c')], .05, 1.87, 17.70),   # 카메라를 똑바로 보는 0.77초를 느리게(12/28 사용자: 「옆모습 보는 거 말고」)
 ]
-LAST = 19.18                                            # 되감아도 눈 깜빡임(18.7초) 전에서 끝남
+LAST = 19.18                                            # 소리는 봉지를 내려놓는 17.70초부터 여기까지(그 뒤는 다른 물건)
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
 .w,.y,.b{-webkit-text-stroke:16px #15110e;paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.y{color:#ffe14b}
@@ -28,40 +29,45 @@ CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght
 .c{position:absolute;left:0;right:0;bottom:400px}.mid{bottom:645px}.c .w{font-size:75px}.c .y{font-size:102px}.one .y{font-size:170px!important;-webkit-text-stroke-width:22px;line-height:1.1}k{font:800 60px 'Noto Sans KR';color:#93dbff}e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-stroke:0}"""
 
 def run(a): sp.run(['ffmpeg', '-y', '-v', 'error'] + a, check=True)
-def need():
-    s = set()
-    for a, b, *_ in SHOT:
-        for f in range(round((b - a) * FPS)): s.add(idx(a, f))
-    return sorted(s)
-def idx(a, f):
-    j, L = round(a * FPS) + f, round(LAST * FPS); return j if j <= L else 2 * L - j
+def up(D, xl): return f'{D}/up' + ('' if xl == 380 else str(xl))
+def need(xl): return sorted({j for s in SHOT if left(s) == xl for j in range(round(s[0] * FPS), round(s[1] * FPS) + (2 if len(s) > 6 else 0))})
+def length(s): return round((s[6] if len(s) > 6 else s[1] - s[0]) * FPS)
 
-def upscale(src, out, k, n):                            # 필요한 장면만 3배로(opencv-contrib 4.x + FSRCNN_x3.pb, 없으면 일반 확대)
+def upscale(src, D, xl, k, n):                          # 필요한 장면만 3배로(opencv-contrib 4.x + FSRCNN_x3.pb, 없으면 일반 확대)
+    out = up(D, xl)
     cv2.setNumThreads(1); s = None
     try:
         s = cv2.dnn_superres.DnnSuperResImpl_create(); s.readModel(os.environ['FSRCNN']); s.setModel('fsrcnn', 3)
     except Exception: s = None
-    c = cv2.VideoCapture(src); want = [j for j in need() if not os.path.exists(f'{out}/{j:04d}.jpg')][k::n]; hs = c.get(cv2.CAP_PROP_FRAME_HEIGHT) / 720; j = 0; ws = set(want); m = max(want, default=-1)
+    c = cv2.VideoCapture(src); want = [j for j in need(xl) if not os.path.exists(f'{out}/{j:04d}.jpg')][k::n]; hs = c.get(cv2.CAP_PROP_FRAME_HEIGHT) / 720; j = 0; ws = set(want); m = max(want, default=-1)
     while j <= m:
         ok, im = c.read()
         if not ok: break
         if j in ws:
-            im = im[:, round(XL * hs):round((XL + XW) * hs)]
+            im = im[:, round(xl * hs):round((xl + XW) * hs)]
             big = s.upsample(im) if s is not None and hs == 1 else cv2.resize(im, (XW * 3, 2160), interpolation=cv2.INTER_LANCZOS4)
             cv2.imwrite(f'{out}/{j:04d}.jpg', big, [1, 97])
         j += 1
 
-if sys.argv[1] == 'up': upscale(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])); sys.exit()
-SRC, D, OUT = sys.argv[1:4]; PY = sys.argv[4] if len(sys.argv) > 4 else sys.executable; os.makedirs(f'{D}/up', exist_ok=True)
+def mid(p, q, t):                                       # 두 장 사이의 그림(느리게 보일 때 끊기지 않게)
+    if t < .02: return p
+    g = [cv2.cvtColor(cv2.resize(x, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for x in (p, q)]
+    d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); h, w = p.shape[:2]; Y, X = np.mgrid[0:h, 0:w].astype(np.float32); o = []
+    for a, b, im, k in ((0, 1, p, t), (1, 0, q, 1 - t)):
+        f = cv2.resize(cv2.GaussianBlur(d.calc(g[a], g[b], None), (0, 0), 3), (w, h)) * 4 * k; o.append(cv2.remap(im, X - f[..., 0], Y - f[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE))
+    return cv2.addWeighted(o[0], 1 - t, o[1], t, 0)
+if sys.argv[1] == 'up': upscale(sys.argv[2], sys.argv[3], *map(int, sys.argv[4:7])); sys.exit()
+SRC, D, OUT = sys.argv[1:4]; PY = sys.argv[4] if len(sys.argv) > 4 else sys.executable; XLS = sorted({left(s) for s in SHOT}); [os.makedirs(up(D, x), exist_ok=True) for x in XLS]
 flip, snd = f'{D}/flip.mp4', f'{D}/snd.wav'
 if not os.path.exists(snd):
     tr = sp.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=color_transfer', '-of', 'csv=p=0', SRC], capture_output=True, text=True).stdout
     sdr = 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,' if 'arib' in tr else ''
     run(['-i', SRC, '-t', '19.4', '-vf', f'{sdr}hflip,fps={FPS},format=yuv420p', '-an', '-c:v', 'libx264', '-crf', '6', '-preset', 'veryfast', flip])
     run(['-i', SRC, '-t', '19.4', '-vn', '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=320,highpass=f=320,lowpass=f=9500,afftdn=nr=14:nf=-36:tn=1,agate=threshold=0.012:ratio=2:range=0.5:attack=4:release=260', '-c:a', 'pcm_s16le', snd])
-if any(not os.path.exists(f'{D}/up/{j:04d}.jpg') for j in need()):
-    ps = [sp.Popen([PY, __file__, 'up', flip, f'{D}/up', str(k), '4']) for k in range(4)]
-    assert all(p.wait() == 0 for p in ps)
+for xl in XLS:
+    if any(not os.path.exists(f'{up(D, xl)}/{j:04d}.jpg') for j in need(xl)):
+        ps = [sp.Popen([PY, __file__, 'up', flip, D, str(xl), str(k), '4']) for k in range(4)]
+        assert all(p.wait() == 0 for p in ps)
 # ---- 자막 그림
 caps = [(i, c) for i, s in enumerate(SHOT) for c in s[4]]
 json.dump([{'out': f'{D}/cap_{n}.png', 'html': f'<style>{CSS}</style><div class="{c[3]}">{c[2]}</div>'} for n, (_, c) in enumerate(caps)], open(f'{D}/jobs.json', 'w'))
@@ -81,13 +87,13 @@ enc = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bg
                 '-c:v', 'libx264', '-crf', '17', '-maxrate', '14M', '-bufsize', '28M', '-preset', 'fast', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', f'{D}/video.mp4'], stdin=sp.PIPE)
 T, cuts, last = 0, [], (None, None)
 LUT = (((np.arange(256) / 255) ** (1 / 1.10) - .5) * 1.06 + .5).clip(0, 1); LUT = (LUT * 255).round().astype(np.uint8)
-for i, (a, b, xa, xb, _, push) in enumerate(SHOT):
-    N = round((b - a) * FPS); cuts.append((T / FPS, a, b))
+for i, S in enumerate(SHOT):
+    (a, b, xa, xb, _, push), xl, N = S[:6], left(S), length(S); cuts.append((T / FPS, *((S[7], S[7] + S[6]) if len(S) > 6 else (a, b)))); load = lambda j: cv2.imread(f'{up(D, xl)}/{j:04d}.jpg')
     for f in range(N):
         u = f / max(1, N - 1); e = u * u * (3 - 2 * u); x = xa + (xb - xa) * max(0, (u - .6) / .4) ** 2 * (3 - 2 * max(0, (u - .6) / .4)); z = H / 2160 * (1 + push * e)
-        j = idx(a, f)
-        if last[0] != j: last = (j, cv2.imread(f'{D}/up/{j:04d}.jpg'))
-        cx, cy = (x - XL) * 3 + 607.5, 2160 * (.5 if not push else .5 - .2 * push * e)    # 다가갈 때 얼굴 쪽으로
+        j = round(a * FPS) + (f if len(S) == 6 else u * (b - a) * FPS)
+        if last[0] != (xl, j): last = ((xl, j), load(j) if len(S) == 6 else mid(load(int(j)), load(int(j) + 1), j - int(j)))
+        cx, cy = (x - xl) * 3 + 607.5, 2160 * (.5 if not push else .5 - .2 * push * e)    # 다가갈 때 얼굴 쪽으로
         im = cv2.warpAffine(last[1], np.float32([[z, 0, W/2 - z*cx], [0, z, H/2 - z*cy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         g = cv2.GaussianBlur(im, (0, 0), 1.6); im = LUT[cv2.addWeighted(im, 1.3, g, -.3, 0)]; m = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]
         im = (m + (im.astype(np.float32) - m) * 1.08).round().clip(0, 255).astype(np.uint8)   # 교실 조명이 어두워 밝기·색만 아주 조금
