@@ -21,7 +21,7 @@ def cap(w, y, b=''): return f'<p class=w>{w}</p><p class=y>{y}</p>' + (f'<p clas
 COVER = '<p class=t>韩国人被骗改名，3564人点赞</p><p class=w>千万别让四川人</p><p class=y>给你取名</p><p class=b>나 속았어<i>＝我被骗了😭</i></p>'
 # ── 화면이 되는 진짜 캡처: 첫 두 장은 같은 댓글창이라 픽셀까지 이어짐(댓글1 y2440 = 댓글2 y858)
 PAD = 700; blank = lambda n: np.full((n, CA.shape[1], 3), 255, np.uint8)
-SRC = {'hand': HAND, 'face': FACE, 'p1': np.vstack([blank(PAD), CA[620:2440], CB[858:2330], blank(900)]), 'p2': np.vstack([blank(PAD), CC[618:2556], blank(400)])}
+SRC = {'hand': HAND, 'face': FACE, 'p1': np.vstack([blank(PAD), CA[620:2440], CB[858:2330], blank(900)]), 'p2': np.vstack([blank(PAD + 6), CC[624:2556], blank(400)])}
 a, b, c = (lambda y: y - 620 + PAD), (lambda y: y + 962 + PAD), (lambda y: y - 618 + PAD)
 # 프로필 화면(가려진 위쪽 단추 자리는 하늘색으로)
 PG = PROF.copy(); sky = cv2.GaussianBlur(PG[292:300].mean(axis=0, keepdims=True).astype(np.float32), (0, 0), 60, borderType=cv2.BORDER_REPLICATE); g = np.clip((np.arange(340) - 288) / 50, 0, 1)[:, None, None]
@@ -41,7 +41,7 @@ SHOT = [
  dict(beats=2, src='p1', view=[(0, (27, a(735), 1003, 640)), (.50, (158, a(2350), 866, 855), 'out'), (1.8, (158, a(2350), 866, 862))], fade=(950, 1022),
       marks=[(.86, 1.02, (260, a(2326), 382, a(2376)), 0, YEL)], chip=.40, y=26, cap=(cap('10秒以后', '我改名了'), 'c big')),
  dict(beats=2, src='p1', view=[(0, (158, b(1590), 866, 690)), (.10, (158, b(1592), 866, 690)), (.44, (158, b(1838), 866, 770)), (1.8, (158, b(1852), 866, 770))], fade=(945, 1020),
-      marks=[(-1, -1, (260, b(1434), 470, b(1486)), 0, YEL), (.43, .74, (260, b(1900), 526, b(1950)), 0, YEL)], y=13, cap=(cap('他们还夸我', '好孩子，真听话'), 'c')),
+      marks=[(-1, -1, (260, b(1434), 485, b(1486)), 0, YEL), (.43, .74, (260, b(1900), 526, b(1950)), 0, YEL)], y=13, cap=(cap('他们还夸我', '好孩子，真听话'), 'c')),
  dict(beats=2, src='p2', view=[(0, (158, c(757), 866, 600)), (.04, (158, c(757), 866, 600)), (.44, (156, c(1415), 612, 710)), (1.8, (158, c(1415), 602, 710))], fade=(908, 1000),
       marks=[(.43, .62, (512, c(1426), 652, c(1478)), 0, YEL), (.86, 1.02, (630, c(1358), 743, c(1406)), 0, YEL, 2.4)], y=13, cap=(cap('后来朋友才告诉我', '念起来像惊叫唤'), 'c')),
  dict(beats=2, src='p2', view=[(0, (158, c(1415), 602, 710)), (1.8, (163, c(1415), 588, 710))], fade=(908, 1000), marks=[(-1, -1, (512, c(1426), 652, c(1478)), 0, YEL), (-1, -1, (630, c(1358), 743, c(1406)), 0, YEL, 2.4)],
