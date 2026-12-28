@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """인스타 릴스 「왜 金叫焕이 됐나」 (12/28 사용자: 「더우인에 올린 거 동영상으로만 만들면 되잖아」「아레나 써서 100점짜리로」)
 더우인 12/27 이름 글(사진 5장, cards/name_why)과 같은 재료를 화면 녹화처럼. 인스타판은 더 세게(12/28 사용자 「사실을 더 자극적으로 재밌게 불려 버려」): 사천 사람한테 이름 맡기지 마 → 진짜 이름 → 댓글 → 3564명이 좋아요, 믿음 → 10초 뒤 바꿈 → 착하다고 칭찬 → 惊叫唤 → 大喊大叫 → 온 사천이 웃는데 엄마만 모름 → 제일 창피한 별명은?
-댓글은 진짜 캡처 그대로(이름·프로필 사진 가리지 않음), 이름 칸도 바꾸기 전·후 진짜 캡처의 글자
+📌 댓글은 진짜 캡처 그대로, 확대할 때도 프로필 사진·이름·글·좋아요까지 한 줄 전체가 보이게(12/28 사용자 「제발 다른 사람이 올린 거 프로필 지우지 마」), 이름 칸도 바꾸기 전·후 진짜 캡처의 글자
 사진은 더우인 프로필 사진만 씀(12/28 사용자 「그거 말고 더우인 프로필 사진」: 가죽자켓 정면 얼굴 사진은 안 됨). 크리스마스 사진은 인스타 사진 글로 따로
 모든 장면은 음악 2박(70BPM, 1.71초)마다 바뀜. 음악 = 「A cup of tea」(TAD, CC0) https://opengameart.org/content/lofi-compilation
 python3 build.py <작문.jpg> <댓글1.png> <댓글2.png> <댓글3.png> <바꾸기 전 프로필.png> <바꾼 뒤 프로필.png> <프로필 사진 큰 원본(1190x661)> <지금 프로필 캡처.png> <작업폴더> <out.mp4> [음악.mp3]"""
@@ -34,19 +34,19 @@ SHOT = [
  COVER_SHOT,
  dict(beats=2, src='hand', view=[(0, (81, 1000, 1350, 620)), (.12, (81, 1000, 1350, 620)), (.80, (823, 1764, 600, 640)), (1.8, (833, 1764, 580, 640))], fade=(790, 1050),
       marks=[(.86, 1.10, (912, 1700, 1334, 1838), 1.6, PAP)], cap=(cap('作文最后，我签了真名', '金石焕'), 'c big')),
- dict(beats=2, src='p1', view=[(0, (30, a(735), 1040, 530)), (.22, (30, a(735), 1040, 530)), (.80, (155, a(735), 620, 530)), (1.8, (160, a(735), 610, 530))],
+ dict(beats=2, src='p1', view=[(0, (24, a(735), 1010, 440)), (.22, (24, a(735), 1010, 440)), (.80, (24, a(735), 756, 440)), (1.8, (27, a(735), 736, 440))],
       marks=[(.86, 1.25, (296, a(711), 738, a(759)), 0, YEL)], cap=(cap('四川网友说，叫金叫焕', '会有很多朋友'), 'c')),
- dict(beats=2, src='p1', view=[(0, (160, a(735), 610, 530)), (.08, (160, a(735), 610, 530)), (.46, (790, a(806), 290, 560)), (1.8, (798, a(806), 276, 560))],
-      marks=[(-1, -1, (296, a(711), 738, a(759)), 0, YEL), (.50, .74, (912, a(782), 1013, a(833)), 0, YEL)], cap=(cap('3564个人点赞', '我就信了'), 'c big')),
- dict(beats=2, src='p1', view=[(0, (150, a(735), 780, 530)), (.50, (150, a(2350), 780, 770), 'out'), (1.8, (150, a(2352), 780, 770))],
+ dict(beats=2, src='p1', view=[(0, (27, a(735), 736, 440)), (.04, (27, a(735), 736, 440)), (.38, (24, a(735), 1010, 620)), (1.8, (27, a(735), 1003, 620))],
+      marks=[(-1, -1, (296, a(711), 738, a(759)), 0, YEL), (.38, .50, (850, a(780), 1014, a(835)), 0, YEL)], num=.52, cap=(cap('3564个人点赞', '我就信了'), 'c big')),
+ dict(beats=2, src='p1', view=[(0, (27, a(735), 1003, 620)), (.50, (158, a(2350), 866, 855), 'out'), (1.8, (158, a(2350), 866, 862))],
       marks=[(.50, .66, (260, a(2326), 382, a(2376)), 0, YEL)], chip=.50, cap=(cap('10秒以后', '我改名了'), 'c big')),
- dict(beats=2, src='p1', view=[(0, (150, b(1590), 780, 630)), (.45, (150, b(1600), 780, 630)), (.86, (150, b(1838), 780, 630)), (1.8, (150, b(1845), 780, 630))],
+ dict(beats=2, src='p1', view=[(0, (158, b(1590), 866, 620)), (.45, (158, b(1600), 866, 620)), (.86, (158, b(1838), 866, 640)), (1.8, (158, b(1852), 866, 640))],
       marks=[(.10, .34, (260, b(1434), 470, b(1486)), 0, YEL), (.90, 1.18, (260, b(1900), 526, b(1950)), 0, YEL)], cap=(cap('他们还夸我', '好孩子，真听话'), 'c')),
- dict(beats=2, src='p2', view=[(0, (150, c(757), 780, 550)), (.18, (150, c(757), 780, 550)), (.76, (245, c(1415), 520, 610)), (1.8, (249, c(1415), 512, 610))],
+ dict(beats=2, src='p2', view=[(0, (158, c(757), 866, 550)), (.18, (158, c(757), 866, 550)), (.76, (156, c(1415), 612, 610)), (1.8, (158, c(1415), 602, 610))], fade=(800, 905),
       marks=[(.86, 1.05, (512, c(1426), 652, c(1478)), 0, YEL), (1.05, 1.24, (630, c(1358), 743, c(1406)), 0, YEL, 2.4)], cap=(cap('后来朋友才告诉我', '念起来像惊叫唤'), 'c')),
- dict(beats=2, src='p2', view=[(0, (249, c(1415), 512, 610)), (1.8, (260, c(1415), 486, 610))], marks=[(-1, -1, (512, c(1426), 652, c(1478)), 0, YEL), (-1, -1, (630, c(1358), 743, c(1406)), 0, YEL, 2.4)],
+ dict(beats=2, src='p2', view=[(0, (158, c(1415), 602, 610)), (1.8, (163, c(1415), 588, 610))], fade=(800, 905), marks=[(-1, -1, (512, c(1426), 652, c(1478)), 0, YEL), (-1, -1, (630, c(1358), 743, c(1406)), 0, YEL, 2.4)],
       cap=(cap('四川话的意思是', '大喊大叫'), 'c big')),
- dict(beats=2, src='p2', view=[(0, (150, c(1210), 780, 520)), (1.8, (150, c(2160), 780, 560))], cap=(cap('全四川都在笑', '只有我妈不知道'), 'c')),
+ dict(beats=2, src='p2', view=[(0, (158, c(1210), 866, 520)), (1.8, (158, c(2160), 866, 560))], cap=(cap('全四川都在笑', '只有我妈不知道'), 'c')),
  dict(beats=2, src='face', view=[(0, (285, 0, 700, 0)), (1.8, (300, 0, 672, 0))], fade=(700, 1010), cap=(cap('你们最丢脸的外号', '叫什么？'), 'c big')),
 ]
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
@@ -81,34 +81,43 @@ def rounded(w, h, r=36, s=3):
         for y in (r, h * s - r - 1): cv2.circle(m, (x, y), r, 255, -1)
     return cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
 def paste(im, card, m, sh, top, k):                     # 둥근 흰 카드 + 옅은 그림자, 나타날 때 아래에서 살짝 올라옴
-    h = card.shape[0]; top = round(top + 30 * (1 - k)); Y0 = top - 48; im[Y0:Y0 + h + 120] *= 1 - sh[:, 20:1100] * k; r = im[top:top + h, 40:1040]; al = (m * k)[..., None]; im[top:top + h, 40:1040] = r * (1 - al) + card * al
-def make(h): m = rounded(1000, h); return m, cv2.GaussianBlur(np.pad(m, 60), (0, 0), 20)[..., None] * .5
+    h, w = card.shape[:2]; X = (W - w) // 2; top = round(top + 30 * (1 - k)); Y0 = top - 48; im[Y0:Y0 + h + 120] *= 1 - sh[:, 60 - X:60 - X + W] * k; r = im[top:top + h, X:X + w]; al = (m * k)[..., None]; im[top:top + h, X:X + w] = r * (1 - al) + card * al
+def make(h, w=1000): m = rounded(w, h); return m, cv2.GaussianBlur(np.pad(m, 60), (0, 0), 20)[..., None] * .5
 # 표지의 댓글 카드
-q = CA[620:846, 160:1030].astype(np.float32)
-yy, xx = slice(711 - 620, 759 - 620), slice(299 - 160, 420 - 160); q[yy, xx] *= np.float32(YEL) / 255
-COMMENT = cv2.resize(q, (1000, round(226 * 1000 / 870)), interpolation=cv2.INTER_CUBIC).clip(0, 255); CM = make(COMMENT.shape[0])
+q = CA[620:850, 30:1026].astype(np.float32)          # 프로필 사진부터 좋아요 수까지
+yy, xx = slice(711 - 620, 759 - 620), slice(299 - 30, 420 - 30); q[yy, xx] *= np.float32(YEL) / 255
+COMMENT = cv2.resize(q, (1000, round(230 * 1000 / 996)), interpolation=cv2.INTER_CUBIC).clip(0, 255); CM = make(COMMENT.shape[0])
 # 이름 칸: 바꾸기 전 「190cm高焕」 → 지우고 → 「190cm金叫焕」 (두 캡처의 진짜 글자, 같은 자리)
-AV = (190, 466, 117)
+AV, CW = (190, 466, 117), 1048
 def chip(src, x_end, cursor=True):
     z = 2.25; t = np.full((85, 330, 3), 255, np.uint8); t[:, :x_end - 40] = src[195:280, 40:x_end]; t = cv2.resize(t, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC)
-    o = np.full((270, 1000, 3), 255, np.uint8); y = (270 - t.shape[0]) // 2; o[y:y + t.shape[0], 262:262 + t.shape[1]] = t[:, :738]; r = 98
+    o = np.full((270, CW, 3), 255, np.uint8); y = (270 - t.shape[0]) // 2; o[y:y + t.shape[0], 262:262 + t.shape[1]] = t[:, :CW - 262]; r = 98
     f = cv2.resize(PROF[AV[1] - AV[2]:AV[1] + AV[2], AV[0] - AV[2]:AV[0] + AV[2]], (2 * r, 2 * r), interpolation=cv2.INTER_CUBIC).astype(np.float32); m = rounded(2 * r, 2 * r, r)[..., None]
     o[135 - r:135 + r, 42:42 + 2 * r] = f * m + 255 * (1 - m)
     if cursor: cx = 262 + round((x_end - 40 + 5) * z); cv2.rectangle(o, (cx, 135 - 58), (cx + 6, 135 + 54), (85, 44, 254), -1)
     return o.astype(np.float32)
-CHIP = [(0, chip(OLD, 308)), (.20, chip(OLD, 256)), (.28, chip(OLD, 207)), (.36, chip(NEW, 257)), (.46, chip(NEW, 300)), (.56, chip(NEW, 351)), (.92, chip(NEW, 351, False))]; HM = make(270)
+CHIP = [(0, chip(OLD, 308)), (.20, chip(OLD, 256)), (.28, chip(OLD, 207)), (.36, chip(NEW, 257)), (.46, chip(NEW, 300)), (.56, chip(NEW, 351)), (.92, chip(NEW, 351, False))]; HM = make(270, CW)
+# 좋아요 수(진짜 캡처의 하트와 숫자)를 크게: 또렷하게 키운 뒤 형광펜 색을 입힘
+g = 255 - CA[780:835, 850:1014].min(axis=2).astype(np.float32); inkc = CA[780:835, 850:1014].reshape(-1, 3)[g.argmax()].astype(np.float32); NZ = 6
+g = np.clip((cv2.resize(g / g.max(), None, fx=NZ, fy=NZ, interpolation=cv2.INTER_CUBIC) - .30) / .34, 0, 1)[..., None]; g = g * g * (3 - 2 * g); NUM = ((255 - (255 - inkc * .55) * g) * np.float32(YEL) / 255).astype(np.float32); NM = cv2.GaussianBlur(np.pad(np.full(NUM.shape[:2], 255, np.uint8)[4:-4, 4:-4], 4), (0, 0), 1.5).astype(np.float32) / 255
+def number(im, S, t):
+    u = min(1, (t - S['num']) / .30); e = 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2          # 살짝 지나쳤다가 멈춤
+    x, y, w, sy = path(S['view'], t); k = W / w; p0 = np.array([(932 - x) * k, sy + (a(807.5) - y) * k, k]); p1 = np.array([540, 330 , 640 / 164 * (1 + .03 * max(0, t - S['num'] - .3))]); cx, cy, z = p0 + (p1 - p0) * e; z /= NZ
+    M = np.float32([[z, 0, cx - NUM.shape[1] * z / 2], [0, z, cy - NUM.shape[0] * z / 2]]); al = cv2.warpAffine(NM, M, (W, H), flags=cv2.INTER_AREA if z < .5 else cv2.INTER_LINEAR)[..., None]
+    return im * (1 - al) + cv2.warpAffine(NUM, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * al
 START = [round(v * BEAT * FPS) for v in np.cumsum([0] + [s['beats'] for s in SHOT])]
 def scene(S, t):
     im, k, ox, oy = view(S, t)
     for s, e, box, deg, col, *ink in S.get('marks', []):
         if t >= s: im = marker(im, box, k, ox, oy, 1 if s < 0 else ease((t - s) / (e - s)), deg, col, *ink)
-    if 'chip' in S and t > S['chip']: im *= 1 - .52 * ease((t - S['chip']) / .16)
+    if 'chip' in S and t > S['chip']: im *= 1 - .30 * ease((t - S['chip']) / .16)
     p, e = S.get('fade', (850, 1110)); g = np.clip((np.arange(H) - p) / (e - p), 0, 1)[:, None, None]; g = g * g * (3 - 2 * g); return im * (1 - g) + np.float32(INK) * g
 def draw(job):
     i, f = job; S = SHOT[i]; t = f / FPS; v = [path(S['view'], t + d) for d in (0, 1 / FPS)]; fast = abs((v[1][1] - v[0][1]) * W / v[0][2] - (v[1][3] - v[0][3]))
     im = np.mean([scene(S, t + j / 8 * .5 / FPS) for j in range(8)], axis=0) if fast > 45 else scene(S, t)            # 휙 넘어갈 때만 자연스러운 흐림
-    if 'comment' in S: paste(im, COMMENT, *CM, 748, 1.)
-    if 'chip' in S and t >= S['chip']: d = t - S['chip']; paste(im, [q for s, q in CHIP if s <= d][-1], *HM, 360, ease((round(d * FPS) + 1) / 5))
+    if 'num' in S and t >= S['num']: im = number(im, S, t + 1 / FPS)
+    if 'comment' in S: paste(im, COMMENT, *CM, 776, 1.)
+    if 'chip' in S and t >= S['chip']: d = t - S['chip']; paste(im, [q for s, q in CHIP if s <= d][-1], *HM, 140, ease((round(d * FPS) + 1) / 5))
     al, col, y0, y1, x0, x1 = png[i]; im[y0:y1, x0:x1] = im[y0:y1, x0:x1] * (1 - al) + col * al
     return im.round().clip(0, 255).astype(np.uint8).tobytes()
 jobs = [(i, f) for i in range(len(SHOT)) for f in range(START[i + 1] - START[i])]; T = len(jobs) / FPS
