@@ -17,13 +17,14 @@ HOOK = '<p class=t><e>🌶️</e> 3包辣条，只敢吃1包</p><p class=w>住�
 SHOT = [
  dict(a=5.40, b=7.07, x=430, cap=[(0, 9, HOOK, 'h')]),                                              # 첫 화면에서 「1봉지만」 → 답은 「就它了」에
  dict(a=3.05, b=4.55, x=430, cap=[(0, 9, cap('最后一节中文课', '老师送了我3包'), 'c')]),
- dict(a=6.23, b=6.97, mark=(205, 703, 488.5), slow=.90, snd=6.23, cap=[(0, 9, cap('辣度', '1个半辣椒'), 'c num')]),
+ dict(a=6.07, b=6.97, mark=(205, 703, 488.5), cap=[(0, 9, cap('辣度', '1个半辣椒'), 'c num')]),
  dict(a=6.97, b=7.63, x=430, cap=[(0, 9, one('先放一边'), 'c one')]),                                # 봉지를 옆으로 치우는 동작
  dict(a=9.55, b=10.45, x=430, cap=[(.25, 9, cap('火鸡面味', '&nbsp;'), 'c num')]),
- dict(a=10.95, b=11.75, mark=(339, 686.5, 512.5), slow=.90, snd=10.95, cap=[(0, 9, cap('辣度', '3个半辣椒'), 'c num')]),
+ dict(a=10.85, b=11.75, mark=(339, 686.5, 512.5), cap=[(0, 9, cap('辣度', '3个半辣椒'), 'c num')]),
  dict(a=12.47, b=13.20, x=430, cap=[(0, 9, one('放远一点'), 'c one')]),                              # 카메라를 보면서 봉지만 치움
  dict(a=15.10, b=17.70, x=432, push=.02, snap=(1.80, .08), cap=[(.30, 1.80, cap('名字叫麻辣麻辣', '却写着小麻小辣'), 'c mid'), (1.80, 9, one('就它了'), 'c one')]),   # 봉지 이름(위)·小麻小辣 띠(아래) 사이에 자막을 넣어 둘 다 보이게
- dict(a=13.13, b=13.90, x=324, push=.05, slow=1.87, snd=17.70, cap=[(.12, 9, cap('那你们呢？', '能吃几个辣椒的？'), 'c')]),   # 카메라를 똑바로 보는 0.77초를 느리게, 소리는 봉지를 내려놓는 소리
+ dict(a=13.20, b=14.03, x=326, cap=[(0, 9, cap('那你们呢？', '能吃几个辣椒的？'), 'c')]),                             # 끝 질문은 카메라를 똑바로 보는 두 장면을 진짜 속도 그대로(느리게 늘리면 멈춘 것처럼 보임)
+ dict(a=0.97, b=1.87, x=372, zoom=1.10, push=.03, cap=[(0, 9, cap('那你们呢？', '能吃几个辣椒的？'), 'c')]),
 ]
 LAST = 19.18                                            # 소리는 여기까지(그 뒤는 다른 물건)
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
@@ -126,11 +127,11 @@ def draw(job):
     i, f = job; S = SHOT[i]; a, b, N = S['a'], S['b'], length(S); u = f / max(1, N - 1); t = f / FPS
     if 'mark' in S: im = LUT[close(round((a + u * (b - a)) * FPS), S['mark'][0])]
     else:
-        xl, p = left(S), S.get('push', 0) * ease(u); z = H / 2160 * (1 + p)
+        xl, p = left(S), S.get('push', 0) * ease(u) + S.get('zoom', 1) - 1; z = H / 2160 * (1 + p)
         if 'snap' in S: p += S['snap'][1] * ease((t - S['snap'][0]) / .2); z = H / 2160 * (1 + p)
         if 'slow' in S: j = round(a * FPS) + u * (b - a) * FPS; im = mid(load(xl, int(j)), load(xl, int(j) + 1), j - int(j))
         else: im = load(xl, round(a * FPS) + f)
-        cx, cy = (S['x'] - xl) * 3 + 607.5, 2160 * (.5 if not p else .5 - .2 * min(p, .05))      # 다가갈 때 얼굴 쪽으로
+        cx, cy = (S['x'] - xl) * 3 + 607.5, 2160 * (.5 if not p else .5 - .2 * min(p, .05) - .3 * max(0, S.get('zoom', 1) - 1))      # 다가갈 때 얼굴 쪽으로
         im = cv2.warpAffine(im, np.float32([[z, 0, W/2 - z*cx], [0, z, H/2 - z*cy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         im = LUT[cv2.addWeighted(im, 1.3, cv2.GaussianBlur(im, (0, 0), 1.6), -.3, 0)]
     m = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]; im = (m + (im.astype(np.float32) - m) * 1.08).round().clip(0, 255).astype(np.uint8)   # 교실 조명이 어두워 밝기·색만 아주 조금
