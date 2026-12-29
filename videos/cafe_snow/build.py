@@ -1,30 +1,31 @@
 #!/usr/bin/env python3
 """333cafe 눈 영상 — 12/29 사용자: 「한국어 수업한 거고 카페에 아직 크리스마스 그게 있어서 찍었어, 영상 따로 사진 따로, 아레나로 100점」
-성도에 눈이 온 줄 알고 활짝 웃음 → 고개를 들어 보니 눈 뿌리는 기계 → 한국에선 첫눈을 좋아하는 사람과 본다는데 나는 기계랑 봄 → 질문
-python3 build.py <IMG_8790> <IMG_8791> <형이 웃는 사진(보정본)> <작업폴더> <out.mp4>
+청두에 눈이 온 줄 알고 얼른 휴대폰을 꺼내 찍음 → 고개를 들어 보니 눈 뿌리는 기계 → 한국에선 첫눈을 좋아하는 사람과 본다는데 나는 기계랑 봄 → 질문
+(12/29 저녁 사용자: 보정한 눈나무 사진은 빼고 지하철 거울 사진 IMG_9011만 쓰기 → 마지막 질문 장면에 넣음)
+python3 build.py <IMG_8790> <IMG_8791> <지하철 거울 사진(sRGB)> <작업폴더> <out.mp4>
 - 장면은 전부 진짜 속도, 소리는 현장 소리만. 눈 기계가 보일 때만 기계 소리를 조금 키움.
-- 사진 장면은 멈춘 것처럼 보이지 않게 천천히 다가가고 눈이 계속 내림(사진 찍을 때 실제로 내리던 눈과 같은 크기)."""
+- 사진 장면은 멈춘 것처럼 보이지 않게 천천히 다가감."""
 import sys, os, json, multiprocessing as mp, subprocess as sp, cv2, numpy as np
 W, H, FPS, SR = 1080, 1920, 30, 48000
 SNOW, MACH, PHOTO, D, OUT = sys.argv[1:6]; os.makedirs(D, exist_ok=True)
 def cap(w, y, b=''): return ''.join(f'<p class=w>{x}</p>' for x in w) + (f'<p class=y>{y}</p>' if y else '') + b
-KO = '<p class=b><k>눈 온다!</k>（努农哒）＝下雪啦</p>'
+KO = '<p class=b><k>눈 온다!</k>（努农哒）</p>'
 # src, a 시작(초), n 길이(초), cap [(나오는 때, 사라지는 때, 내용, 모양)]
 SHOT = [
- dict(src='snow', a=5.40, n=1.90, cap=[(0, 9, '<p class=t><e>❄️</e> 来成都4个月，头一回</p>' + cap(['川大旁边'], '下雪了！'), 'h')]),                      # 첫 장이 또렷한 곳부터
- dict(src='photo', box=(405, 0, 1449), to=1.07, at=(1300, 2576), seed=3, n=2.20, cap=[(0, 9, cap(['我当场'], '笑成这样', KO), 'c big')]),                  # 신발이 안 잘리게 아래를 붙이고 다가감
- dict(src='mach', a=0.55, n=2.10, zoom=(1, 1.75, 540), cap=[(0, 9, cap(['抬头一看'], '&nbsp;'), 'c big'), (.80, 9, cap(['&nbsp;'], '是造雪机'), 'c big')]),
- dict(src='snow', a=1.20, n=2.10, cap=[(0, 9, cap(['韩国人说，初雪要', '和喜欢的人一起看'], ''), 'c two')]),
- dict(src='mach', a=3.55, n=1.90, zoom=(2.9, .05, 430), cap=[(0, 9, cap(['这个冬天的初雪'], '我和造雪机看的'), 'c')]),                                   # 기계는 왼쪽, 다음 장면의 형은 오른쪽에서 왼쪽을 보고 웃음
- dict(src='photo', box=(838, 640, 800), to=1.06, at=(1290, 1000), seed=8, n=2.40, cap=[(0, 9, cap(['你上次看雪'], '是和谁？'), 'c big')]),
+ dict(src='snow', a=5.40, n=1.80, cap=[(0, 9, '<p class=t><e>❄️</e> 来成都4个月，头一回</p>' + cap(['川大旁边'], '下雪了！', KO), 'h')]),                  # 첫 장이 또렷한 곳부터
+ dict(src='snow', a=2.55, n=1.60, cap=[(0, 9, cap(['我赶紧'], '拿出手机拍'), 'c big')]),                                                                  # 문 앞, 눈이 제일 많이 보이는 곳
+ dict(src='mach', a=0.55, n=2.20, zoom=(1, 1.75, 540), cap=[(0, 9, cap(['拍到一半，抬头一看'], '&nbsp;'), 'c big'), (.80, 9, cap(['&nbsp;'], '是造雪机'), 'c big')]),
+ dict(src='snow', a=0.10, n=2.10, cap=[(0, 9, cap(['韩国人说，初雪要', '和喜欢的人一起看'], ''), 'c two')]),
+ dict(src='mach', a=3.55, n=1.90, zoom=(2.9, .05, 430), cap=[(0, 9, cap(['这个冬天的初雪'], '我和造雪机看的'), 'c')]),
+ dict(src='photo', box=(433, 560, 1134), to=1.08, at=(985, 1330), n=2.50, cap=[(0, 9, cap(['你上次看雪'], '是和谁？'), 'c big')]),                         # 혼자 지하철 타고 돌아가는 형
 ]
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
 .w,.y,.b{-webkit-text-stroke:16px #15110e;paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.y{color:#ffe14b}
-.h{position:absolute;inset:0;padding-top:1066px;background:linear-gradient(rgba(0,0,0,0) 46%,rgba(0,0,0,.34) 58%,rgba(0,0,0,.42) 80%,rgba(0,0,0,.3))}
+.h{position:absolute;inset:0;padding-top:1000px;background:linear-gradient(rgba(0,0,0,0) 46%,rgba(0,0,0,.34) 58%,rgba(0,0,0,.42) 80%,rgba(0,0,0,.3))}
 .t{display:inline-block;background:#e6364e;font-size:56px;font-weight:700;padding:8px 34px 11px;border-radius:50px;transform:rotate(-2deg)}
 .h .w{font-size:112px;margin-top:8px}.h .y{font-size:210px;line-height:1.05;-webkit-text-stroke-width:24px}.b{font-size:54px;-webkit-text-stroke-width:12px;margin-top:10px}
-.c{position:absolute;left:0;right:0;bottom:400px}.c .w{font-size:78px}.c .y{font-size:113px;-webkit-text-stroke-width:18px}.two .w{font-size:96px;-webkit-text-stroke-width:17px}.big .w{font-size:84px}.big .y{font-size:164px;-webkit-text-stroke-width:22px;line-height:1.12}
+.c{position:absolute;left:0;right:0;bottom:400px}.c .w{font-size:78px}.c .y{font-size:113px;-webkit-text-stroke-width:18px}.two .w{font-size:96px;-webkit-text-stroke-width:17px}.big .w{font-size:84px}.big .y{font-size:156px;-webkit-text-stroke-width:22px;line-height:1.12}
 k{font:800 58px 'Noto Sans KR';color:#93dbff}e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-stroke:0}"""
 def run(a): sp.run(['ffmpeg', '-y', '-v', 'error'] + a, check=True)
 # ---- 원본을 보통 색으로(아이폰 HDR)
@@ -61,6 +62,13 @@ for k in vid:                                           # 필요한 장면만 �
         if j in want: FR[k, j] = im
         j += 1
 ph = cv2.imread(PHOTO)
+def nomark(im, box=(545, 1838, 870, 2160)):              # 지하철 문의 ▶ 표시가 재생 버튼처럼 보여서 영상이 멈춘 줄 알기 쉬움 → 영상에서만 바닥으로 메우기(사진 글은 원본 그대로)
+    x0, y0, x1, y1 = box; r = im[y0:y1, x0:x1]; g = cv2.GaussianBlur(cv2.cvtColor(r, cv2.COLOR_BGR2GRAY), (0, 0), 1.5); cx, cy = 702 - x0, 1996 - y0; Y, X = np.mgrid[:g.shape[0], :g.shape[1]]
+    m = ((g > 96) & (np.hypot(X - cx, Y - cy) < 150)).astype(np.uint8); m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))); f = cv2.inpaint(r, m, 9, cv2.INPAINT_TELEA).astype(np.float32)
+    f = cv2.GaussianBlur(f, (0, 0), 5); f += np.random.default_rng(1).normal(0, 3.2, f.shape[:2])[..., None]; a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2.5)[..., None]
+    im = im.copy(); im[y0:y1, x0:x1] = (r * (1 - a) + f * a).round().clip(0, 255).astype(np.uint8); return im
+ph = nomark(ph)
+SHADE = (np.interp(np.arange(H), [0, 900, 1230, 1540, H], [0, 0, .34, .46, .46]).astype(np.float32))[:, None, None]
 def gray(im): return cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
 def track():                                            # 눈 기계의 위치를 장마다 찾기(첫 장면에서 잡은 모양을 끝까지 따라감)
     js = sorted(j for k, j in FR if k == 'mach'); x, y, w, h = 372, 366, 118, 160; T = gray(FR['mach', js[0]])[y:y + h, x:x + w]; P, low = {}, 1
@@ -82,24 +90,12 @@ def clean(j):                                           # 앞뒤 장을 기계�
     med = np.median(np.stack(st), 0).astype(np.float32); c = st[0].astype(np.float32); d = cv2.GaussianBlur((c - med).min(2), (0, 0), .8); snow = np.clip((d - 14) / 30, 0, 1)[..., None]
     o = med * (1 - snow) + np.maximum(c, med) * snow; e = np.ones(o.shape[:2], np.float32); e[:, :30] = np.linspace(0, 1, 30); e[:, -30:] = np.linspace(1, 0, 30); e = np.minimum(e, np.minimum(1, np.arange(o.shape[0]) / 30 if y0 else 1)[:, None] if y0 else e); e[-30:] *= np.linspace(1, 0, 30)[:, None]
     r = cur.astype(np.float32); r[y0:y1, x0:x1] = r[y0:y1, x0:x1] * (1 - e[..., None]) + o * e[..., None]; return r.round().clip(0, 255).astype(np.uint8)
-def flakes(im, seed, f, face):                                # 내리는 눈: 멀리(작고 느림)·가까이(크고 빠름). 얼굴 앞은 작은 것만
-    r = np.random.default_rng(seed); n = 170; z = r.random(n) ** 1.8; X, Y = r.random(n) * 1240 - 80, r.random(n) * 2080
-    v, dx, sw, ph0 = 330 + 520 * z, -40 - 60 * z, 10 + 16 * r.random(n), r.random(n) * 6.28; t = f / FPS; m = np.zeros((H, W), np.float32)
-    for q in range(n):
-        x = X[q] + dx[q] * t + sw[q] * np.sin(1.7 * t + ph0[q]); y = (Y[q] + v[q] * t) % 2080 - 80; l = v[q] / 95; th = 3 + 5 * z[q]
-        c = np.zeros((40, 40), np.float32); s = 8; big = np.zeros((40 * s // 2, 40 * s // 2), np.float32)
-        cv2.line(big, (80, int(80 - l * 2)), (int(80 + dx[q] / v[q] * l * 4), int(80 + l * 2)), 1.0, max(1, int(th * 4)), cv2.LINE_AA)
-        c = cv2.GaussianBlur(cv2.resize(big, (40, 40), interpolation=cv2.INTER_AREA), (0, 0), .7 + 1.1 * z[q]); xi, yi = int(x) - 20, int(y) - 20
-        near = ((x - face[0]) / face[2]) ** 2 + ((y - face[1]) / face[3]) ** 2; c *= min(1, max(0, (near - 1) / .5))      # 얼굴 앞은 비우기
-        a0, a1, b0, b1 = max(0, yi), min(H, yi + 40), max(0, xi), min(W, xi + 40)
-        if a0 < a1 and b0 < b1: m[a0:a1, b0:b1] = np.maximum(m[a0:a1, b0:b1], c[a0 - yi:a1 - yi, b0 - xi:b1 - xi] * (.62 + .3 * z[q]))
-    m = m[..., None]; return im * (1 - m) + np.float32([252, 250, 248]) * m
 LUT = ((np.arange(256) / 255 - .5) * 1.11 + .505).clip(0, 1); LUT = (LUT * 255).round().astype(np.uint8)
 def draw(job):
     i, f = job; S = SHOT[i]; N = length(S); t = f / FPS; u = f / max(1, N - 1)
     if S['src'] == 'photo':
         x, y, w = S['box']; z = 1 + (S['to'] - 1) * u; k = W / w * z; cx, cy = S['at']; ox, oy = cx - (cx - x) / z, cy - (cy - y) / z
-        im = cv2.warpAffine(ph, np.float32([[k, 0, -ox * k], [0, k, -oy * k]]), (W, H), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); im = flakes(im.astype(np.float32), S['seed'], f, ((1300 - ox) * k, (985 - oy) * k, 150 * k, 185 * k))
+        im = cv2.warpAffine(ph, np.float32([[k, 0, -ox * k], [0, k, -oy * k]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * (1 - SHADE)
     else:
         j = round(S['a'] * FPS) + f; im = FR[S['src'], j]
         if S['src'] == 'mach':
@@ -129,10 +125,10 @@ if __name__ == '__main__':
         run(['-i', f'{D}/{k}.wav', '-af', 'highpass=f=90,equalizer=f=1318:t=q:w=18:g=-16,equalizer=f=2636:t=q:w=20:g=-14,equalizer=f=3953:t=q:w=22:g=-16,lowpass=f=7500,afftdn=nr=8:nf=-38:tn=1', f'{D}/{k}_soft.wav'])
         for q in (f'{k}_soft',) + (('mach_on',) if k == 'mach' else ()):
             w = wave.open(f'{D}/{q}.wav'); A[q] = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, 2) / 32768; w.close()
-    T = sum(length(s) for s in SHOT) / FPS; mix = np.zeros((int(T * SR) + SR, 2), np.float32); t = 0; h = .08; at = {'photo0': ('snow_soft', 6.50), 'photo1': ('snow_soft', 4.50)}; np_ = 0
+    T = sum(length(s) for s in SHOT) / FPS; mix = np.zeros((int(T * SR) + SR, 2), np.float32); t = 0; h = .08; at = ('snow_soft', 6.10)
     for S in SHOT:
         n = length(S) / FPS
-        if S['src'] == 'photo': k, a = at[f'photo{np_}']; np_ += 1
+        if S['src'] == 'photo': k, a = at
         else: k, a = ('mach_on', S['a']) if S['src'] == 'mach' else ('snow_soft', S['a'])
         s0 = max(0, a - h); x = A[k][int(s0 * SR):int((a + n + h) * SR)].copy(); q = int(2 * h * SR); e = np.ones(len(x), np.float32); e[:q] = np.linspace(0, 1, q); e[-q:] *= np.linspace(1, 0, q); x *= e[:, None] * (1.0 if k == 'mach_on' else 1.45)
         p = int((t - (a - s0)) * SR); p0 = max(0, p); x = x[p0 - p:]; mix[p0:p0 + len(x)] += x; t += n
