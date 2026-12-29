@@ -4,7 +4,7 @@ import os, numpy as np, cv2
 from look import Clip, ss, poly, EYE, BROW, LIP_O, LIP_I, OVAL, W, H
 
 K4 = os.environ.get('K4', '')
-DEF = dict(bg_l=.95, bg_c=.92, cloth=.9, black=1.28, skin=.42, contour=1.35, curve=.5, vig=.10, sat=.96, band=0., teeth=.35)      # band=0: 볼·턱에 붙인 밴드는 가리지 않음(12/29 사용자 「가리지마」)
+DEF = dict(bg_l=.97, bg_c=.94, cloth=.9, black=1.28, skin=.42, contour=2.2, curve=.5, vig=.05, sat=.98, band=0., teeth=.45)      # band=0: 볼·턱에 붙인 밴드는 가리지 않음(12/29 사용자 「가리지마」)
 BANDS = [([(358, 371, .5), (329, 330, .55), (347, 280, .35), (345, 352, .42), (352, 376, .30), (280, 411, .62), (425, 425, 0), (358, 423, .62)], 1.),      # 왼쪽 볼 밴드 자리(얼굴 점 두 개 사이, 밝기까지 맞추는 세기)
          ([(172, 138, .4), (135, 138, .35), (135, 210, .45), (169, 211, .35), (170, 170, 0), (150, 150, 0), (136, 136, 0)], .6)]                            # 오른쪽 턱 밴드 자리
 
@@ -19,7 +19,7 @@ class Clip4(Clip):                                           # 얼굴 자리를 
 
 def source(k, i, M):                                         # 4K 장면을 화면 자리로 줄여 옮기기(두 배로 크게 옮긴 뒤 반으로 줄여 계단이 안 생기게)
     im = cv2.imread(f'{K4}/f{k}/{i:04d}.jpg'); assert im is not None, (k, i); A = M[:, :2] / 3; T = np.hstack([A, (M[:, 2] - A.sum(1))[:, None]]) * 2; T[:, 2] += .5
-    return cv2.resize(cv2.warpAffine(im, T.astype(np.float32), (W * 2, H * 2), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), (W, H), interpolation=cv2.INTER_AREA)
+    return cv2.resize(cv2.warpAffine(im, T.astype(np.float32), (W * 2, H * 2), flags=cv2.INTER_LINEAR if np.hypot(*A[0]) < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), (W, H), interpolation=cv2.INTER_AREA)
 
 
 def render(C, i, M, seed=0, **kw):
