@@ -49,14 +49,14 @@ class Clip:
         return s.hs[j]
 
     def matte(s, i):                                          # 모양을 따 둔 앞뒤 장면 3~4장을 움직임에 맞춰 겹쳐 가운데 값 → 한 장만 잘못 딴 모양은 빠짐
-        lo = [j for j in range(i, max(-1, i - 9), -1) if s.has(j)][:2]; hi = [j for j in range(i, min(s.N, i + 9)) if s.has(j)][:2]; js = sorted(set(lo + hi)); V = []; assert js, i
-        if i in js: js = [i] + ([lo[1]] if len(lo) > 1 else []) + ([hi[1]] if len(hi) > 1 else [])
+        me = [i] if s.has(i) else []; lo = [j for j in range(i - 1, max(-1, i - 13), -1) if s.has(j)][:3]; hi = [j for j in range(i + 1, min(s.N, i + 13)) if s.has(j)][:3]; n = 1 if me else 2; V = []
+        js = me + (lo[:n] + hi[:n] if len(lo) >= n and len(hi) >= n else (lo + hi)[:3 - len(me)] if not (lo and hi) else (lo[:1] + hi[:2] if len(hi) > len(lo) else lo[:2] + hi[:1])); assert js, i
         for j in js:
             v = s.SM[j].astype(np.float32) / 255
             if j != i:
                 f = cv2.resize(s.dis.calc(s.gray(i), s.gray(j), None), (720, 1280)) * 2; Y, X = np.mgrid[:1280, :720].astype(np.float32); v = cv2.remap(v, X + f[..., 0], Y + f[..., 1], cv2.INTER_LINEAR)
             V.append(v)
-        m = np.median(np.stack(V), 0).astype(np.float32) if len(V) != 2 else V[0]
+        m = np.median(np.stack(V), 0).astype(np.float32)
         if s.k == '74' and 436 <= i <= 540: m = s.trim(m, i)
         g = np.asarray(s.F[i]).astype(np.float32) / 255; m = cv2.GaussianBlur(m, (0, 0), .8); f = guided(g, m, 5, 3e-4); return np.clip(f, 0, 1) * ss(m, .04, .30) + (1 - (1 - np.clip(f, 0, 1)) * (1 - ss(m, .72, .96)) - np.clip(f, 0, 1)) * (m > .5)
 
@@ -112,11 +112,15 @@ def render(C, i, M, amt=1.0, seed=0, bgblur=1.0, sr=True):
     lab = cv2.cvtColor(im.clip(0, 1), cv2.COLOR_BGR2LAB); L, a, b = lab[..., 0].copy(), lab[..., 1].copy(), lab[..., 2].copy(); L0 = L.copy()
     yy, xx = np.mgrid[:H, :W].astype(np.float32); head = M[:, :2] @ C.head[i, :2] + M[:, 2]; fy = float((M[:, :2] @ np.array([C.head[i, 0], C.head[i, 2]]) + M[:, 2])[1]); body = fy - head[1]
     c = np.hypot(a, b); hue = np.degrees(np.arctan2(b, a))
+    # 빨리 움직이는 손끝은 모양 따기에서 빠지고 눈송이로 착각하기 쉬움 → 형 바로 옆에서 움직이는 살색은 형으로
+    f0 = np.clip(cv2.warpAffine(C.flakes(i).astype(np.float32), M, (W, H), flags=cv2.INTER_CUBIC), 0, 1); sc = (ss(a, 4, 9) * ss(c, 9, 16) * (1 - ss(c, 40, 50)) * (1 - ss(hue, 68, 78)) * ss(L, 30, 42)).astype(np.float32)
+    e9 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(3 * k) | 1,) * 2); nr = cv2.resize(cv2.dilate(cv2.resize((A > .5).astype(np.float32), (W // 4, H // 4), interpolation=cv2.INTER_AREA), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(9 * k) | 1,) * 2)), (W, H)); hx = cv2.morphologyEx(((f0 > .25) & (sc > .35) & (nr > .3) & (yy > head[1] + .10 * body) & (yy < fy - .25 * body)).astype(np.uint8), cv2.MORPH_CLOSE, e9)
+    n0, lb0, st0, _ = cv2.connectedComponentsWithStats(hx, connectivity=8); ok0 = np.isin(lb0, [j for j in range(1, n0) if st0[j, 4] > 22 * k * k]); A = np.maximum(A, ss(cv2.GaussianBlur(ok0.astype(np.float32), (0, 0), .8 * k), .25, .75))
     hand = A * (1 - ss(S + HR, .1, .5)) * ss(a, 5, 9) * ss(c, 12, 18) * (1 - ss(c, 36, 44)) * (1 - ss(hue, 66, 74)) * (1 - ss(yy, fy - .30 * body, fy - .22 * body)); hand = cv2.GaussianBlur(hand, (0, 0), .8 * k)
     SK = np.clip(S + hand, 0, 1)
     # ── 옷: 얼룩 색을 빼고 깊은 검정 + 윤기, 바깥쪽은 살짝 그늘(실제 옷 모양은 그대로)
     CL = A * (1 - SK) * (1 - HR); q = 1 - CL * (1 - (.16 + .84 * ss(c, 13, 27))) * amt; a *= q; b *= q
-    pn = cv2.GaussianBlur(cv2.dilate(ss(L, 80, 90), np.ones((max(3, int(1.5 * k) * 2 + 1),) * 2, np.uint8)), (0, 0), .7 * k); L -= (1 - np.clip(pn, 0, 1)) * ss(L, 40, 56) * .46 * (L - 40) * CL * amt      # 하늘이 비쳐 희끗하게 뜬 가죽만 누르기(숫자 무늬·눈송이는 그대로)
+    pn = cv2.GaussianBlur(cv2.dilate(ss(L, 80, 90), np.ones((max(3, int(1.5 * k) * 2 + 1),) * 2, np.uint8)), (0, 0), .7 * k); L -= (1 - np.clip(pn, 0, 1)) * ss(L, 40, 56) * .46 * (L - 40) * (1 - ss(cv2.GaussianBlur(c, (0, 0), 1.2 * k), 13, 22)) * CL * amt      # 하늘이 비쳐 희끗하게 뜬 가죽만 누르기(숫자 무늬·눈송이·신발은 그대로)
     dark = 100 * (np.clip(L, 0, 100) / 100) ** 1.17; hi = ss(L, 46, 74); Lc = dark * (1 - hi) + (L * 1.02 + 1.0) * hi
     Lc += (cv2.GaussianBlur(L, (0, 0), 1.6 * k) - cv2.GaussianBlur(L, (0, 0), 9 * k)) * .27 * (1 - hi)                                       # 가죽 주름·윤기
     d = cv2.distanceTransform((A > .5).astype(np.uint8), cv2.DIST_L2, 5); edge = 1 - ss(d, 1.5 * k, 27 * k); Lc *= 1 - .42 * edge * (1 - .6 * hi)
@@ -127,7 +131,7 @@ def render(C, i, M, amt=1.0, seed=0, bgblur=1.0, sr=True):
     x0, x1, y0, y1 = 0, W, 0, H
     bl = cv2.bilateralFilter(L, 0, 6.5, 2.1 * k) if SK.max() > .1 else L
     L += (bl - L) * .72 * S * amt; L += (bl - L) * .45 * hand * amt; m = SK + 1e-3
-    a += (nblur(a, m, 2.6 * k) - a) * .8 * SK * amt; b += (nblur(b, m, 2.6 * k) - b) * .8 * SK * amt
+    cw = m * (.12 + ss(np.hypot(a, b), 9, 19)); a += (nblur(a, cw, 2.6 * k) - a) * .8 * SK * amt; b += (nblur(b, cw, 2.6 * k) - b) * .8 * SK * amt
     if S.sum() > 50:
         ml = float((L * S).sum() / S.sum()); lo = nblur(L, S + 1e-3, 7 * k); L += (ml - lo) * .22 * S * amt                    # 빛 얼룩 고르게
         L -= .5 * np.clip(L - 78, 0, 30) * S * amt                                                             # 번들거림만 누르기(밝기는 원래대로)
@@ -154,7 +158,7 @@ def render(C, i, M, amt=1.0, seed=0, bgblur=1.0, sr=True):
         L += (L - cv2.GaussianBlur(L, (0, 0), 1.5 * k)) * .8 * eye; L -= 3.0 * eye * (1 - ss(L, 34, 56))
     lab = np.dstack([np.clip(L, 0, 100), a, b]).astype(np.float32); per = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
     # ── 배경: 눈송이는 따로 떼어 또렷하게, 나머지는 발에서 멀수록 흐리게 + 살짝 어둡고 차분하게
-    fl = np.clip(cv2.warpAffine(C.flakes(i).astype(np.float32), M, (W, H), flags=cv2.INTER_CUBIC), 0, 1) * (1 - A); keep = np.clip(1 - A - .8 * fl, 0, 1); bg = im
+    gd = cv2.GaussianBlur(cv2.dilate(ok0.astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(9 * k) | 1,) * 2)), (0, 0), .8 * k); fl = f0 * (1 - A) * (1 - .9 * sc) * (1 - np.clip(gd, 0, 1)); keep = np.clip(1 - A - .8 * fl, 0, 1); bg = im
     s1, s2 = 1.7 * k * bgblur, 4.0 * k * bgblur; sm = lambda z, s: cv2.resize(nblur(cv2.resize(z, (W // 2, H // 2), interpolation=cv2.INTER_AREA), cv2.resize(keep, (W // 2, H // 2), interpolation=cv2.INTER_AREA), s / 2), (W, H), interpolation=cv2.INTER_LINEAR)
     b1, b2 = sm(bg, s1), sm(bg, s2); far = 1 - ss(yy, fy - .42 * body, fy - .02 * body); z = far[..., None]; bb = bg * (1 - ss(z, 0, .35)) + b1 * ss(z, 0, .35); bb = bb * (1 - ss(z, .35, 1)) + b2 * ss(z, .35, 1)
     bb = bb * (A[..., None] < .999) + b1 * (A[..., None] >= .999); lb = cv2.cvtColor(bb.clip(0, 1).astype(np.float32), cv2.COLOR_BGR2LAB); lb[..., 0] = lb[..., 0] * .93; g = ss(lb[..., 2], 3, 16) * ss(-lb[..., 1], 0, 8)
