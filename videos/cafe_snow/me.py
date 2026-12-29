@@ -5,6 +5,7 @@ BEAUTY_CACHE=<cache> python3 me.py <출력폴더> [장면이름 ...]      BEAUTY
 - 카메라: 손 떨림을 빼고 형을 따라 천천히 다가감. 사람 모양은 늘이거나 줄이지 않음"""
 import sys, os, subprocess as sp, multiprocessing as mp, numpy as np, cv2
 import look, look2
+if os.environ.get('K4'): import look3                          # 원본 4K 장면 폴더가 있으면 원본용 보정(look3.py)
 W, H = 1080, 1920
 NEW = os.environ.get('LOOK', '2') == '2'                      # 2 = 담백한 보정(look2.py, 지금 쓰는 것) / 1 = 센 보정(look.py, AI 티가 나서 폐기)
 # 장면 고르기 기준(12/29 사용자 「얼굴이 뚱뚱하게 보이지 않는 게 중요, 자연스럽게」): 턱을 들어 얼굴이 넓어 보이는 순간은 빼고 폭/길이·턱 폭이 작은 순간만
@@ -46,8 +47,8 @@ CL = {}
 
 def job(a):
     k, i, M, seed, kw = a; cv2.setNumThreads(1)
-    if k not in CL: CL[k] = look.Clip(k)
-    return (look2 if NEW else look).render(CL[k], i, M, seed=seed, **kw).tobytes()
+    K = bool(os.environ.get('K4')); CL.setdefault(k, None); CL[k] = CL[k] or (look3.Clip4 if K else look.Clip)(k)
+    return (look3 if K else look2 if NEW else look).render(CL[k], i, M, seed=seed, **kw).tobytes()
 
 
 def enc(fn, r=30, crf=9):
@@ -62,7 +63,7 @@ if __name__ == '__main__':
             if s.startswith('full'):                         # 원본 화면 그대로(자르지 않음), 30장/초
                 C = look.Clip(s[4:]); G = [np.hstack([1.5 * np.eye(2), np.zeros((2, 1))]).astype(np.float32)] * C.N; J = [(s[4:], i, G[i], i, dict(bgblur=.75, sr=False)) for i in range(0, C.N, 2)]
             else:
-                S = SHOTS[s]; C = look.Clip(S['k']); J = [(S['k'], i, M, i, S.get('kw', {}) if NEW else dict(bgblur=S.get('bg', 1.0))) for i, M in zip(S['f'], path(C, S))]
+                S = SHOTS[s]; C = look.Clip(S['k']); J = [(S['k'], i, M, i, {} if os.environ.get('K4') else S.get('kw', {}) if NEW else dict(bgblur=S.get('bg', 1.0))) for i, M in zip(S['f'], path(C, S))]
             e = enc(f'{D}/{s}.mp4')
             for im in pool.imap(job, J, chunksize=1): e.stdin.write(im)
             e.stdin.close(); assert e.wait() == 0; print(s, len(J), '장', flush=True)
