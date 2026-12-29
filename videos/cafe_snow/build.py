@@ -4,7 +4,7 @@
 python3 build.py <IMG_8791(기계 소리)> <IMG_8790(현장 소리)> <me.py가 만든 폴더> <작업폴더> <out.mp4>
 - 자막은 형 머리 위쪽에(얼굴·옷을 가리지 않게). 소리는 현장 소리만, 눈 기계가 보일 때만 기계 소리를 조금 키움."""
 import sys, os, json, multiprocessing as mp, subprocess as sp, cv2, numpy as np
-W, H, FPS, SR = 1080, 1920, 30, 48000
+W, H, SR = 1080, 1920, 48000; FPS = int(os.environ.get('FPS', 60))      # 60 = smooth60.py 장면, 30 = me.py 장면
 MACH, SNOW, ME, D, OUT = sys.argv[1:6]; SONG = (sys.argv + [''])[6]; os.makedirs(D, exist_ok=True)      # SONG = 형이 고른 노래가 든 파일(없으면 현장 소리만)
 def cap(w, y, b=''): return ''.join(f'<p class=w>{x}</p>' for x in w) + (f'<p class=y>{y}</p>' if y else '') + b
 KO = '<p class=b><k>눈 온다!</k>（努农哒）</p>'
@@ -13,7 +13,7 @@ SHOT = [
  dict(src='walk', cap=[(0, 9, '<p class=t><e>❄️</e> 来成都4个月，头一回</p>' + cap(['川大旁边'], '下雪了！', KO), 'h')]),
  dict(src='spin', cap=[(0, 9, cap(['我高兴得'], '原地转圈'), 'c big')]),
  dict(src='look', cap=[(0, 9, cap(['抬头一看'], '&nbsp;'), 'c big')]),
- dict(src='mach', cap=[(0, 9, cap(['抬头一看'], '&nbsp;'), 'c big'), (.56, 9, cap(['&nbsp;'], '是造雪机'), 'c big')]),
+ dict(src='mach', cap=[(0, 9, cap(['抬头一看'], '&nbsp;'), 'c big'), (.30, 9, cap(['&nbsp;'], '是造雪机'), 'c big')]),
  dict(src='hair', cap=[(0, 9, cap(['韩国人说，初雪要', '&nbsp;'], ''), 'c two'), (.63, 9, cap(['&nbsp;', '和喜欢的人一起看'], ''), 'c two')]),
  dict(src='stand', cap=[(0, 9, cap(['这个冬天的初雪'], '我和造雪机看的'), 'c')]),
  dict(src='turn', cap=[(0, 9, cap(['你上次看雪'], '是和谁？'), 'c big')]),
@@ -21,7 +21,7 @@ SHOT = [
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
 .w,.y,.b{-webkit-text-stroke:16px #15110e;paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.y{color:#ffe14b}
-.h{position:absolute;inset:0;padding-top:282px;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.34) 18%,rgba(0,0,0,.30) 30%,rgba(0,0,0,0) 43%)}
+.h{position:absolute;inset:0;padding-top:258px;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.34) 18%,rgba(0,0,0,.30) 30%,rgba(0,0,0,0) 43%)}
 .t{display:inline-block;background:#e6364e;font-size:56px;font-weight:700;padding:8px 34px 11px;border-radius:50px;transform:rotate(-2deg)}
 .h .w{font-size:92px;margin-top:4px}.h .y{font-size:176px;line-height:1.05;-webkit-text-stroke-width:22px}.b{font-size:50px;-webkit-text-stroke-width:12px;margin-top:4px}
 .c{position:absolute;left:0;right:0;top:300px}.c .w{font-size:78px}.c .y{font-size:106px;-webkit-text-stroke-width:18px}.two .w{font-size:88px;-webkit-text-stroke-width:16px}.big .w{font-size:78px}.big .y{font-size:138px;-webkit-text-stroke-width:22px;line-height:1.12}
@@ -60,7 +60,7 @@ def draw(job):
     i, f = job; t = f / FPS; im = cv2.imdecode(ME_F[SHOT[i]['src']][f], 1)
     for s, q, al, col, y0, y1, x0, x1 in png.get(i, []):
         if s <= t < q:
-            k = 1.0 if s <= 0 else min(1, (f - np.ceil(s * FPS) + 1) / 3)
+            k = 1.0 if s <= 0 else min(1, (f - np.ceil(s * FPS) + 1) / (FPS / 10))
             r = im[y0:y1, x0:x1].astype(np.float32); im[y0:y1, x0:x1] = (r * (1 - al * k) + col * al * k).round().clip(0, 255).astype(np.uint8)
     return im.tobytes()
 if __name__ == '__main__':
