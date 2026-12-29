@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""333cafe 눈 영상 — 형이 눈 맞는 장면(왕홍 느낌 보정, me.py) + 눈 기계
-눈을 올려다봄 「下雪了！」 → 신나서 제자리에서 빙글 → 고개를 들어 보니 눈 뿌리는 기계 → 한국에선 첫눈을 좋아하는 사람과 본다는데(머리 만지기·팔 벌리기) 나는 기계랑 봄(웃으면서 두 손 들기) → 눈 속을 걸어오며 질문
+"""333cafe 눈 영상 — 형이 눈 맞는 장면(담백한 보정, me.py) + 눈 기계
+눈을 올려다봄 「下雪了！」 → 신나서 제자리에서 빙글 → 고개를 들어 보니 눈 뿌리는 기계 → 한국에선 첫눈을 좋아하는 사람과 본다는데(머리 만지기·돌아서며 팔 펴기) 나는 기계랑 봄(웃으면서 두 손 들기) → 눈 속을 걸어오며 질문
 python3 build.py <IMG_8791(눈 기계)> <IMG_8790(소리용)> <me.py가 만든 폴더> <작업폴더> <out.mp4>
 - 자막은 형 머리 위쪽에(얼굴·옷을 가리지 않게). 소리는 현장 소리만, 눈 기계가 보일 때만 기계 소리를 조금 키움."""
 import sys, os, json, multiprocessing as mp, subprocess as sp, cv2, numpy as np
@@ -90,7 +90,7 @@ def clean(j):                                           # 앞뒤 장을 기계�
     med = np.median(np.stack(st), 0).astype(np.float32); c = st[0].astype(np.float32); d = cv2.GaussianBlur((c - med).min(2), (0, 0), .8); snow = np.clip((d - 14) / 30, 0, 1)[..., None]
     o = med * (1 - snow) + np.maximum(c, med) * snow; e = np.ones(o.shape[:2], np.float32); e[:, :30] = np.linspace(0, 1, 30); e[:, -30:] = np.linspace(1, 0, 30); e = np.minimum(e, np.minimum(1, np.arange(o.shape[0]) / 30 if y0 else 1)[:, None] if y0 else e); e[-30:] *= np.linspace(1, 0, 30)[:, None]
     r = cur.astype(np.float32); r[y0:y1, x0:x1] = r[y0:y1, x0:x1] * (1 - e[..., None]) + o * e[..., None]; return r.round().clip(0, 255).astype(np.uint8)
-LUT = ((np.arange(256) / 255 - .5) * 1.11 + .505).clip(0, 1); LUT = (LUT * 255).round().astype(np.uint8)
+LUT = np.arange(256) / 255; LUT = ((LUT - .5) * 1.03 + .485); LUT = np.where(LUT > .68, .68 + (LUT - .68) * .75, LUT).clip(0, 1); LUT = (LUT * 255).round().astype(np.uint8)      # 형 장면(담백한 보정)과 밝기를 맞춤
 def draw(job):
     i, f = job; S = SHOT[i]; N = length(S); t = f / FPS; u = f / max(1, N - 1)
     if S['src'] != 'mach': im = cv2.imdecode(ME_F[S['src']][f], 1)
@@ -99,9 +99,9 @@ def draw(job):
         z0, z1, X = S['zoom']; zs = S.get('zs', .30); e = ease((t - zs) / .50) if z0 == 1 else 1; k = (1 + z1 * e + .08 * max(0, t - zs - .5)) if z0 == 1 else z0 + z1 * t; mx, my = TR[j]; tx, ty = X * e + mx * (1 - e), 1090 * e + my * (1 - e)
         if e > .15: im = clean(j)
         im = cv2.warpAffine(im, np.float32([[k, 0, tx - mx * k], [0, k, ty - my * k]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        if e > .5: im = cv2.addWeighted(im, 1.8, cv2.GaussianBlur(im, (0, 0), 3), -.8, 0)
-        im = LUT[im].astype(np.float32); im += (im - cv2.resize(cv2.GaussianBlur(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 6), (W, H))) * .16; yy, xx = np.mgrid[:H, :W].astype(np.float32)
-        im *= (1.0 - .26 * np.clip((np.hypot((xx - 540) / 860, (yy - 1000) / 1180) - .45) / .9, 0, 1))[..., None]; im = im.clip(0, 255); g = cv2.cvtColor(im.astype(np.uint8), cv2.COLOR_BGR2GRAY)[..., None].astype(np.float32); im = g + (im - g) * 1.02; im = im * np.array([1.012, 1, .99], np.float32)   # 형 장면과 색·어두움을 맞춤
+        if e > .5: im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 2.6), -.45, 0)
+        im = LUT[im].astype(np.float32); im += (im - cv2.resize(cv2.GaussianBlur(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 6), (W, H))) * .08; yy, xx = np.mgrid[:H, :W].astype(np.float32)
+        im *= (1.0 - .15 * np.clip((np.hypot((xx - 540) / 860, (yy - 1000) / 1180) - .45) / .9, 0, 1))[..., None]; im = im.clip(0, 255); g = cv2.cvtColor(im.astype(np.uint8), cv2.COLOR_BGR2GRAY)[..., None].astype(np.float32); im = g + (im - g) * 1.02; im = im * np.array([1.012, 1, .99], np.float32)   # 형 장면과 색·어두움을 맞춤
         im = im.round().clip(0, 255).astype(np.uint8)
     for s, q, al, col, y0, y1, x0, x1 in png.get(i, []):
         if s <= t < q:
