@@ -57,7 +57,7 @@ if __name__ == '__main__':
     with mp.get_context('fork').Pool(4) as pool:
         for s in sys.argv[2:] or list(SHOTS):
             if s.startswith('full'):                         # 원본 화면 그대로(자르지 않음), 30장/초
-                C = look.Clip(s[4:]); G = [np.hstack([1.5 * np.eye(2), np.zeros((2, 1))]).astype(np.float32)] * C.N; J = [(s[4:], i, G[i], i, dict(bgblur=.75)) for i in range(0, C.N, 2)]
+                C = look.Clip(s[4:]); G = [np.hstack([1.5 * np.eye(2), np.zeros((2, 1))]).astype(np.float32)] * C.N; J = [(s[4:], i, G[i], i, dict(bgblur=.75, sr=False)) for i in range(0, C.N, 2)]
             else:
                 S = SHOTS[s]; C = look.Clip(S['k']); J = [(S['k'], i, M, i, {}) for i, M in zip(S['f'], path(C, S))]
             e = enc(f'{D}/{s}.mp4')

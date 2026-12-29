@@ -24,6 +24,7 @@ class Clip:
         L = lambda n: np.load(f'{CACHE}/{n}{k}.npy', mmap_mode='r')
         s.F, s.R, s.SM, s.HM = L('fu'), L('raw'), L('sm'), L('hm'); s.N = len(s.F)
         s.k = k; s.hs = {}; s.cam = np.load(f'{CACHE}/cam{k}.npy'); s.dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+        g = f'{CACHE}/gain{k}.npy'; s.G = np.load(g) if os.path.exists(g) else np.ones((s.N, 3), np.float32)   # 밝기가 톡톡 튀는 것 펴기(prep/gain.py)
         h = np.load(f'{CACHE}/head{k}.npz'); s.head = h['sm']; s.bx = h['bx']
         f = np.load(f'{CACHE}/face{k}.npz'); s.O = f['O'].astype(np.float32); P = f['P']; rel = P - s.O[:, None]; ok = ~np.isnan(P[:, 0, 0])
         # 얼굴 자리·확신도는 앞뒤 장면과 섞어 떨림을 없앰
@@ -47,14 +48,24 @@ class Clip:
         if j not in s.hs: s.hs[j] = bool(s.SM[j, ::20, ::20].any())
         return s.hs[j]
 
-    def matte(s, i):                                          # 모양을 따 둔 장면은 그대로, 사이 장면은 앞뒤 모양을 움직임에 맞춰 섞기
-        lo = next((j for j in range(i, max(-1, i - 5), -1) if s.has(j)), None); hi = next((j for j in range(i, min(s.N, i + 5)) if s.has(j)), None); js = sorted({j for j in (lo, hi) if j is not None}); m = 0; assert js, i
+    def matte(s, i):                                          # 모양을 따 둔 앞뒤 장면 3~4장을 움직임에 맞춰 겹쳐 가운데 값 → 한 장만 잘못 딴 모양은 빠짐
+        lo = [j for j in range(i, max(-1, i - 9), -1) if s.has(j)][:2]; hi = [j for j in range(i, min(s.N, i + 9)) if s.has(j)][:2]; js = sorted(set(lo + hi)); V = []; assert js, i
+        if i in js: js = [i] + ([lo[1]] if len(lo) > 1 else []) + ([hi[1]] if len(hi) > 1 else [])
         for j in js:
             v = s.SM[j].astype(np.float32) / 255
             if j != i:
                 f = cv2.resize(s.dis.calc(s.gray(i), s.gray(j), None), (720, 1280)) * 2; Y, X = np.mgrid[:1280, :720].astype(np.float32); v = cv2.remap(v, X + f[..., 0], Y + f[..., 1], cv2.INTER_LINEAR)
-            m = m + v * (1 if len(js) == 1 else abs((js[1] if j == js[0] else js[0]) - i) / (js[1] - js[0]))
+            V.append(v)
+        m = np.median(np.stack(V), 0).astype(np.float32) if len(V) != 2 else V[0]
+        if s.k == '74' and 436 <= i <= 540: m = s.trim(m, i)
         g = np.asarray(s.F[i]).astype(np.float32) / 255; m = cv2.GaussianBlur(m, (0, 0), .8); f = guided(g, m, 5, 3e-4); return np.clip(f, 0, 1) * ss(m, .04, .30) + (1 - (1 - np.clip(f, 0, 1)) * (1 - ss(m, .72, .96)) - np.clip(f, 0, 1)) * (m > .5)
+
+    def trim(s, m, i):                                        # 형 어깨 뒤에 있는 흰 리본 장식이 어깨에 뿔처럼 붙는 것 떼기(리본 자리는 500번째 장면 기준)
+        T = s.to(500, i); dx, dy = T @ np.array([356., 632., 1.]) - (356., 632.); xl, xr = int(round(335 + dx)), int(round(374 + dx)); y0, y1 = int(590 + dy), int(690 + dy)
+        yb = int(666 + dy); top = lambda x: np.median([yb - int(np.argmax(np.r_[m[y0 - 40:yb, q][::-1], 0] <= .5)) for q in range(x - 1, x + 2)]); a = top(xl)
+        while xr > xl + 22 and top(xr) < 610 + dy: xr -= 1          # 목·턱에 닿으면 어깨가 나올 때까지 안쪽으로
+        b = top(xr); n = np.arange(xl, xr + 1); t = (n - xl) / (xr - xl); ln = a + (b - a) * t - 3 * 4 * t * (1 - t); Y = np.arange(y0 - 12, y1)[:, None]
+        m = m.copy(); m[y0 - 12:y1, xl:xr + 1] *= ss(Y.astype(np.float32), ln - 1.2, ln + 1.2).astype(np.float32); return m
 
     def flakes(s, i):                                         # 앞뒤 장면에는 없고 지금만 있는 밝은 점 = 떨어지는 눈송이
         g = s.R[i].max(2).astype(np.float32); o = np.zeros_like(g)
@@ -88,12 +99,12 @@ def nblur(x, m, s):                                        # 가려진 곳을 �
     return y / (n[..., None] if x.ndim == 3 else n)
 
 
-def render(C, i, M, amt=1.0, seed=0, bgblur=1.0):
+def render(C, i, M, amt=1.0, seed=0, bgblur=1.0, sr=True):
     k = float(np.hypot(M[0, 0], M[0, 1])); src = np.asarray(C.F[i]); src = cv2.addWeighted(cv2.bilateralFilter(src, 7, 17, 2.4), .82, src, .18, 0)
-    im = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 255; im0 = im
-    q = C.sr(i)                                               # 옷·머리만 화질을 살린 그림(얼굴·손은 원래 장면 그대로 — 얼굴 생김새가 바뀌지 않게)
+    im = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 255 * C.G[i]; im0 = im
+    q = C.sr(i) if sr else None                                               # 옷·머리만 화질을 살린 그림(얼굴·손은 원래 장면 그대로 — 얼굴 생김새가 바뀌지 않게)
     if q is not None:
-        sx, sy, si = q; T2 = np.float32([[M[0, 0] / 2, M[0, 1] / 2, M[0, 0] * (sx - .25) + M[0, 1] * (sy - .25) + M[0, 2]], [M[1, 0] / 2, M[1, 1] / 2, M[1, 0] * (sx - .25) + M[1, 1] * (sy - .25) + M[1, 2]]]); im_sr = cv2.warpAffine(si, T2, (W, H), flags=cv2.INTER_CUBIC).astype(np.float32) / 255; ok_sr = cv2.warpAffine(np.pad(np.ones((si.shape[0] - 24, si.shape[1] - 24), np.float32), 12), T2, (W, H))
+        sx, sy, si = q; T2 = np.float32([[M[0, 0] / 2, M[0, 1] / 2, M[0, 0] * (sx - .25) + M[0, 1] * (sy - .25) + M[0, 2]], [M[1, 0] / 2, M[1, 1] / 2, M[1, 0] * (sx - .25) + M[1, 1] * (sy - .25) + M[1, 2]]]); im_sr = cv2.warpAffine(si, T2, (W, H), flags=cv2.INTER_CUBIC).astype(np.float32) / 255 * C.G[i]; ok_sr = cv2.warpAffine(np.pad(np.ones((si.shape[0] - 24, si.shape[1] - 24), np.float32), 12), T2, (W, H))
     A = np.clip(cv2.warpAffine(C.matte(i).astype(np.float32), M, (W, H), flags=cv2.INTER_CUBIC), 0, 1); A = ss(cv2.GaussianBlur(A, (0, 0), .55 * k), .20, .86)
     O = C.O[i]; T = M.copy(); T[:, 2] += M[:, :2] @ O; hm = np.clip(cv2.warpAffine(C.head_mask(i), T, (W, H), flags=cv2.INTER_CUBIC), 0, 1); S, HR, FS = (hm[..., j] * A for j in range(3))
     if q is not None:
@@ -121,16 +132,19 @@ def render(C, i, M, amt=1.0, seed=0, bgblur=1.0):
         ml = float((L * S).sum() / S.sum()); lo = nblur(L, S + 1e-3, 7 * k); L += (ml - lo) * .22 * S * amt                    # 빛 얼룩 고르게
         L -= .5 * np.clip(L - 78, 0, 30) * S * amt                                                             # 번들거림만 누르기(밝기는 원래대로)
     a += (a * .90 - a) * SK * amt; b += (b * .86 - b) * SK * amt
-    if S.sum() > 50:                                         # 영상이 눌리면서 생긴 붉은·보라 얼룩(눈가·머리카락 경계)만 눌러 주기
-        am, bm = float((a * S).sum() / S.sum()), float((b * S).sum() / S.sum()); fz = np.clip(cv2.GaussianBlur(S, (0, 0), 2.2 * k) * 1.6, 0, 1) * np.clip(S + HR, 0, 1); a -= np.clip(a - am - 2.5, 0, 40) * .75 * fz * amt; b += np.clip(bm * .45 - b, 0, 30) * .7 * fz * (1 - HR) * amt
     w = float(C.c[i]) * amt
+    if S.sum() > 50:                                         # 영상이 눌리면서 눈가·머리카락 경계에 생긴 보라·붉은 얼룩 → 피부와 같은 색조로(밝고 어두운 모양은 그대로)
+        am, bm = float((a * S).sum() / S.sum()), float((b * S).sum() / S.sum()); th = float(np.degrees(np.arctan2(bm, am))); cm = float(np.hypot(am, bm))
+        fz = np.clip(cv2.GaussianBlur(S, (0, 0), 2.4 * k) * 1.8, 0, 1) * np.clip(S + HR, 0, 1); lips = poly(C.P[i], LIP_O, M, k, 1.6) if w > .02 and not np.isnan(C.P[i, 0, 0]) else ss(yy, head[1] + .085 * body, head[1] + .10 * body).astype(np.float32)
+        h2 = np.degrees(np.arctan2(b, a)); c2 = np.minimum(np.hypot(a, b), cm * .95) * (1 - .6 * HR); u2 = cv2.GaussianBlur((ss(th - h2, 5, 20) * ss(np.hypot(a, b), 4, 9) * fz * (1 - np.clip(1.4 * lips, 0, 1))).astype(np.float32), (0, 0), .7 * k) * amt
+        a += (c2 * np.cos(np.radians(th)) - a) * u2; b += (c2 * np.sin(np.radians(th)) - b) * u2
     if w > .02 and not np.isnan(C.P[i, 0, 0]):
         P = C.P[i]; pm = lambda ix, bl_: poly(P, ix, M, k, bl_); q = P @ M[:, :2].T + M[:, 2]
         e0, e1 = q[EYE[0]].mean(0), q[EYE[1]].mean(0); ax = (e1 - e0) / np.hypot(*(e1 - e0)); ay = np.array([-ax[1], ax[0]]); mid = (e0 + e1) / 2; chin = q[152]; fh = max(1., float((chin - mid) @ ay))
         ov = q[OVAL]; u0, u1 = ((ov - mid) @ ax).min(), ((ov - mid) @ ax).max(); X, Y = xx - mid[0], yy - mid[1]; u = (X * ax[0] + Y * ax[1] - (u0 + u1) / 2) / ((u1 - u0) / 2); v = (X * ay[0] + Y * ay[1]) / fh
         side = ss(np.abs(u), .42, .96); au = np.abs(u); under = ss(v - (.34 + .62 * (1 - np.clip(au, 0, 1))), -.04, .26) * ss(au, .34, .80)      # 광대 아래에서 입꼬리 쪽으로 내려오는 비스듬한 그늘
         L += 3.0 * np.exp(-(u / .42) ** 2 / 2) * np.exp(-((v - .30) / .48) ** 2 / 2) * S * w                  # 얼굴 가운데는 살짝 밝게
-        L -= (6.5 * side * ss(v, .05, .5) + 8.5 * under) * S * w                                              # 볼 뒤쪽~턱 옆 음영(화장)
+        L -= (8.5 * side * ss(v, .05, .5) + 12.5 * under) * S * w                                              # 볼 뒤쪽~턱 옆 음영(화장)
         L += 2.4 * np.exp(-((au - .62) / .16) ** 2 / 2) * np.exp(-((v - .24) / .10) ** 2 / 2) * S * w              # 광대 위 빛
         L -= 14.0 * ss(v, .92, 1.10) * S * w                                                                 # 턱선 바로 아래 그늘
         L += 2.2 * np.exp(-(u / .13) ** 2 / 2) * np.exp(-((v - .20) / .26) ** 2 / 2) * S * w                 # 콧대 빛
@@ -156,6 +170,6 @@ def render(C, i, M, amt=1.0, seed=0, bgblur=1.0):
     ms = S > .6
     if ms.sum() > 200:                                       # 피부 밝기는 원래 그대로(하얘지지 않게)
         g0 = float((im0[ms] @ np.array([.114, .587, .299], np.float32)).mean()); g1 = float((out[ms] @ np.array([.114, .587, .299], np.float32)).mean()); out *= (1 + (g0 * .985 / g1 - 1) * np.clip(S + hand, 0, 1) * amt)[..., None]
-    pr = cv2.GaussianBlur(out.astype(np.float32), (0, 0), 1.9); out = out + (out - pr) * (.30 * A + .05)[..., None]
+    pr = cv2.GaussianBlur(out.astype(np.float32), (0, 0), 1.9); out = out + (out - pr) * (.30 * A * (1 - .5 * S) + .05)[..., None]
     rng = np.random.default_rng(seed); n = cv2.GaussianBlur(rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32), (0, 0), .6); n = cv2.resize(n, (W, H), interpolation=cv2.INTER_CUBIC); out += (n * .0125 * (1 - .5 * lum[..., 0]))[..., None]
     return (out.clip(0, 1) * 255 + .5).astype(np.uint8)
