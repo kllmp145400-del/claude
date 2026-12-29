@@ -9,15 +9,15 @@ b32='font-size:33px;font-weight:700;line-height:1.65;margin:0'
 P(f'''<h2>뭐 <em>먹고 싶어요?</em></h2><div class="sub">{z("「想做……」用韩语怎么说？")}</div><div class="g">
 <div class="card ink" style="padding:20px 34px 24px"><p style="font-size:39px;font-weight:900;margin:0;line-height:1.55">커피를 마셔요. {gd("喝咖啡。",28)}<br>커피를 마시{mk(W,True)}. {gd("<b>想</b>喝咖啡。",28)}</p></div>
 <div class="card"><h3>어떻게 만들어요? {z("去掉「다」，直接加「고 싶어요」")}</h3><p style="{b32}">가<s style="color:#c93a3a">다</s> → 가{mk(W)} {g("想去",26)}<br>먹<s style="color:#c93a3a">다</s> → 먹{mk(W)} {g("想吃",26)}<br>공부하<s style="color:#c93a3a">다</s> → 공부하{mk(W)} {g("想学习",26)}</p></div>
-<div class="card tint"><h3>좋은 소식 🎉 받침을 안 봐도 돼요!</h3>{sm("不用看有没有收音，也不分元音，只有一种形式！",27)}</div>
-{talk([("가: 뭐 먹{고 싶어요}?","想吃什么？"),("나: 라면을 먹{고 싶어요}. 🍜","想吃泡面。"),("가: 어디에 가{고 싶어요}?","想去哪里？"),("나: 제주도에 가{고 싶어요}. 🌊","想去济州岛。")],'묻고 대답해요 🗣️','问和答',33)}
+<div class="card tint"><h3>좋은 소식 🎉 받침을 안 봐도 돼요!</h3>{sm("不用看有没有收音，也不分元音，加的方法都一样！",27)}</div>
+{talk([("가: 뭐 먹{고 싶어요}?","想吃什么？"),("나: 라면을 먹{고 싶어요}. 🍜","想吃泡面。"),("가: 어디에 가{고 싶어요}?","想去哪里？"),("나: 제주도에 가{고 싶어요}. 🌊","想去济州岛。")],'묻고 대답해요 🗣️','问答练习',33)}
 <div class="card"><h3>👂 발음 {z("发音")}</h3><p style="font-size:32px;line-height:1.55;margin:0">싶어요 <b>[시퍼요]</b>　가고 싶어요 <b>[가고 시퍼요]</b></p></div></div>''',1,'① 뜻',z('意思'),4)
 
 V1=[("가다","去"),("오다","来"),("사다","买"),("보다","看"),("만나다","见面"),("배우다","学")]
 V2=[("먹다","吃"),("마시다","喝"),("읽다","读"),("듣다","听"),("자다","睡觉"),("쉬다","休息")]
 V3=[("여행하다","旅行"),("쇼핑하다","购物"),("운동하다","运动"),("전화하다","打电话")]
 f=lambda a:mk(a[:-1]+W)
-def tb(V): return f'<table><tr><th style="background:{WANT}">단어</th><th style="background:{WANT}">고 싶어요 {z("想……")}</th></tr>'+''.join(f'<tr><td class="nw" style="padding:9px 18px;font-size:28px">{a} {g(b,22)}</td><td class="nw" style="padding:9px 12px;font-size:30px;font-weight:700">{f(a)}</td></tr>' for a,b in V)+'</table>'
+def tb(V): return f'<table><tr><th style="background:{WANT}">단어 {z("单词")}</th><th style="background:{WANT}">고 싶어요 {z("想……")}</th></tr>'+''.join(f'<tr><td class="nw" style="padding:9px 18px;font-size:28px">{a} {g(b,22)}</td><td class="nw" style="padding:9px 12px;font-size:30px;font-weight:700">{f(a)}</td></tr>' for a,b in V)+'</table>'
 BAD=[("마셔고 싶어요","마시"+W),("봐고 싶어요","보"+W),("배워고 싶어요","배우"+W),("들고 싶어요","듣"+W)]
 P(f'''<h2>같이 <em>만들어요</em></h2><div class="sub">{z("一起变：先读左边，再读右边。")}</div><div class="g">
 {two(tb(V1),tb(V2),gap=14)}
@@ -35,10 +35,10 @@ P(f'''<h2>「想」이 <em>다 같아요?</em> ⚠️</h2><div class="sub">{z("�
 <div class="card"><h3>1. {z("想你")} ❤️ → 보고 싶어요</h3><p style="{b32}">엄마가 보{mk(W)}. {g("想妈妈。",26)}<br>친구가 보{mk(W)}. {g("想朋友。",26)}</p>{sm("보다（见）＋ 고 싶어요 ＝ 想见 ＝ 想你",26)}<p style="font-size:30px;margin:4px 0 0">👉 누가 보{mk(W)}? {g("你想谁？",26)}</p></div>
 <div class="card"><h3>2. {z("想要咖啡 → 名词后面不能直接加，要有动词")}</h3><p style="font-size:32px;line-height:1.65;margin:0">{X("커피 고 싶어요")}　{O("커피를 마시"+W)}<br>{X("휴대폰 고 싶어요")}　{O("휴대폰을 사"+W)}</p></div>
 <div class="card"><h3>3. {z("「想」＝「觉得」的时候，不能用「고 싶어요」")}</h3>{sm("我想他是老师。（＝我觉得他是老师。）<br>这个「想」说的是想法，不是「고 싶어요」！",26)}</div>
-<div class="card tint"><h3>4. {z("不想、想但是不行")}</h3><p style="{b32}">{mk("{안} 먹"+W)}. {g("不想吃。",26)}<br>먹{mk(W)}. 그런데 {mk("{못}")} 먹어요. {g("想吃，可是吃不了。",26)}</p><p style="font-size:31px;margin:2px 0 0">{X("못 먹고 싶어요")}</p></div></div>''',4,'④ 조심',z('注意'),0)
+<div class="card tint"><h3>4. {z("「不想」和「想，但是不行」")}</h3><p style="{b32}">{mk("{안} 먹"+W)}. {g("不想吃。",26)}<br>먹{mk(W)}. 그런데 {mk("{못}")} 먹어요. {g("想吃，可是吃不了。",26)}</p><p style="font-size:31px;margin:2px 0 0">{X("못 먹고 싶어요")}</p></div></div>''',4,'④ 조심',z('注意'),0)
 
 ST=[("⏰","월요일 아침이에요.","星期一早上。"),("🛏️","더 자{고 싶어요}.","还想再睡一会儿。"),("🏫","학교에 {안} 가{고 싶어요}.","不想去学校。"),("💬","그런데 친구가 떡볶이를<br>먹{고 싶어 해요}.","可是朋友想吃辣炒年糕。"),("😋","저도 먹{고 싶어요}!","我也想吃！"),("🏃","5분 후, 학교에 갔어요.","5分钟后，我去学校了。")]
-RQ=[("무슨 요일이에요?","星期几？"),("친구는 뭐를 먹고 싶어 해요?","朋友想吃什么？"),("나는? 월요일 아침에 뭐 하고 싶어요?","你呢？星期一早上想做什么？")]
+RQ=[("무슨 요일이에요?","星期几？"),("친구는 뭐를 먹고 싶어 해요?","朋友想吃什么？"),("월요일 아침에 뭐 하고 싶어요?","你星期一早上想做什么？")]
 P(f'''<h2>월요일 <em>아침</em> 📖</h2><div class="sub">{z("先听老师读，再自己读一遍。")}</div><div class="g">
 {story(ST)}
 <div class="card ink" style="padding:16px 30px 20px"><p style="font-size:29px;margin:0;line-height:1.55;color:#fff">{z("第4句为什么是「싶어 해요」？")}<br><span style="color:#c9d3e6">{z("因为说的是「朋友想吃」，不是「我想吃」。")}</span></p></div>
@@ -61,10 +61,10 @@ def bub(w,a,b,me):
     if me: return f'<div style="background:{WANT};color:#fff;border-radius:22px;border-bottom-right-radius:6px;padding:8px 24px 11px;width:fit-content;margin-left:auto;font-size:30px;font-weight:700;line-height:1.4">{mk(a,True)} <span style="font-size:23px;font-weight:400">{z(b)}</span></div>'
     return f'<div style="display:flex;align-items:center;gap:12px"><span style="font-size:23px;font-weight:900;color:#8b8a84;width:52px">{w}</span><div style="background:#fff;border:3px solid #e6dfd1;border-radius:22px;border-bottom-left-radius:6px;padding:7px 24px 10px;width:fit-content;font-size:30px;font-weight:700;line-height:1.4">{mk(a)} {g(b,23)}</div></div>'
 KEY=[("매운 거 {못} 먹어요.","我不能吃辣。"),("{안} 맵게 해 주세요.","请做成不辣的。"),("양념장은 빼 주세요.","请不要放辣酱。"),("이거 하나 주세요.","请来一份这个。")]
-P(f'''<h2>서울 <em>식당에서</em> 🍲</h2><div class="sub">{z("和老师分角色读两遍，然后换角色。")}</div><div class="g">
-<div style="display:flex;flex-direction:column;gap:9px">{''.join(bub(*r) for r in DL)}</div>
+P(f'''<h2>서울 <em>식당에서</em> 🍲</h2><div class="sub">{z("和老师分角色读两遍，然后换角色。")}　친구 {z("朋友")} · 직원 {z("店员")}</div><div class="g">
+<div style="display:flex;flex-direction:column;gap:9px">{''.join(bub(*r) for r in DL[:4])}<div style="display:flex;align-items:center;gap:16px;color:#8b8a84;font-size:23px;font-weight:700"><i style="flex:1;border-top:2px dashed #cfc8ba"></i>직원을 불러요 {z("叫店员")}<i style="flex:1;border-top:2px dashed #cfc8ba"></i></div>{''.join(bub(*r) for r in DL[4:])}</div>
 <div class="card tint"><h3>통째로 외워요 ⭐ {z("整句背下来，去首尔就能用")}</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:4px">{''.join(f'<div style="font-size:30px;font-weight:700;line-height:1.35">{mk(a)}<br>{g(b,24)}</div>' for a,b in KEY)}</div></div>
-<div class="card ink" style="padding:14px 30px 18px"><h3 style="color:#fff">바꿔서 말해요 🔁 {z("换一个菜，再说一遍")}</h3><p style="font-size:29px;line-height:1.6;margin:0">순대국밥 {gd("米肠汤饭",24)} · 떡볶이 {gd("辣炒年糕",24)} · 비빔밥 {gd("拌饭",24)} · 치킨 {gd("炸鸡",24)}</p></div></div>''',8,'⑧ 실전',z('实战'),4)
+<div class="card ink" style="padding:14px 30px 18px"><h3 style="color:#fff">바꿔서 말해요 🔁 {z("换一个菜，再说一遍")}</h3><p style="font-size:28px;line-height:1.6;margin:0">🌶️ 매워요: 떡볶이 {gd("辣炒年糕",23)} · 짬뽕 {gd("辣海鲜面",23)} · 낙지볶음 {gd("辣炒章鱼",23)}<br>😊 안 매워요: 순대국밥 {gd("血肠汤饭",23)} · 삼계탕 {gd("参鸡汤",23)} · 갈비탕 {gd("排骨汤",23)}</p></div></div>''',8,'⑧ 실전',z('实战'),4)
 d.save(OUT+'/s.html')
 
 # 검사: 다 빼고 + 고 싶어요 / 보기 안에 정답 / 빈칸 정답

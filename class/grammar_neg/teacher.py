@@ -14,15 +14,15 @@ P(f'''<h2>90분 <em>진행 순서</em></h2><div class="sub">앞은 안/못, 뒤�
 ("7–17분","안/못 1–2쪽","학교 두 문장을 읽고 “뭐가 달라요?” 먼저 묻기. 표는 같이 소리 내어 읽기"),
 ("17–25분","안/못 3–4쪽",f"「{z('没去')} = 안 갔어요」만 확실히. 콘서트 대화는 역할 바꿔서 2번"),
 ("25–30분","안/못 5쪽","다이어트 이야기. 5번과 6번이 왜 다른지 학생이 말하게 하기"),
-("30–43분","안/못 6–7쪽","쓰기 8분 + 「둘 다 못 먹어요」 게임 5분"),
+("30–43분","안/못 6–7쪽","<b>1·3·5단계만</b> 쓰기 8분 + 「둘 다 못 먹어요」 게임 5분"),
 ("43–48분","쉬기",""),
 ("48–58분","고 싶어요 1–3쪽",f"「요」 말고 「다」에서 바꾸기. {z('朋友想')} → 싶어 해요"),
 ("58–65분","고 싶어요 4–5쪽","“누가 보고 싶어요?” 묻고, 월요일 아침 읽기"),
-("65–75분","고 싶어요 6–7쪽","쓰기 7분 + 서울에서 하고 싶은 것 3개 말하기"),
+("65–75분","고 싶어요 6–7쪽","<b>1·3·5단계만</b> 쓰기 7분 + 서울에서 하고 싶은 것 3개 말하기"),
 ("75–82분","고 싶어요 8쪽","식당 역할극. 선생님이 직원 먼저, 그다음 바꾸기"),
-("82–90분","시험지","1쪽이나 2쪽 중 하나만. 남은 쪽은 숙제")])}
-<div class="card tint"><h3>60분이면</h3><p>안/못 전부(43분) → 시험지 1쪽(9분) → 고 싶어요 8쪽 식당 대화만(8분).<br>고 싶어요 1–7쪽은 다음 시간에 하세요.</p></div>
-<div class="card"><h3>8쪽은 이렇게</h3><p>지난번에 알려 준 <b>신주닭발</b>, <b>보승회관</b>에 간 상황으로 하세요. 두 번째는 닭발 대신 순대국밥으로 바꿔서 말하기.</p></div></div>''',0,'선생님용 1','진행 순서',5)
+("82–90분","시험지","1쪽(안/못)만. 2쪽(고 싶어요)은 다음 수업 처음에 복습으로")])}
+<div class="card tint"><h3>60분이면</h3><p>복습 + 안/못 전부(43분) → 시험지 1쪽(9분) → 고 싶어요 8쪽 식당 대화만(8분).<br>고 싶어요 1–7쪽은 다음 시간에 하세요.</p></div>
+<div class="card"><h3>8쪽 식당 대화는 두 번</h3><p>첫 번째는 <b>신주닭발</b>: 책에 있는 대로 (매워요 → 계란찜도 시키기)<br>두 번째는 <b>보승회관</b>: “이거 매워요?” “아니요, 안 매워요.” “그럼 순대국밥 하나 주세요!”</p></div></div>''',0,'선생님용 1','진행 순서',5)
 
 f5=lambda Q:[re.search(r'\|(.+?)\]',a)[1] for a,_ in Q]
 P(f'''<h2>정답 ① <em>안 / 못</em></h2><div class="g">
@@ -30,7 +30,7 @@ P(f'''<h2>정답 ① <em>안 / 못</em></h2><div class="g">
 {ans("1단계",[x for *_,x in N.Q1],3)}
 {ans("2단계",[x for *_,x in N.Q2],4)}
 {ans("3단계",[x for *_,x in N.Q3],5)}
-{ans("4단계",[x for *_,x in N.Q4],2,'<p class="sm" style="font-size:24px">2번은 「운동을 안 해요」도 맞아요.</p>')}
+{ans("4단계",[x for *_,x in N.Q4],2,'<p class="sm" style="font-size:24px">하다 문제는 「운동을 안 해요」「일을 안 해요」처럼 을/를을 넣어도 맞아요.</p>')}
 {ans("5단계",f5(N.Q5),3)}
 <div class="card" style="padding:12px 28px 16px"><h3>6단계 (예시)</h3><p style="font-size:28px;line-height:1.6;margin:0">가: 저는 고수를 {mk("{못}")} 먹어요. 선생님은요?<br>나: 저도 {mk("{못}")} 먹어요! / 저는 좋아해요!</p></div>
 <div class="card tint" style="padding:12px 28px 16px"><h3>수업 중에 한 번 더 물어보세요</h3><p style="font-size:27px;line-height:1.55;margin:0">“숙제했어요?” → 했어요 / 안 했어요 / 못 했어요 중에 진짜 답 고르기 😂</p></div></div>''',0,'선생님용 2','정답',5)
@@ -51,7 +51,7 @@ P(f'''<h2>정답 ③ <em>시험지</em></h2><div class="g">{qt(qc.NA,qc.NB,qc.NC
 <div class="card tint" style="padding:12px 28px 16px"><p style="font-size:26px;line-height:1.55;margin:0"><b>9~10점</b> 다음 문법으로　<b>6~8점</b> 틀린 것만 다시　<b>0~5점</b> 2쪽 표부터 다시 읽기</p></div></div>''',0,'선생님용 4','정답',5)
 
 S=[("안 / 못","안 是「不做」，못 是「想做，但是做不了」。","안 shì “bú zuò”, 못 shì “xiǎng zuò, dànshì zuò bu liǎo”."),
-("넣는 자리","跟中文一样，放在动词前面。","Gēn Zhōngwén yíyàng, fàng zài dòngcí qiánmiàn."),
+("넣는 자리","跟中文的「不」「不能」一样，放在动词前面。","Gēn Zhōngwén de “bù”, “bù néng” yíyàng, fàng zài dòngcí qiánmiàn."),
 ("하다","「学习、运动」这种词要分开，안 放在 해요 前面。","“Xuéxí, yùndòng” zhè zhǒng cí yào fēnkāi, 안 fàng zài 해요 qiánmiàn."),
 ("안 갔어요","中文说「没去」，韩语要用过去式。","Zhōngwén shuō “méi qù”, Hányǔ yào yòng guòqùshì."),
 ("형용사","形容词不能用 못，只能用 안。","Xíngróngcí bù néng yòng 못, zhǐ néng yòng 안."),
@@ -68,6 +68,6 @@ Q=[("「안 가요」하고 「가지 않아요」는 달라요?","뜻은 같아
 ("「커피가 마시고 싶어요」도 맞아요?","네, 둘 다 맞아요. 지금은 배운 대로 「커피를」로 하면 돼요."),
 ("「가고 싶지 않아요」는요?","「안 가고 싶어요」하고 같은 뜻이에요. 더 세게 말하면 「가기 싫어요」예요."),
 ("「맛없어요」는 어떻게 읽어요?","[마덥써요]예요. 「맛있어요」는 [마시써요]예요.")]
-P(f'''<h2>자주 틀려요 · <em>물어볼 것 같은 질문</em></h2><div class="g" style="margin-top:14px"><div class="card tint"><h3>자주 틀려요</h3><div style="display:grid;grid-template-columns:auto 1fr;gap:0 26px;font-size:28px;line-height:1.6">{''.join(f'<span>{X(a)}</span><span>{O(b)}</span>' for a,b in BAD)}</div></div>'''+''.join(f'<div class="card" style="padding:11px 26px 14px"><h3 style="font-size:28px">Q. {a}</h3><p style="font-size:26px">{b}</p></div>' for a,b in Q)+'''<div class="card ink"><h3 style="color:#fff">숙제</h3><p style="font-size:27px;color:#fff">하고 싶은 것 3개, 못 하는 것 3개 쓰기 (6문장)<br>예: 저는 한국에 가고 싶어요. / 저는 매운 음식을 못 먹어요.</p></div></div>''',0,'선생님용 6','질문',5)
+P(f'''<h2>자주 틀려요 · <em>물어볼 것 같은 질문</em></h2><div class="g" style="margin-top:14px"><div class="card tint"><h3>자주 틀려요</h3><div style="display:grid;grid-template-columns:auto 1fr;gap:0 26px;font-size:28px;line-height:1.6">{''.join(f'<span>{X(a)}</span><span>{O(b)}</span>' for a,b in BAD)}</div></div>'''+''.join(f'<div class="card" style="padding:11px 26px 14px"><h3 style="font-size:28px">Q. {a}</h3><p style="font-size:26px">{b}</p></div>' for a,b in Q)+'''<div class="card ink"><h3 style="color:#fff">숙제</h3><p style="font-size:27px;color:#fff">① 수업에서 안 한 2·4단계<br>② 하고 싶은 것 2개, 못 먹는 것 2개 쓰기　예: 저는 한국에 가고 싶어요. / 저는 고수를 못 먹어요.</p></div></div>''',0,'선생님용 6','질문',5)
 d.save(OUT+'/s.html')
 import json; json.dump([[b,c] for _,b,c in S],open(OUT+'/pinyin.json','w'),ensure_ascii=False)
