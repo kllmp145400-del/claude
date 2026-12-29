@@ -11,7 +11,7 @@ W, H = 1080, 1920
 seq = lambda *p: [int(round(i)) for a, b, s in p for i in np.arange(a, b, s)]
 SHOTS = {
     's1': dict(k='73', f=seq((3, 71, 1)), w=(536, 470), top=(800, 800), x=(560, 575)),                           # 눈을 올려다보는 옆모습(2.3초, 느리게)
-    's2': dict(k='74', f=seq((308, 372, 2), (372, 396, 1)), w=(676, 664), top=(690, 690), left=(14, 16)),       # 두 팔 벌리고 한 바퀴(왼쪽 위에 눈 기계가 같이 보임)
+    's2': dict(k='74', f=seq((308, 372, 2), (372, 396, 1)), w=(676, 664), top=(690, 690), left=(14, 16), bg=.45),       # 두 팔 벌리고 한 바퀴(왼쪽 위에 눈 기계가 같이 보임 → 알아볼 수 있게 배경을 덜 흐리게)
     's4': dict(k='74', f=seq((2, 44, 1)), w=(560, 530), top=(690, 690), x=(540, 540)),                           # 머리 만지며 단장(좋아하는 사람을 만나러 가듯이)
     's4b': dict(k='74', f=seq((436, 463, 1)), w=(600, 580), top=(690, 690), x=(500, 500)),                      # 팔 벌리고 고개 기울여 웃기
     's5': dict(k='73', f=seq((534, 577, 1)), w=(570, 530), top=(690, 690), x=(540, 540)),                        # 웃으면서 두 손 들기
@@ -61,7 +61,7 @@ if __name__ == '__main__':
             if s.startswith('full'):                         # 원본 화면 그대로(자르지 않음), 30장/초
                 C = look.Clip(s[4:]); G = [np.hstack([1.5 * np.eye(2), np.zeros((2, 1))]).astype(np.float32)] * C.N; J = [(s[4:], i, G[i], i, dict(bgblur=.75, sr=False)) for i in range(0, C.N, 2)]
             else:
-                S = SHOTS[s]; C = look.Clip(S['k']); J = [(S['k'], i, M, i, {}) for i, M in zip(S['f'], path(C, S))]
+                S = SHOTS[s]; C = look.Clip(S['k']); J = [(S['k'], i, M, i, dict(bgblur=S.get('bg', 1.0))) for i, M in zip(S['f'], path(C, S))]
             e = enc(f'{D}/{s}.mp4')
             for im in pool.imap(job, J, chunksize=1): e.stdin.write(im)
             e.stdin.close(); assert e.wait() == 0; print(s, len(J), '장', flush=True)
