@@ -21,7 +21,7 @@ SHOT = [
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
 .w,.y,.b{-webkit-text-stroke:16px #15110e;paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.y{color:#ffe14b}
-.h{position:absolute;inset:0;padding-top:258px;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.34) 18%,rgba(0,0,0,.30) 30%,rgba(0,0,0,0) 43%)}
+.h{position:absolute;inset:0;padding-top:274px;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.34) 18%,rgba(0,0,0,.30) 30%,rgba(0,0,0,0) 43%)}
 .t{display:inline-block;background:#e6364e;font-size:56px;font-weight:700;padding:8px 34px 11px;border-radius:50px;transform:rotate(-2deg)}
 .h .w{font-size:92px;margin-top:4px}.h .y{font-size:176px;line-height:1.05;-webkit-text-stroke-width:22px}.b{font-size:50px;-webkit-text-stroke-width:12px;margin-top:4px}
 .c{position:absolute;left:0;right:0;top:300px}.c .w{font-size:78px}.c .y{font-size:106px;-webkit-text-stroke-width:18px}.two .w{font-size:88px;-webkit-text-stroke-width:16px}.big .w{font-size:78px}.big .y{font-size:138px;-webkit-text-stroke-width:22px;line-height:1.12}
