@@ -1,7 +1,7 @@
-CSS='''<meta charset=utf8><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Black+Han+Sans&display=block" rel="stylesheet"><style>
+CSS='''<meta charset=utf8><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Black+Han+Sans&family=Noto+Sans:wght@400;500&display=block" rel="stylesheet"><style>
 @page{size:1080px 1440px;margin:0}*{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"Noto Sans KR","Noto Sans SC","Noto Color Emoji";color:#1f2a38;width:1080px;word-break:keep-all}
-.z{font-family:"Noto Sans SC","Noto Color Emoji"}
+.z{font-family:"Noto Sans SC","Noto Sans KR","Noto Color Emoji"}
 .p{width:1080px;height:1440px;padding:52px 60px 84px;position:relative;overflow:hidden;background:#f6f3ec;page-break-after:always;display:flex;flex-direction:column}
 .p:last-child{page-break-after:auto}.dk{background:#14213a;color:#fff}
 .ft{position:absolute;left:60px;right:60px;bottom:26px;font-size:21px;color:#8b8a84;display:flex;justify-content:space-between}
