@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
-"""333cafe 눈 영상(눈 장면만) — 12/29 사용자: 「눈 영상 따로, 한국어 수업 사진 따로 나눠」
-청두에 눈이 온 줄 알고 얼른 휴대폰을 꺼내 찍음 → 고개를 들어 보니 눈 뿌리는 기계 → 한국에선 첫눈을 좋아하는 사람과 본다는데 나는 기계랑 봄 → 질문
-python3 build.py <IMG_8790> <IMG_8791> <작업폴더> <out.mp4>
-- 장면은 전부 진짜 속도·한 번씩만, 소리는 현장 소리만. 눈 기계가 보일 때만 기계 소리를 조금 키움. 사진은 넣지 않음."""
+"""333cafe 눈 영상 — 형이 눈 맞는 장면(왕홍 느낌 보정, me.py) + 눈 기계
+눈을 올려다봄 「下雪了！」 → 신나서 제자리에서 빙글 → 고개를 들어 보니 눈 뿌리는 기계 → 한국에선 첫눈을 좋아하는 사람과 본다는데 나는 기계랑 봄 → 질문
+python3 build.py <IMG_8791(눈 기계)> <IMG_8790(소리용)> <me.py가 만든 폴더> <작업폴더> <out.mp4>
+- 자막은 형 머리 위쪽에(얼굴·옷을 가리지 않게). 소리는 현장 소리만, 눈 기계가 보일 때만 기계 소리를 조금 키움."""
 import sys, os, json, multiprocessing as mp, subprocess as sp, cv2, numpy as np
 W, H, FPS, SR = 1080, 1920, 30, 48000
-SNOW, MACH, D, OUT = sys.argv[1:5]; os.makedirs(D, exist_ok=True)
+MACH, SNOW, ME, D, OUT = sys.argv[1:6]; os.makedirs(D, exist_ok=True)
 def cap(w, y, b=''): return ''.join(f'<p class=w>{x}</p>' for x in w) + (f'<p class=y>{y}</p>' if y else '') + b
 KO = '<p class=b><k>눈 온다!</k>（努农哒）</p>'
-# src, a 시작(초), n 길이(초), cap [(나오는 때, 사라지는 때, 내용, 모양)]
+# src(me 장면 이름 또는 mach), n 길이(초, me는 끝까지), cap [(나오는 때, 사라지는 때, 내용, 모양)]
 SHOT = [
- dict(src='snow', a=5.40, n=1.70, cap=[(0, 9, '<p class=t><e>❄️</e> 来成都4个月，头一回</p>' + cap(['川大旁边'], '下雪了！', KO), 'h')]),                       # 첫 장이 또렷하고 눈이 많이 보이는 곳부터
- dict(src='mach', a=0.55, n=2.85, zoom=(1, 1.75, 540), zs=.95, cap=[(0, .95, cap(['我赶紧'], '拿出手机拍'), 'c big'), (.95, 9, cap(['抬头一看'], '&nbsp;'), 'c big'), (1.35, 9, cap(['&nbsp;'], '是造雪机'), 'c big')]),
- dict(src='snow', a=0.00, n=2.10, cap=[(0, 9, cap(['韩国人说，初雪要', '和喜欢的人一起看'], ''), 'c two')]),
- dict(src='mach', a=3.55, n=1.90, zoom=(2.9, .05, 430), cap=[(0, 9, cap(['这个冬天的初雪'], '我和造雪机看的'), 'c')]),
- dict(src='snow', a=2.10, n=2.40, cap=[(0, 9, cap(['你上次看雪'], '是和谁？'), 'c big')]),                                                                    # 문 앞, 카메라가 제일 천천히 움직이고 눈이 제일 많은 곳
+ dict(src='s1', cap=[(0, 9, '<p class=t><e>❄️</e> 来成都4个月，头一回</p>' + cap(['川大旁边'], '下雪了！', KO), 'h')]),
+ dict(src='s2', cap=[(0, 9, cap(['我高兴得'], '原地转圈'), 'c big')]),
+ dict(src='mach', a=1.10, n=2.10, zoom=(1, 1.75, 540), zs=.10, cap=[(0, 9, cap(['抬头一看'], '&nbsp;'), 'c big'), (.55, 9, cap(['&nbsp;'], '是造雪机'), 'c big')]),
+ dict(src='s4', cap=[(0, 9, cap(['韩国人说，初雪要', '和喜欢的人一起看'], ''), 'c two')]),
+ dict(src='s5', cap=[(0, 9, cap(['这个冬天的初雪'], '我和造雪机看的'), 'c')]),
+ dict(src='s6', cap=[(0, 9, cap(['你上次看雪'], '是和谁？'), 'c big')]),
 ]
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
 .w,.y,.b{-webkit-text-stroke:16px #15110e;paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.y{color:#ffe14b}
-.h{position:absolute;inset:0;padding-top:1000px;background:linear-gradient(rgba(0,0,0,0) 46%,rgba(0,0,0,.34) 58%,rgba(0,0,0,.42) 80%,rgba(0,0,0,.3))}
+.h{position:absolute;inset:0;padding-top:262px;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.34) 18%,rgba(0,0,0,.30) 30%,rgba(0,0,0,0) 43%)}
 .t{display:inline-block;background:#e6364e;font-size:56px;font-weight:700;padding:8px 34px 11px;border-radius:50px;transform:rotate(-2deg)}
-.h .w{font-size:112px;margin-top:8px}.h .y{font-size:210px;line-height:1.05;-webkit-text-stroke-width:24px}.b{font-size:54px;-webkit-text-stroke-width:12px;margin-top:10px}
-.c{position:absolute;left:0;right:0;bottom:400px}.c .w{font-size:78px}.c .y{font-size:113px;-webkit-text-stroke-width:18px}.two .w{font-size:96px;-webkit-text-stroke-width:17px}.big .w{font-size:84px}.big .y{font-size:156px;-webkit-text-stroke-width:22px;line-height:1.12}
+.h .w{font-size:92px;margin-top:4px}.h .y{font-size:176px;line-height:1.05;-webkit-text-stroke-width:22px}.b{font-size:50px;-webkit-text-stroke-width:12px;margin-top:4px}
+.c{position:absolute;left:0;right:0;top:300px}.c .w{font-size:78px}.c .y{font-size:106px;-webkit-text-stroke-width:18px}.two .w{font-size:88px;-webkit-text-stroke-width:16px}.big .w{font-size:78px}.big .y{font-size:138px;-webkit-text-stroke-width:22px;line-height:1.12}
 k{font:800 58px 'Noto Sans KR';color:#93dbff}e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-stroke:0}"""
 def run(a): sp.run(['ffmpeg', '-y', '-v', 'error'] + a, check=True)
 # ---- 원본을 보통 색으로(아이폰 HDR)
@@ -49,9 +50,18 @@ for n, (i, c) in enumerate(caps):
 # ---- 화면
 cv2.setNumThreads(1)
 def ease(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
-def length(s): return round(s['n'] * FPS)
+def length(s): return round(s['n'] * FPS) if 'n' in s else len(ME_F[s['src']])
+ME_F = {}
+for s_ in SHOT:                                         # 보정해 둔 형 장면
+    if s_['src'] == 'mach' or s_['src'] in ME_F: continue
+    c = cv2.VideoCapture(f"{ME}/{s_['src']}.mp4"); L = []
+    while True:
+        ok, im = c.read()
+        if not ok: break
+        L.append(cv2.imencode('.jpg', im, [1, 98])[1])
+    ME_F[s_['src']] = L
 FR = {}
-for k in vid:                                           # 필요한 장면만 읽기
+for k in ('mach',):                                           # 필요한 장면만 읽기
     want = {round(s['a'] * FPS) + f for s in SHOT if s['src'] == k for f in range(-7 if k == 'mach' else 0, length(s) + 8)}; c = cv2.VideoCapture(vid[k]); j = 0
     while j <= max(want):
         ok, im = c.read()
@@ -82,15 +92,16 @@ def clean(j):                                           # 앞뒤 장을 기계�
 LUT = ((np.arange(256) / 255 - .5) * 1.11 + .505).clip(0, 1); LUT = (LUT * 255).round().astype(np.uint8)
 def draw(job):
     i, f = job; S = SHOT[i]; N = length(S); t = f / FPS; u = f / max(1, N - 1)
-    j = round(S['a'] * FPS) + f; im = FR[S['src'], j]
-    if S['src'] == 'mach':
-        z0, z1, X = S['zoom']; zs = S.get('zs', .30); e = ease((t - zs) / .50) if z0 == 1 else 1; k = (1 + z1 * e + .08 * max(0, t - zs - .5)) if z0 == 1 else z0 + z1 * t; mx, my = TR[j]; tx, ty = X * e + mx * (1 - e), 800 * e + my * (1 - e)
+    if S['src'] != 'mach': im = cv2.imdecode(ME_F[S['src']][f], 1)
+    else:
+        j = round(S['a'] * FPS) + f; im = FR['mach', j]
+        z0, z1, X = S['zoom']; zs = S.get('zs', .30); e = ease((t - zs) / .50) if z0 == 1 else 1; k = (1 + z1 * e + .08 * max(0, t - zs - .5)) if z0 == 1 else z0 + z1 * t; mx, my = TR[j]; tx, ty = X * e + mx * (1 - e), 1090 * e + my * (1 - e)
         if e > .15: im = clean(j)
         im = cv2.warpAffine(im, np.float32([[k, 0, tx - mx * k], [0, k, ty - my * k]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         if e > .5: im = cv2.addWeighted(im, 1.8, cv2.GaussianBlur(im, (0, 0), 3), -.8, 0)
-    im = LUT[im].astype(np.float32); im += (im - cv2.resize(cv2.GaussianBlur(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 6), (W, H))) * .20
-    im = im.clip(0, 255); g = cv2.cvtColor(im.astype(np.uint8), cv2.COLOR_BGR2GRAY)[..., None].astype(np.float32); im = g + (im - g) * 1.17   # 눈이 또렷이 보이게, 사진 색과 비슷하게
-    im = im.round().clip(0, 255).astype(np.uint8)
+        im = LUT[im].astype(np.float32); im += (im - cv2.resize(cv2.GaussianBlur(cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 6), (W, H))) * .16; yy, xx = np.mgrid[:H, :W].astype(np.float32)
+        im *= (1.0 - .26 * np.clip((np.hypot((xx - 540) / 860, (yy - 1000) / 1180) - .45) / .9, 0, 1))[..., None]; im = im.clip(0, 255); g = cv2.cvtColor(im.astype(np.uint8), cv2.COLOR_BGR2GRAY)[..., None].astype(np.float32); im = g + (im - g) * 1.02; im = im * np.array([1.012, 1, .99], np.float32)   # 형 장면과 색·어두움을 맞춤
+        im = im.round().clip(0, 255).astype(np.uint8)
     for s, q, al, col, y0, y1, x0, x1 in png.get(i, []):
         if s <= t < q:
             k = 1.0 if s <= 0 else min(1, (f - np.ceil(s * FPS) + 1) / 3)
@@ -110,10 +121,10 @@ if __name__ == '__main__':
         run(['-i', f'{D}/{k}.wav', '-af', 'highpass=f=90,equalizer=f=1318:t=q:w=18:g=-16,equalizer=f=2636:t=q:w=20:g=-14,equalizer=f=3953:t=q:w=22:g=-16,lowpass=f=7500,afftdn=nr=8:nf=-38:tn=1', f'{D}/{k}_soft.wav'])
         for q in (f'{k}_soft',) + (('mach_on',) if k == 'mach' else ()):
             w = wave.open(f'{D}/{q}.wav'); A[q] = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, 2) / 32768; w.close()
-    T = sum(length(s) for s in SHOT) / FPS; mix = np.zeros((int(T * SR) + SR, 2), np.float32); t = 0; h = .08
+    T = sum(length(s) for s in SHOT) / FPS; mix = np.zeros((int(T * SR) + SR, 2), np.float32); t = 0; h = .08; AT = {}
     for S in SHOT:
         n = length(S) / FPS
-        k, a = ('mach_on', S['a']) if S['src'] == 'mach' else ('snow_soft', S['a'])
+        k, a = ('mach_on', S['a']) if S['src'] == 'mach' else ('snow_soft', AT.setdefault(S['src'], .2 + sum(length(q) / FPS for q in SHOT[:SHOT.index(S)] if q['src'] != 'mach') % 5.8))
         s0 = max(0, a - h); x = A[k][int(s0 * SR):int((a + n + h) * SR)].copy(); q = int(2 * h * SR); e = np.ones(len(x), np.float32); e[:q] = np.linspace(0, 1, q); e[-q:] *= np.linspace(1, 0, q); x *= e[:, None] * (1.0 if k == 'mach_on' else 1.45)
         p = int((t - (a - s0)) * SR); p0 = max(0, p); x = x[p0 - p:]; mix[p0:p0 + len(x)] += x; t += n
     mix = mix[:int(T * SR)]; q = int(.25 * SR); mix[-q:] *= np.linspace(1, 0, q)[:, None]
