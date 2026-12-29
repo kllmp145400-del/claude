@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'),fs=require('fs');const jobs=JSON.parse(fs.readFileSync(process.argv[2])),OUT=process.argv[3];fs.mkdirSync(OUT,{recursive:true});
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1440}});
 for(const j of jobs){const u='data:image/jpeg;base64,'+fs.readFileSync(j.photo).toString('base64');
- await p.setContent(`<style>@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css');
+ await p.setContent(`<style>@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css');@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
  *{margin:0;box-sizing:border-box}body{width:1080px;height:1440px;overflow:hidden;background:#000;position:relative}
  img{position:absolute;inset:0;width:1080px;height:1440px}.g{position:absolute;left:0;right:0;top:0;height:460px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.42) 55%,rgba(0,0,0,0))}
  .t{position:absolute;color:#fff;font:700 60px/1.28 'LXGW WenKai Screen';-webkit-text-stroke:1.2px #fff;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6);white-space:nowrap}</style>
