@@ -1,0 +1,8 @@
+# 성수동 위치 상자만 지우기(자막이 앉을 자리, 「好看」은 형이 쓴 글이라 그대로) + 벚꽃 사진 치킨집 간판 전화번호 흐리게
+import sys,cv2,numpy as np,onnxruntime as ort
+A,MODEL=sys.argv[1:3]; E=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,)*2); im=cv2.imread(f'{A}/src/33.jpg').astype(np.float32); H,W=im.shape[:2]
+q=(im[1200:1360,440:800].max(-1)<12).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(q,cv2.MORPH_OPEN,np.ones((9,9),np.uint8))); i=1+np.argmax(st[1:,4]); m=np.zeros((H,W),np.uint8); cs,_=cv2.findContours((l==i).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); cv2.drawContours(m,[c+np.array([[440,1200]]) for c in cs],-1,1,-1); m=cv2.dilate(m,E(8)); print('상자',440+st[i,0],1200+st[i,1],440+st[i,0]+st[i,2],1200+st[i,1]+st[i,3])
+s=ort.InferenceSession(MODEL,providers=['CPUExecutionProvider']); a,k=[z.name for z in s.get_inputs()]; X,Y,N=270,930,700; c=im[Y:Y+N,X:X+N]; mm=m[Y:Y+N,X:X+N]
+o=s.run(None,{a:(cv2.resize(c,(512,512),interpolation=cv2.INTER_AREA)[:,:,::-1]/255.).transpose(2,0,1)[None].astype(np.float32),k:(cv2.resize(mm*255,(512,512),interpolation=cv2.INTER_AREA)>8)[None,None].astype(np.float32)})[0][0].transpose(1,2,0); o=o*255 if o.max()<2 else o; o=cv2.resize(o[:,:,::-1].clip(0,255).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC)
+w=cv2.GaussianBlur(mm.astype(np.float32),(0,0),2)[...,None]; w=np.where(cv2.dilate(mm,E(2))[...,None]>0,np.maximum(w,mm[...,None]),0); im[Y:Y+N,X:X+N]=c*(1-w)+o*w; cv2.imwrite(f'{A}/c_33.png',im.clip(0,255).round().astype(np.uint8))
+b=cv2.imread(f'{A}/src/28.jpg').astype(np.float32); z=np.zeros(b.shape[:2],np.float32); z[1407:1426,770:834]=1; z=cv2.GaussianBlur(z,(0,0),2.5)[...,None]; b=b*(1-z)+cv2.GaussianBlur(b,(0,0),7)*z; cv2.imwrite(f'{A}/c_28.png',b.clip(0,255).round().astype(np.uint8))
