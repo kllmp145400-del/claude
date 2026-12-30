@@ -6,19 +6,19 @@ K4=.. python3 lunch.py <IMG_8790> <IMG_8791> <노래 파일 또는 -> <작업폴
 얼굴·몸 보정 없음. 자막은 형 머리 위와 기계 옆에만(다리에 얹지 않기). 효과음 없음. 담백한 판은 git 기록에 있음."""
 import sys, os, json, wave, subprocess as sp, multiprocessing as mp, numpy as np, cv2
 W, H, SR = 1080, 1920, 48000; TREE, MACH, SONG, D, OUT = sys.argv[1:6]; K = os.environ['K4'] + '/f73/'; os.makedirs(D, exist_ok=True); cv2.setNumThreads(1)
-F = [0] + [round((3.53 + .30395 * k) * 60) for k in (-7, -3, 2, 4, 8)] + [477, 583]          # 장면이 바뀌는 곳(1초 60장)
+F = [0] + [round((3.53 + .30395 * k) * 60) for k in (-7, -3, 2, 4, 8)] + [477, 591]          # 장면이 바뀌는 곳(1초 60장)
 T0, M0 = 2.45, .2; TN, MN = (F[2] - F[1] + 1) // 2, (F[6] - F[5] + 1) // 2                      # 트리·기계 영상에서 쓰는 시작 초와 장수(1초 30장)
-ME = [lambda j: j, None, lambda j: 75 + j, lambda j: 166 + j // 2, lambda j: 185 + j, None, lambda j: 244 + j // 2]
+ME = [lambda j: j, None, lambda j: 75 + j, lambda j: 166 + j // 2, lambda j: 185 + j, None, lambda j: 240 + j // 2]
 SEQ = [(('tree', j // 2) if s == 1 else ('mach', j // 2) if s == 5 else ('me', ME[s](j))) for s in range(7) for j in range(F[s + 1] - F[s])]; L = len(SEQ) / 60; WO, WI = 7, 9
 TM = "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:t=linear:npl={},format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=.3:desat=0,zscale=t=bt709:m=bt709:r=tv,scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24"
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;color:#fff;text-align:center;font:900 84px/1.2 'Noto Sans SC'}
 p{-webkit-text-stroke:14px #15110e;paint-order:stroke fill;filter:drop-shadow(0 5px 12px rgba(0,0,0,.45))}.y{color:#ffe14b;font-size:158px;line-height:1.08;-webkit-text-stroke-width:20px}.s{font-size:146px}
-.b{font:800 48px/1.3 'Noto Sans KR';color:#a9e3ff;-webkit-text-stroke-width:11px;margin-top:6px}div{position:absolute;left:0;right:0;top:262px}svg{position:absolute;left:0;top:0}i{font-style:normal;margin-right:-.62em}i.q{margin-right:-.53em}
+.b{font:800 48px/1.3 'Noto Sans KR';color:#a9e3ff;-webkit-text-stroke-width:11px;margin-top:6px}div{position:absolute;left:0;right:0;top:282px}svg{position:absolute;left:0;top:0}i{font-style:normal;margin-right:-.62em}i.q{margin-right:-.53em}
 .t{display:inline-block;background:#e6364e;font-size:60px;padding:6px 34px 10px;border-radius:50px;transform:rotate(-2deg);-webkit-text-stroke:0;margin-bottom:6px}"""
 WISH = "<p>我赶紧许愿</p>"
-CAP = [(0, F[1], "<div style='top:250px'><p class=t>韩国人当场疯了</p><p class=y>成都下雪了<i>！</i></p><p class=b>눈 온다!</p></div>"),
-       (F[1], F[2], "<div><p>韩国人说</p><p class='y s'>初雪许愿最灵</p><p class=b>첫눈에 소원 빌면 이루어진대</p></div>"),
+CAP = [(0, F[1], "<div style='top:290px'><p class=t>韩国人当场疯了</p><p class=y>成都下雪了<i>！</i></p><p class=b>눈 온다!</p></div>"),
+       (F[1], F[2], "<div><p>韩国人说</p><p class='y s'>初雪许愿最灵</p><p class=b>첫눈 오는 날 소원 빌면 이루어진대</p></div>"),
        (F[2], F[3], f"<div>{WISH}</div>"),
        (F[3], F[5] - WO, f"<div>{WISH}<p class=y>求个女朋友</p><p class=b>여자친구 생기게 해 주세요</p></div>"),
        (F[5] + WI - 2, F[6], "<div style='top:640px'><p>抬头一看</p></div>"),
@@ -67,7 +67,7 @@ if __name__ == '__main__':
     P = [mp.Process(target=f, args=a) for f, a in ((grab, (TREE, 'tree', T0, TN, os.environ.get('NPLT', '430'))), (grab, (MACH, 'mach', M0, MN, os.environ.get('NPLM', '430'))), (caps, ()), (sound, ()))]
     [p.start() for p in P]; [p.join() for p in P]; assert all(p.exitcode == 0 for p in P)
     PNG = [cv2.imread(f'{D}/c{i}.png', -1) for i in range(len(CAP))]
-    e = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '60', '-i', '-', '-i', f'{D}/mix.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '16', '-maxrate', '23M', '-bufsize', '40M', '-preset', 'veryfast' if os.environ.get('FAST') else 'medium',
+    e = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '60', '-i', '-', '-i', f'{D}/mix.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '16', '-maxrate', '22M', '-bufsize', '40M', '-preset', 'veryfast' if os.environ.get('FAST') else 'medium',
                   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-t', f'{L:.4f}', '-movflags', '+faststart', OUT], stdin=sp.PIPE)
     with mp.get_context('fork').Pool(4) as pool:
         for b in pool.imap(draw, range(len(SEQ)), chunksize=2): e.stdin.write(b)
