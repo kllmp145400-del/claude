@@ -14,7 +14,7 @@ J = [
  dict(out='2_电话亭', photo='b_booth.jpg', blocks=[sub('到了，门口的电话亭打不了电话', k='도착! 전화는 못 거는 전화박스')]),
  dict(out='3_冰美式', photo='b_laptop.jpg', shade=.8, blocks=[sub('大冬天，韩国人照样冰美式', k='한겨울에도 아이스 아메리카노, 수업 시작')]),
  dict(out='4_上课', photo='b_note.jpg', blocks=[sub('这节课教「' + ko('못 먹어요', '-webkit-text-stroke:2px #fff;letter-spacing:-1px') + '」＝吃不了', k='<span style="font-family:\'LXGW WenKai Screen\'">念作 门 摸勾哟</span>')]),
- dict(out='5_辣条', photo='b_snack.jpg', blocks=[sub('中文老师送的辣条，我就吃不了', '你们有什么是真的吃不了的？', k='여러분은 뭘 못 먹어요?')]),
+ dict(out='5_辣条', photo='b_snack.jpg', blocks=[sub('辣条送给学生了，我吃不了辣', '你们有什么是真的吃不了的？', k='여러분은 뭘 못 먹어요?')]),  # 12/30 사용자: 5번 사진은 「내가 학생에게 선물로 준 간식」(처음에 중국어 선생님이 준 것으로 잘못 적었음)
 ]
 for j in J: j['photo'] = f"{P}/{j['photo']}"; j.setdefault('dark', 'bottom')
 json.dump(J, sys.stdout, ensure_ascii=False)
