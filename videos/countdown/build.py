@@ -4,7 +4,7 @@ python3 build.py <영상> <작업폴더> <out.mp4> [그 영상의 0초가 원래
 - 웃음 포인트는 화면에 진짜 있는 것: 다들 Happy New Year를 외치는 순간(원본 9.7~11.3초) 휴대폰만 보며 왼쪽에서 지나가는 사람
 - 자막은 전부 천장 쪽(사람·종이 가루를 안 가림). 더 선명한 원본 조각은 join.sh로 먼저 이어 붙이고 시작 시각을 네 번째 인자로"""
 import sys, os, json, subprocess as sp, cv2, numpy as np
-V, D, OUT = sys.argv[1:4]; OFF = float(sys.argv[4]) if len(sys.argv) > 4 else 0; os.makedirs(D, exist_ok=True); W, H, FPS = 1080, 1920, 30
+V, D, OUT = sys.argv[1:4]; OFF = float(sys.argv[4]) if len(sys.argv) > 4 else 0; NONUM = 'nonum' in sys.argv; os.makedirs(D, exist_ok=True); W, H, FPS = 1080, 1920, 30
 T0, T1 = 4.10, 15.70
 def two(w, y): return f'<div class=c><p class=w>{w}</p><p class=y>{y}</p></div>'
 def num(n): return f'<div class=n><p class=w>注意看左边</p><p class=y>{n}</p></div>'
@@ -16,6 +16,9 @@ CAP = [  # (원본 시작, 끝, 자막) — 소리가 터지는 순간(0.01초�
  (11.35, 13.20, two('零点的第一条消息', '他发给了谁?')),
  (13.20, 15.70, two('你们的第一条', '发给了谁?')),
 ]
+if NONUM:  # 화면에 영어 간판이 보이면 숫자를 한자로(샤오홍슈가 「Anne」+「1」을 연락처로 오해함, 1/1)
+    CAP[0] = (*CAP[0][:2], CAP[0][2].replace('새해 0시', '새해 자정'))
+    CAP[1] = (*CAP[1][:2], two('注意看左边', '还有两秒')); CAP[2] = (*CAP[2][:2], two('注意看左边', '还有一秒'))
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
 .w,.y,.b{-webkit-text-stroke:16px #15110e;paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.y{color:#ffe14b}
