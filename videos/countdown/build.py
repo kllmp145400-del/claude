@@ -19,6 +19,7 @@ CAP = [  # (원본 시작, 끝, 자막) — 소리가 터지는 순간(0.01초�
 if NONUM:  # 화면에 영어 간판이 보이면 숫자를 한자로(샤오홍슈가 「Anne」+「1」을 연락처로 오해함, 1/1)
     CAP[0] = (*CAP[0][:2], CAP[0][2].replace('새해 0시', '새해 자정'))
     CAP[1] = (*CAP[1][:2], two('注意看左边', '还有两秒')); CAP[2] = (*CAP[2][:2], two('注意看左边', '还有一秒'))
+    CAP[3] = (*CAP[3][:2], two('', '新年快乐!'))  # 화면에 영어를 하나도 남기지 않기
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
 .w,.y,.b{-webkit-text-stroke:16px #15110e;paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.y{color:#ffe14b}
