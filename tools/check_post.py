@@ -12,7 +12,12 @@ RULES = [
     (r'团购|优惠|代金券|下单|链接|购买', '판매·할인 말'),
     (r'私信|加我|领资料|预约', '연락하라는 말'),
     (r'(?<!\d)\d{7,}(?!\d)', '긴 숫자(전화번호처럼 보임)'),
+    (r'[A-Za-z]{2,}[ _-]?\d|\d[ _-]?[A-Za-z]{2,}', '영어와 숫자가 붙음(1/1 간판 Anne + 1 → 연락처로 오해)'),
+    (r'[가-힣][?!.~]?\s*（[\u4e00-\u9fff\s]*[搜查找购买加微薇信号码群店][\u4e00-\u9fff\s]*）', '한자 발음 속 위험한 글자(搜→嗖, 购→够)'),
 ]
+XHS = [(r'[가-힣][?!.~]?\s*（[\u4e00-\u9fff\s]+）', '샤오홍슈 본문엔 한자 발음 괄호를 빼기(1/1 「波内搜」 → 「다른 앱에서 검색」으로 오해). 더우인이면 --dy')]
+if '--dy' in sys.argv: sys.argv.remove('--dy')
+else: RULES += XHS
 def check(name, text):
     bad = 0
     for n, line in enumerate(text.splitlines(), 1):
@@ -25,7 +30,7 @@ def check(name, text):
             if size > 20: bad += 1; print(f'  ✗ {name}:{n} 제목 {size}자(20자까지)')
         tags = re.findall(r'#\S+', line)
         if len(tags) != len(set(tags)): bad += 1; print(f'  ✗ {name}:{n} 같은 태그가 두 번')
-    print(('✅ 걸릴 말 없음' if not bad else f'❌ {bad}곳') + f' : {name}')
+    print(('✅ 목록에 있는 말은 없음' if not bad else f'❌ {bad}곳') + f' : {name}')
     return bad
 if __name__ == '__main__':
     src = [(p, open(p, encoding='utf-8').read()) for p in sys.argv[1:]] or [('글', sys.stdin.read())]
