@@ -8,10 +8,10 @@ V, D, OUT = sys.argv[1:4]; OFF = float(sys.argv[4]) if len(sys.argv) > 4 else 0;
 T0, T1 = 4.10, 15.70
 def two(w, y): return f'<div class=c><p class=w>{w}</p><p class=y>{y}</p></div>'
 def num(n): return f'<div class=n><p class=w>注意看左边</p><p class=y>{n}</p></div>'
-CAP = [  # (원본 시작, 끝, 자막) — 소리 시각: 3=4.5 · 2=5.7 · 1=7.0 · Happy New Year=8.4~10.7 · 종이 가루=11.3~13.1
- (4.10, 5.60, '<div class=h><p class=t><e>🎆</e> 在成都的第一个跨年</p><p class=w>零点那一秒</p><p class="y m">他在看手机</p><p class=b><k>새해 0시</k> ＝新年零点</p></div>'),
- (5.60, 6.95, num(2)), (6.95, 8.35, num(1)),
- (8.35, 9.65, two('', '新年快乐!')),
+CAP = [  # (원본 시작, 끝, 자막) — 소리가 터지는 순간(0.01초로 잼): 3=4.57 · 2=5.79 · 1=7.09 · Happy New Year!(영어로 외침)=8.48~10.7 · 종이 가루=11.3~13.1
+ (4.10, 5.77, '<div class=h><p class=t><e>🎆</e> 在成都的第一个跨年</p><p class=w>零点那一秒</p><p class="y m">他在看手机</p><p class=b><k>새해 0시</k> ＝新年零点</p></div>'),
+ (5.77, 7.07, num(2)), (7.07, 8.46, num(1)),
+ (8.46, 9.65, two('Happy New Year!', '新年快乐!')),
  (9.65, 11.35, two('全场都在喊新年快乐', '他在看手机')),
  (11.35, 13.20, two('零点的第一条消息', '他发给了谁?')),
  (13.20, 15.70, two('你们的第一条', '发给了谁?')),
