@@ -16,7 +16,9 @@ RULES = [
     (r'[가-힣][?!.~]?\s*（[\u4e00-\u9fff\s]*[搜查找购买加微薇信号码群店][\u4e00-\u9fff\s]*）', '한자 발음 속 위험한 글자(搜→嗖, 购→够)'),
 ]
 XHS = [(r'[가-힣][?!.~]?\s*（[\u4e00-\u9fff\s]+）', '샤오홍슈 본문엔 한자 발음 괄호를 빼기(1/1 「波内搜」 → 「다른 앱에서 검색」으로 오해). 더우인이면 --dy')]
-if '--dy' in sys.argv: sys.argv.remove('--dy')
+EVENTS = ['#外国人在中国', '#男生穿搭', '#年度总结', '#跨年', '#跨年夜', '#跨年要有仪式感']  # 샤오홍슈 「이벤트 주제」 태그(캡처로 확인된 것)
+DY = '--dy' in sys.argv
+if DY: sys.argv.remove('--dy')
 else: RULES += XHS
 def check(name, text):
     bad = 0
@@ -29,6 +31,8 @@ def check(name, text):
             size = sum(2 if ord(c) > 0x1F000 or c in '⭐❄✍️' and c != '️' else (0 if c == '️' else 1) for c in line.strip())
             if size > 20: bad += 1; print(f'  ✗ {name}:{n} 제목 {size}자(20자까지)')
         tags = re.findall(r'#\S+', line)
+        ev = [t for t in tags if t in EVENTS]
+        if not DY and len(ev) > 1: bad += 1; print(f'  ✗ {name}:{n} 이벤트 태그 {len(ev)}개(1개만, 1/9까지 시험): {" ".join(ev)}')
         if len(tags) != len(set(tags)): bad += 1; print(f'  ✗ {name}:{n} 같은 태그가 두 번')
     print(('✅ 목록에 있는 말은 없음' if not bad else f'❌ {bad}곳') + f' : {name}')
     return bad
