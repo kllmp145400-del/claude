@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """새해 카운트다운 영상(1/1) — 빅시 영상 모양 자막, 원본을 자르지 않고 4.10~15.70초 그대로 이어서 11.6초. 소리는 현장 소리만(노래·효과음 X)
-python3 build.py <원본 영상> <작업폴더> <out.mp4>
+python3 build.py <영상> <작업폴더> <out.mp4> [그 영상의 0초가 원래 영상 몇 초인지]
 - 웃음 포인트는 화면에 진짜 있는 것: 다들 Happy New Year를 외치는 순간(원본 9.7~11.3초) 휴대폰만 보며 왼쪽에서 지나가는 사람
-- 자막은 전부 천장 쪽(사람·종이 가루를 안 가림). 더 선명한 원본을 받으면 첫 번째 인자만 바꿔서 다시 돌리기"""
+- 자막은 전부 천장 쪽(사람·종이 가루를 안 가림). 더 선명한 원본 조각은 join.sh로 먼저 이어 붙이고 시작 시각을 네 번째 인자로"""
 import sys, os, json, subprocess as sp, cv2, numpy as np
-V, D, OUT = sys.argv[1:4]; os.makedirs(D, exist_ok=True); W, H, FPS = 1080, 1920, 30
+V, D, OUT = sys.argv[1:4]; OFF = float(sys.argv[4]) if len(sys.argv) > 4 else 0; os.makedirs(D, exist_ok=True); W, H, FPS = 1080, 1920, 30
 T0, T1 = 4.10, 15.70
 def two(w, y): return f'<div class=c><p class=w>{w}</p><p class=y>{y}</p></div>'
 def num(n): return f'<div class=n><p class=w>注意看左边</p><p class=y>{n}</p></div>'
@@ -37,7 +37,7 @@ for i in range(len(CAP)):
     p = cv2.imread(f'{D}/cap_{i}.png', -1).astype(np.float32); ys, xs = np.where(p[..., 3] > 0); b = (ys.min(), ys.max() + 1, xs.min(), xs.max() + 1)
     lay.append((b, p[b[0]:b[1], b[2]:b[3], 3:] / 255, p[b[0]:b[1], b[2]:b[3], :3]))
     c = np.where(p[..., 3] > 250)[1]; print(f'자막 {i}: 세로 {b[0]}~{b[1]} 가로 {c.min()}~{c.max()} 가운데 {(c.min()+c.max())/2:.0f}')
-dec = sp.Popen(['ffmpeg', '-v', 'error', '-i', V, '-vf', f'fps={FPS},trim={T0}:{T1},setpts=PTS-STARTPTS,scale={W}:{H}:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=sp.PIPE)
+dec = sp.Popen(['ffmpeg', '-v', 'error', '-i', V, '-vf', f'fps={FPS},trim={T0 - OFF:.3f}:{T1 - OFF:.3f},setpts=PTS-STARTPTS,scale={W}:{H}:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=sp.PIPE)
 enc = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
                 '-c:v', 'libx264', '-crf', '18', '-maxrate', '14M', '-bufsize', '28M', '-preset', 'fast', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', f'{D}/video.mp4'], stdin=sp.PIPE)
 n = 0
@@ -50,5 +50,5 @@ while True:
     r = im[y0:y1, x0:x1].astype(np.float32); im[y0:y1, x0:x1] = (r * (1 - al * g) + col * al * g).round().clip(0, 255).astype(np.uint8)
     enc.stdin.write(im.tobytes()); n += 1
 enc.stdin.close(); enc.wait(); print('장면', n, '개 =', round(n / FPS, 2), '초')
-sp.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{D}/video.mp4', '-ss', str(T0), '-t', str(n / FPS), '-i', V, '-map', '0:v', '-map', '1:a', '-af',
+sp.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{D}/video.mp4', '-ss', f'{T0 - OFF:.3f}', '-t', str(n / FPS), '-i', V, '-map', '0:v', '-map', '1:a', '-af',
         'highpass=f=45,volume=0dB,alimiter=limit=0.84:attack=3:release=120:level=false,afade=t=in:d=0.02,afade=t=out:st=' + f'{n / FPS - .25:.2f}:d=0.25', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', OUT], check=True)
