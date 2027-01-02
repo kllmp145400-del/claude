@@ -9,10 +9,10 @@ P = sys.argv[1]
 def ko(t, s=''): return f'<span style="font-family:\'Gowun Dodum\';font-weight:400;-webkit-text-stroke:.7px #fff;{s}">{t}</span>'
 def sub(*zh, k): return dict(css='left:0;right:0;bottom:252px;text-align:center;line-height:1.36', lines=[[z, 55] for z in zh] + [[ko(k), 37]])
 INK = '#434246'
-WALL = dict(css=f"left:112px;top:226px;transform:rotate(-1.35deg);transform-origin:0 0;color:{INK};text-shadow:none;-webkit-text-stroke:1.2px {INK};opacity:.92;line-height:1.24;mix-blend-mode:multiply",
-            lines=[['韩语老师的周六', 122], [ko('한국어 선생님의 토요일', f'color:{INK};-webkit-text-stroke:.6px {INK};'), 50]])
+WALL = dict(css=f"left:112px;top:150px;transform:rotate(-1.35deg);transform-origin:0 0;color:{INK};text-shadow:none;-webkit-text-stroke:1.2px {INK};opacity:.92;line-height:1.22;mix-blend-mode:multiply",
+            lines=[['学生家有猫', 140], ['不想下课了', 140], [ko('학생 집에 고양이가 있어서, 수업 끝내기 싫다', f'color:{INK};-webkit-text-stroke:.6px {INK};'), 42]])
 J = [
- dict(out='1_韩语老师的周六', photo='b_mirror.jpg', dark='none', blocks=[WALL]),
+ dict(out='1_学生家有猫', photo='b_mirror.jpg', dark='none', blocks=[WALL]),
  dict(out='2_学生家的猫', photo='b_cat0.jpg', shade=.9, blocks=[sub('去学生家教韩语，先见到了它', k='학생 집에 한국어 가르치러 갔는데, 얘부터 만남')]),
  dict(out='3_上课', photo='b_book.jpg', blocks=[sub('开始上课，讲的是第一册', k='수업 시작, 교재는 1권')]),
  dict(out='4_零食', photo='b_snack.jpg', blocks=[sub('学生给了零食，课本看不见了', k='학생이 간식을 줘서, 교재가 안 보임')]),

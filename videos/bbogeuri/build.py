@@ -4,7 +4,8 @@ python3 build.py <영상 폴더> <작업폴더> <out.mp4>
 - 콩트·「젓가락 어디 팔아요?」 같은 도와줘 질문은 유치하다고 해서 버림. 형이 실제로 한 말만.
 - 소리는 현장 소리만(효과음 없음). 자막 한 줄마다 화면에 보이는 것과 맞춤.
 - IMG_8622는 봉지 뒷면 QR이 보여서 안 씀. 8626은 폰을 눕혀 저장된 것이라 바로 세움. 색은 클립마다 맞춤.
-- 담백판(흰 글씨만, 16초)은 이 파일의 바로 앞 커밋에 있음."""
+- 담백판(흰 글씨만, 16초)은 이 파일의 바로 앞 커밋에 있음.
+- v14(1/2): 「第1名」→「第一名」, 봉지의 「4包入」가 보이는 장면은 조금 당겨서 숫자를 화면 밖으로(샤오홍슈가 영어+숫자를 아이디로 오해), 「偷吃的」→「偷吃榜」(중국어로 더 자연스러움)."""
 import sys, os, json, glob, wave, subprocess as sp, cv2, numpy as np
 SRC, D, OUT = sys.argv[1:4]
 os.makedirs(D, exist_ok=True); W, H, FPS, SR = 1080, 1920, 30, 48000
@@ -14,13 +15,13 @@ WARM = ',format=gbrp,colorchannelmixer=rr=1.0:gg=0.955:bb=0.86,eq=gamma=0.94'   
 CLIP = {'면': (8623, WARM, -2), '물': (8624, '', -8), '집게': (8625, WARM, None), '완성': (8626, ',transpose=1', -8)}  # 원본, 색/방향, 제일 큰 소리(dB)
 def cap(w, y): return f'<p class=w>{w}</p><p class=y>{y}</p>'
 SEG = [  # (장면, 시작, 끝, 자막, 모양, 천천히 다가가기)
- ('완성', 0.00, 1.80, '<p class=t><e>🍜</e> 来中国后第一次这样吃</p><p class=w>韩国军人偷吃的</p><p class=y>第1名</p><p class=b><k>뽀글이</k> ＝用袋子泡的面</p>', 'h', 0),
- ('면', 7.90, 9.20, cap('不用锅', '也不用洗碗'), 'c', 0),
+ ('완성', 0.00, 1.80, '<p class=t><e>🍜</e> 来中国后第一次这样吃</p><p class=w>韩国军人偷吃榜</p><p class=y>第一名</p><p class=b><k>뽀글이</k> ＝用袋子泡的面</p>', 'h', 0),
+ ('면', 7.90, 9.20, cap('不用锅', '也不用洗碗'), 'c', 0, (1.24, .62, 1)),              # 봉지 위쪽 「4包入」가 화면 밖으로 나가게 조금 당김(글자만 지우면 흔들리는 장면이라 티가 남)
  ('면', 3.60, 4.70, cap('面和调料', '全放袋子里'), 'c', 0),
  ('물', 0.00, 1.25, cap('开水', '直接倒进去'), 'c', 0),
  ('집게', 0.00, 2.10, cap('在韩国用没掰开的筷子夹', '这边没有，用夹子'), 'c', 1),        # 12/27 사용자가 말해 준 그대로
- ('완성', 4.35, 5.60, cap('等几分钟', '还是当兵时的味道'), 'c', 0),
- ('완성', 5.60, 7.60, cap('你们军训的时候', '偷吃过什么？'), 'c', 0),                     # 6.37초에서 되감아 이어 씀(움직임 거의 없음)
+ ('완성', 4.35, 5.60, cap('等几分钟', '还是当兵时的味道'), 'c', 0, (1.11, 0, .62)),            # 오른쪽 끝 「4包入」가 화면 밖으로 나가게 조금 당김
+ ('완성', 5.60, 7.60, cap('你们军训的时候', '偷吃过什么？'), 'c', 0, (1.11, 0, .62)),                     # 6.37초에서 되감아 이어 씀(움직임 거의 없음)
 ]
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@800&family=Noto+Color+Emoji&display=swap');
 *{margin:0}body{width:1080px;height:1920px;position:relative;background:transparent;color:#fff;text-align:center;font:900 90px/1.2 'Noto Sans SC'}
@@ -60,14 +61,15 @@ for n in CLIP:
 enc = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
                 '-c:v', 'libx264', '-crf', '18', '-maxrate', '12M', '-bufsize', '24M', '-preset', 'fast', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', f'{D}/video.mp4'], stdin=sp.PIPE)
 T, cuts = 0, []
-pushN = sum(round((b - a) * FPS) for _, a, b, _, _, p in SEG if p); k = 0
-for i, (n, a, b, cap, cls, push) in enumerate(SEG):
+pushN = sum(round((s[2] - s[1]) * FPS) for s in SEG if s[5]); k = 0
+for i, (n, a, b, cap, cls, push, *opt) in enumerate(SEG):
     png = cv2.imread(f'{D}/cap_{i}.png', -1).astype(np.float32); al, col = png[..., 3:] / 255, png[..., :3]
     ys, xs = np.where(al[..., 0] > 0); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; al, col = al[y0:y1, x0:x1], col[y0:y1, x0:x1]
     N = round((b - a) * FPS); cuts.append((T / FPS, n, a, b))
     for f in range(N):
         j = round(a * FPS) + f; L = len(frames[n]); j = j if j < L else 2 * (L - 1) - j
         im = cv2.imdecode(frames[n][j], 1)
+        if opt: z, ax, ay = opt[0]; im = cv2.warpAffine(im, np.float32([[z, 0, -(z-1)*W*ax], [0, z, -(z-1)*H*ay]]), (W, H), flags=cv2.INTER_LANCZOS4); im = cv2.addWeighted(im, 1.25, cv2.GaussianBlur(im, (0, 0), 1.2), -.25, 0)
         if push:                                       # 조용해지는 순간만 아주 천천히 다가감(1.00 → 1.07)
             u = k / max(1, pushN - 1); u = u * u * (3 - 2 * u); z = 1 + .07 * u; k += 1
             im = cv2.warpAffine(im, np.float32([[z, 0, W/2*(1-z)], [0, z, H*.47*(1-z)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
